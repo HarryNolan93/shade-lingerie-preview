@@ -1,0 +1,4074 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Shade Lingerie | Colourful Lingerie Sets Designed in London</title>
+  <meta name="description" content="Colourful bra and thong sets and cropped lounge sets, designed in London. Free standard UK delivery over £50, with luxury gift boxes available." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    @layer reset, tokens, base, layout, components, utilities;
+
+    @layer reset {
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+      body { margin: 0; overflow-x: hidden; }
+      img { display: block; max-width: 100%; }
+      button, input { font: inherit; color: inherit; }
+      button { background: none; border: 0; cursor: pointer; }
+      a { color: inherit; text-decoration: none; }
+      ul, ol { margin: 0; padding: 0; list-style: none; }
+      h1, h2, h3, h4, p { margin: 0; }
+    }
+
+    @layer tokens {
+      :root {
+        /* Palette: sleek warm-neutral gallery canvas with intentional Shade accents */
+        --bg: #FAF8F6;
+        --surface: #FFFFFF;
+        --surface-soft: #F3EFEA;
+        --ink: #1D151B;
+        --ink-muted: #5F545C;
+        --ink-subtle: #6D626A;
+        --border: #E8E2DA;
+        --border-strong: #D6CEC4;
+        --plum-bar: #1F131B;
+        --accent: #1E43B8;
+        --accent-hover: #173493;
+        --accent-soft: #EEF2FD;
+        --success: #1F6F54;
+
+        /* Typography */
+        --font-display: "Bricolage Grotesque", "Louis George Cafe", sans-serif;
+        --font-serif: "Newsreader", Georgia, serif;
+        --font-sans: "Louis George Cafe", -apple-system, BlinkMacSystemFont, sans-serif;
+
+        /* Fluid type scale */
+        --step--1: 0.8125rem;
+        --step-0: 0.9375rem;
+        --step-1: 1.0625rem;
+        --step-2: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
+        --step-3: clamp(2rem, 1.5rem + 2.2vw, 3.125rem);
+        --step-hero: clamp(2.5rem, 1.8rem + 3.4vw, 4.5rem);
+
+        /* Spacing (4pt rhythm) */
+        --s-1: 0.25rem;
+        --s-2: 0.5rem;
+        --s-3: 0.75rem;
+        --s-4: 1rem;
+        --s-5: 1.25rem;
+        --s-6: 1.5rem;
+        --s-8: 2rem;
+        --s-10: 2.5rem;
+        --s-12: 3rem;
+        --s-16: 4rem;
+        --s-20: 5rem;
+
+        /* Radii & Shadows */
+        --radius-xs: 6px;
+        --radius-s: 12px;
+        --radius-m: 18px;
+        --radius-l: 24px;
+        --radius-pill: 999px;
+        --shadow-soft: 0 12px 32px rgba(29, 21, 27, 0.06);
+        --shadow-modal: 0 24px 64px rgba(29, 21, 27, 0.22);
+
+        /* Motion */
+        --dur: 220ms;
+        --ease: cubic-bezier(0.2, 0, 0, 1);
+
+        /* Container */
+        --max-w: 1240px;
+      }
+    }
+
+    @layer base {
+      body {
+        font-family: var(--font-sans);
+        font-size: var(--step-0);
+        line-height: 1.55;
+        color: var(--ink);
+        background-color: var(--bg);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body.no-scroll {
+        overflow: hidden;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    }
+
+    @layer layout {
+      .container {
+        width: 100%;
+        max-width: var(--max-w);
+        margin-inline: auto;
+        padding-inline: var(--s-5);
+      }
+
+      @media (min-width: 768px) {
+        .container { padding-inline: var(--s-8); }
+      }
+
+      .section {
+        padding-block: var(--s-8);
+      }
+
+      @media (min-width: 960px) {
+        .section { padding-block: var(--s-12); }
+      }
+
+      .section--soft {
+        background-color: var(--surface-soft);
+      }
+
+      .section--white {
+        background-color: var(--surface);
+      }
+    }
+
+    @layer components {
+      /* Announcement Bar */
+      .announcement {
+        background: var(--plum-bar);
+        color: #FAF8F6;
+        font-size: 0.75rem;
+        letter-spacing: 0.04em;
+        text-align: center;
+        padding: 0.55rem var(--s-4);
+        line-height: 1.3;
+      }
+
+      .announcement__desktop { display: none; }
+      .announcement__mobile { display: inline; }
+      @media (min-width: 640px) {
+        .announcement { font-size: 0.8125rem; }
+        .announcement__desktop { display: inline; }
+        .announcement__mobile { display: none; }
+      }
+
+      /* Header */
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(16px) saturate(1.4);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+        gap: var(--s-4);
+      }
+
+      @media (min-width: 960px) {
+        .header__inner { height: 74px; }
+      }
+
+      .brand-logo {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+      }
+
+      .brand-logo img {
+        height: 30px;
+        width: auto;
+        object-fit: contain;
+      }
+
+      @media (min-width: 960px) {
+        .brand-logo img { height: 34px; }
+      }
+
+      /* Mobile/tablet: logo dead-centre in the header, hamburger left, bag right */
+      @media (max-width: 1023px) {
+        .header__inner { position: relative; }
+        .brand-logo {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          transform: translate(-50%, -50%);
+        }
+      }
+
+      .nav-desktop {
+        display: none;
+        align-items: center;
+        gap: clamp(1rem, 1.8vw, 1.75rem);
+      }
+
+      @media (min-width: 1024px) {
+        .nav-desktop { display: flex; }
+      }
+
+      .nav-desktop a {
+        font-size: 0.875rem;
+        font-weight: 400;
+        color: var(--ink);
+        padding-block: 0.5rem;
+        position: relative;
+        transition: color var(--dur) var(--ease);
+      }
+
+      .nav-desktop a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 2px;
+        height: 1.5px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform var(--dur) var(--ease);
+      }
+
+      .nav-desktop a:hover,
+      .nav-desktop a:focus-visible { color: var(--accent); }
+      .nav-desktop a:hover::after { transform: scaleX(1); }
+
+      .header__actions {
+        display: flex;
+        align-items: center;
+        gap: var(--s-1);
+      }
+
+      .icon-btn {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-pill);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--ink);
+        transition: background-color var(--dur) var(--ease);
+      }
+
+      .icon-btn:hover { background-color: var(--surface-soft); }
+
+      .bag-badge {
+        position: absolute;
+        top: 5px;
+        right: 4px;
+        min-width: 18px;
+        height: 18px;
+        padding-inline: 5px;
+        border-radius: var(--radius-pill);
+        background: var(--accent);
+        color: #FFFFFF;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .bag-badge[hidden] { display: none; }
+
+      .mobile-menu-btn { display: inline-flex; }
+      @media (min-width: 1024px) {
+        .mobile-menu-btn { display: none; }
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 46px;
+        padding: 0.7rem 1.6rem;
+        border-radius: 3px;
+        font-size: 0.78rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+        white-space: nowrap;
+      }
+
+      .btn:active { transform: scale(0.985); }
+
+      .btn--primary {
+        background: var(--accent);
+        color: #FFFFFF;
+      }
+      .btn--primary:hover { background: var(--accent-hover); }
+
+      .btn--ink {
+        background: var(--ink);
+        color: #FFFFFF;
+      }
+      .btn--ink:hover { background: #33252F; }
+
+      .btn--ghost {
+        background: transparent;
+        color: var(--ink);
+        border: 0;
+        border-bottom: 1px solid var(--ink);
+        border-radius: 0;
+        padding: 0.6rem 0.1rem;
+        min-height: 44px;
+      }
+      .btn--ghost:hover {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+        background: transparent;
+      }
+
+      /* Hero: full-bleed real photo with gradient into text */
+      .hero { background: #1a1318; }
+
+      .hero__stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 2000 / 2665;
+        overflow: hidden;
+        background: #1a1318;
+      }
+
+      .hero__img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .hero__backdrop, .story-band__backdrop { display: none; }
+
+      .hero__content { z-index: 3; }
+      .hero__scrim {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(to top, rgba(22,13,19,0.88) 0%, rgba(22,13,19,0.72) 26%, rgba(22,13,19,0.38) 46%, rgba(22,13,19,0) 68%);
+      }
+
+      .hero__content {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: flex-end;
+      }
+
+      .hero__copy {
+        width: 100%;
+        max-width: var(--max-w);
+        margin-inline: auto;
+        padding: 0 var(--s-5) var(--s-6);
+        color: #FFFFFF;
+      }
+
+      .hero__eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #FFFFFF;
+        margin-bottom: var(--s-3);
+      }
+
+      .hero__eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #FFFFFF;
+      }
+
+      .hero__title {
+        font-family: var(--font-display);
+        font-size: clamp(2.6rem, 1.8rem + 3.4vw, 4.75rem);
+        font-weight: 700;
+        font-variation-settings: "opsz" 96;
+        line-height: 1.0;
+        letter-spacing: -0.025em;
+        color: #FFFFFF;
+        text-wrap: balance;
+        margin-bottom: var(--s-3);
+      }
+
+      .hero__title em {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        color: #FFFFFF;
+      }
+
+      .hero__sub {
+        font-size: var(--step-1);
+        color: rgba(255,255,255,0.92);
+        max-width: 40ch;
+        margin-bottom: var(--s-5);
+        line-height: 1.5;
+      }
+
+      .hero__ctas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s-5);
+        align-items: center;
+      }
+
+      .btn--light { background: #FFFFFF; color: var(--ink); }
+      .btn--light:hover { background: #EFEAE4; }
+
+      .btn--ghost-light { color: #FFFFFF; border-bottom-color: rgba(255,255,255,0.85); }
+      .btn--ghost-light:hover { color: #FFFFFF; border-bottom-color: #FFFFFF; opacity: 0.85; }
+
+      .hero__meta {
+        display: none;
+        margin-top: var(--s-6);
+        padding-top: var(--s-4);
+        border-top: 1px solid rgba(255,255,255,0.28);
+        gap: var(--s-8);
+        font-size: 0.8125rem;
+        color: rgba(255,255,255,0.86);
+      }
+
+      .hero__meta strong {
+        display: block;
+        color: #FFFFFF;
+        font-weight: 500;
+        margin-bottom: 2px;
+      }
+
+      @media (max-width: 899px) {
+        .hero__stage {
+          aspect-ratio: 2000 / 2665;
+          height: auto;
+        }
+        .hero__stage { aspect-ratio: 2000 / 4100; }
+        /* Shift the model right (crops the curtain on the right) and let the photo fade into the dark base */
+        .hero__img {
+          left: 0; right: auto;
+          width: 150%; max-width: none; height: auto;
+          aspect-ratio: 2000 / 2665;
+          object-fit: cover; object-position: 0% 0%;
+          -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 56%, rgba(0,0,0,0) 80%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 56%, rgba(0,0,0,0) 80%);
+        }
+        .hero__title { font-size: 2.6rem; }
+        .hero__scrim { background:
+          linear-gradient(to top, rgba(22,13,19,0.97) 0%, rgba(22,13,19,0.93) 30%, rgba(22,13,19,0.72) 44%, rgba(22,13,19,0.32) 58%, rgba(22,13,19,0) 72%),
+          linear-gradient(to right, rgba(22,13,19,0.55) 0%, rgba(22,13,19,0.28) 45%, rgba(22,13,19,0) 80%); }
+        .hero__sub { font-size: 0.9375rem; margin-bottom: var(--s-4); }
+        .hero__copy { padding-bottom: var(--s-6); }
+      }
+
+      @media (min-width: 900px) {
+        .hero__stage {
+          aspect-ratio: auto;
+          height: clamp(560px, calc(100svh - 104px), 820px);
+          background: #7d7268;
+        }
+        .hero__img {
+          left: auto;
+          right: 0;
+          width: auto;
+          height: 100%;
+          aspect-ratio: 2000 / 2665;
+        }
+        .hero__backdrop {
+          display: block;
+          position: absolute;
+          inset: -8%;
+          width: 116%;
+          height: 116%;
+          object-fit: cover;
+          object-position: 20% 35%;
+          filter: blur(34px) brightness(0.62) saturate(0.85);
+          transform: scale(1.05);
+        }
+        .hero__img {
+          z-index: 1;
+          right: -7%;
+          -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%);
+          mask-image: linear-gradient(to right, transparent 0, #000 16%);
+        }
+        .hero__scrim {
+          z-index: 2;
+          --pw: calc(clamp(560px, calc(100svh - 104px), 820px) * 0.7505);
+          background:
+            linear-gradient(to right, rgba(22,13,19,0.62) 0%, rgba(22,13,19,0.5) calc(100% - var(--pw) - 4%), rgba(22,13,19,0.22) calc(100% - var(--pw) * 0.55), rgba(22,13,19,0) calc(100% - var(--pw) * 0.2)),
+            linear-gradient(to top, rgba(22,13,19,0.5) 0%, rgba(22,13,19,0.18) 24%, rgba(22,13,19,0) 45%);
+        }
+        .hero__content { align-items: center; }
+        .hero__copy { padding: 0 var(--s-8); }
+        .hero__copy > * { max-width: 560px; }
+        .hero__meta { display: flex; }
+      }
+
+      /* Section Header */
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: var(--s-3);
+        margin-bottom: var(--s-5);
+      }
+
+      .kicker {
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-subtle);
+        margin-bottom: var(--s-2);
+        display: block;
+      }
+
+      .section-title {
+        font-family: var(--font-display);
+        font-size: var(--step-3);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      .section-link {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink);
+        padding-block: 0.5rem;
+        border-bottom: 1px solid var(--ink);
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+      }
+
+      .section-link:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      /* What's Your Shade? Interactive Swatch Strip */
+      .shade-strip {
+        padding-block: var(--s-6) var(--s-5);
+        border-bottom: 1px solid var(--border);
+        background: var(--bg);
+      }
+
+      .shade-strip__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: var(--s-3);
+      }
+
+      .swatch-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .swatch-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        padding: 4px;
+        border: 1.5px solid transparent;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+      }
+
+      .swatch-btn:hover { transform: translateY(-2px); }
+
+      .swatch-btn[aria-pressed="true"] {
+        border-color: var(--ink);
+      }
+
+      .swatch-dot {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid rgba(29, 21, 27, 0.12);
+        display: block;
+      }
+
+      .swatch-all-btn {
+        min-height: 44px;
+        padding: 0 0.25rem;
+        margin-right: 0.5rem;
+        border: 0;
+        border-bottom: 1px solid var(--border-strong);
+        border-radius: 0;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        background: transparent;
+        transition: all var(--dur) var(--ease);
+      }
+
+      .swatch-all-btn[aria-pressed="true"] {
+        color: var(--ink);
+        border-bottom-color: var(--ink);
+      }
+
+      .shade-quote {
+        min-height: 2.8rem;
+        max-width: 52ch;
+      }
+
+      .shade-quote__name {
+        font-family: var(--font-serif);
+        font-size: 1.375rem;
+        font-weight: 500;
+        color: var(--ink);
+        margin-bottom: 0.15rem;
+      }
+
+      .shade-quote__line {
+        font-size: 0.9375rem;
+        color: var(--ink-muted);
+      }
+
+      /* Collections Showcase */
+      .collections-grid {
+        display: flex;
+        gap: 0.625rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.35rem;
+        scrollbar-width: none;
+      }
+      .collections-grid::-webkit-scrollbar { display: none; }
+      .collections-grid .collection-card {
+        flex: 0 0 66%;
+        scroll-snap-align: start;
+      }
+
+      @media (min-width: 900px) {
+        .collections-grid {
+          display: grid;
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: var(--s-5);
+          overflow-x: visible;
+          padding-bottom: 0;
+        }
+        .collections-grid .collection-card {
+          flex: none;
+        }
+      }
+
+      .collection-card {
+        position: relative;
+        text-align: left;
+        background: #1a1318;
+        border: 0;
+        border-radius: var(--radius-s);
+        overflow: hidden;
+        transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .collection-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-soft);
+        border-color: var(--border-strong);
+      }
+
+      .collection-card__media {
+        aspect-ratio: 2000 / 2592;
+        background: #1a1318;
+        overflow: hidden;
+        width: 100%;
+      }
+
+      .collection-card__media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 0%;
+        transition: transform 420ms var(--ease);
+      }
+
+      .collection-card:hover .collection-card__media img {
+        transform: scale(1.03);
+      }
+
+      .collection-card__media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(to top, rgba(22,13,19,0.86) 0%, rgba(22,13,19,0.6) 24%, rgba(22,13,19,0.15) 46%, rgba(22,13,19,0) 62%);
+      }
+
+      .collection-card__media { position: relative; }
+
+      .collection-card__body {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2;
+        padding: var(--s-4);
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        color: #FFFFFF;
+      }
+
+      .collection-card__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .collection-card__title {
+        font-family: var(--font-serif);
+        font-size: 1.375rem;
+        font-weight: 500;
+        color: #FFFFFF;
+      }
+
+      .collection-card__arrow {
+        color: #FFFFFF;
+        font-size: 1.1rem;
+        line-height: 1;
+        transition: transform var(--dur) var(--ease);
+      }
+
+      .collection-card:hover .collection-card__arrow { transform: translateX(3px); }
+
+      .tiny-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        border: 1px solid rgba(29, 21, 27, 0.12);
+      }
+
+      .collection-card__desc {
+        font-size: 0.8125rem;
+        color: rgba(255,255,255,0.88);
+        line-height: 1.4;
+      }
+
+      /* Filter Bar */
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--s-3);
+        margin-bottom: var(--s-5);
+      }
+
+      .filter-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 0.4rem;
+      }
+
+      .filter-pill {
+        min-height: 44px;
+        padding: 0 0.1rem;
+        margin-right: 0.9rem;
+        border-radius: 0;
+        border: 0;
+        border-bottom: 1px solid transparent;
+        background: transparent;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        transition: all var(--dur) var(--ease);
+      }
+
+      .filter-pill:hover { color: var(--ink); }
+
+      .filter-pill[aria-pressed="true"] {
+        color: var(--ink);
+        border-bottom-color: var(--ink);
+      }
+
+      .size-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; margin: -0.25rem 0 var(--s-5); }
+      .size-filter__toggle { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0 0.9rem; border: 1px solid rgba(31,19,27,0.22); border-radius: 3px; background: transparent; color: var(--ink); font-family: inherit; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease); }
+      .size-filter__toggle:hover { border-color: var(--ink); }
+      .size-filter__toggle[aria-expanded="true"], .size-filter__toggle.has-size { border-color: var(--ink); }
+      .size-filter__toggle.has-size { background: var(--ink); color: #fff; }
+      .size-filter__value { padding-left: 0.5rem; border-left: 1px solid rgba(255,255,255,0.4); font-weight: 700; letter-spacing: 0.06em; }
+      .size-filter__chev { transition: transform var(--dur) var(--ease); }
+      .size-filter__toggle[aria-expanded="true"] .size-filter__chev { transform: rotate(180deg); }
+      .size-filter__clear { min-height: 40px; padding: 0; border: 0; background: none; font-family: inherit; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      .size-filter__panel { flex: 1 0 100%; display: grid; gap: 0.9rem; margin-top: 0.5rem; padding: 1rem; border: 1px solid rgba(31,19,27,0.12); border-radius: 4px; background: var(--surface-soft, #F3EFEA); }
+      .size-filter__panel[hidden] { display: none; }
+      .size-filter__label { display: block; margin-bottom: 0.5rem; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); }
+      .size-filter__opts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+      .size-chip { min-width: 44px; min-height: 40px; padding: 0 0.7rem; border: 1px solid rgba(31,19,27,0.2); border-radius: 3px; background: #fff; color: var(--ink); font-family: inherit; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; cursor: pointer; transition: all var(--dur) var(--ease); }
+      .size-chip:hover { border-color: var(--ink); }
+      .size-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+      .size-chip--all { padding: 0 0.9rem; }
+      .shop-empty { grid-column: 1 / -1; text-align: center; padding: 2.5rem 1rem; color: var(--ink-muted); }
+      .shop-empty p { margin: 0 0 1rem; }
+      .shop-empty__btn { min-height: 44px; padding: 0 1.25rem; border: 1px solid var(--ink); border-radius: 3px; background: var(--ink); color: #fff; font-family: inherit; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+
+      .result-count {
+        font-size: 0.8125rem;
+        color: var(--ink-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+
+      @media (max-width: 767px) {
+        .filter-pills {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          scrollbar-width: none;
+          margin-inline: calc(-1 * var(--s-5));
+          padding-inline: var(--s-5);
+          -webkit-overflow-scrolling: touch;
+        }
+        .filter-pills::-webkit-scrollbar { display: none; }
+        .filter-pill { flex: 0 0 auto; white-space: nowrap; }
+        .filter-bar { margin-bottom: var(--s-4); }
+      }
+
+      /* Shop Product Grid */
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--s-5) 0.625rem;
+      }
+
+      @media (min-width: 768px) {
+        .product-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: var(--s-6) var(--s-4);
+        }
+      }
+
+      @media (min-width: 1080px) {
+        .product-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: var(--s-6) var(--s-4);
+        }
+      }
+
+      .product-card {
+        display: flex;
+        flex-direction: column;
+        gap: var(--s-2);
+      }
+
+      .product-card__media {
+        position: relative;
+        border-radius: var(--radius-s);
+        overflow: hidden;
+        background: var(--surface-soft);
+        cursor: pointer;
+      }
+
+      .product-card__media img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        transition: opacity 320ms var(--ease), transform 420ms var(--ease);
+      }
+
+      .product-card__img-hover {
+        position: absolute;
+        inset: 0;
+        height: 100% !important;
+        opacity: 0;
+      }
+
+      @media (hover: hover) {
+        .product-card:hover .product-card__img-hover { opacity: 1; }
+        .product-card:hover .product-card__img-main { transform: scale(1.02); }
+      }
+
+      .product-card__quick {
+        position: absolute;
+        left: 0.6rem;
+        right: 0.6rem;
+        bottom: 0.6rem;
+        min-height: 40px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(8px);
+        color: var(--ink);
+        font-size: 0.78rem;
+        font-weight: 500;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(29, 21, 27, 0.08);
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), background-color var(--dur) var(--ease);
+      }
+
+      @media (hover: hover) and (min-width: 768px) {
+        .product-card__quick { display: flex; }
+        .product-card:hover .product-card__quick,
+        .product-card__quick:focus-visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .product-card__quick:hover {
+        background: var(--ink);
+        color: #FFFFFF;
+      }
+
+      .product-card__meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-top: 0.15rem;
+      }
+
+      .product-card__col {
+        font-size: 0.6875rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-subtle);
+        font-weight: 500;
+      }
+
+      .product-card__title {
+        font-family: var(--font-sans);
+        font-size: 1.125rem;
+        font-weight: 500;
+        line-height: 1.25;
+        color: var(--ink);
+        text-align: left;
+      }
+
+      .product-card__title:hover { color: var(--accent); }
+
+      .price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .price-now {
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .price-was {
+        font-size: 0.8125rem;
+        color: var(--ink-subtle);
+        text-decoration: line-through;
+      }
+
+      .product-card__actions {
+        display: flex;
+        justify-content: flex-start;
+        gap: 1.1rem;
+        margin-top: auto;
+        padding-top: 0.25rem;
+      }
+
+      .card-action-btn {
+        flex: 0 0 auto;
+        min-height: 44px;
+        border-radius: 0;
+        border: 0;
+        border-bottom: 1px solid var(--border-strong);
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink);
+        background: transparent;
+        padding: 0 0.1rem;
+        transition: all var(--dur) var(--ease);
+      }
+
+      .card-action-btn:hover {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+        background: transparent;
+      }
+
+
+      /* Story band: full-bleed photo, gradient into text */
+      .story-band { background: #17120f; }
+      .story-band__stage { position: relative; width: 100%; overflow: hidden; }
+      .story-band__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+      .story-band__content { z-index: 3; }
+      .story-band__scrim { position: absolute; inset: 0; pointer-events: none; }
+      .story-band__content { position: absolute; inset: 0; display: flex; }
+      .story-band__copy { color: #FFFFFF; }
+      .story-band__kicker { color: rgba(255,255,255,0.85); }
+      .story-band__title { color: #FFFFFF; }
+      .story-band .story-band__quote, p.story-band__quote { color: #FFFFFF; }
+      .story-band__body { color: rgba(255,255,255,0.9); max-width: 48ch; margin-bottom: var(--s-5); }
+      .story-band__trust { border-top-color: rgba(255,255,255,0.28); }
+      .story-band__trust strong { color: #FFFFFF; }
+      .story-band__trust span { color: rgba(255,255,255,0.85); }
+
+      @media (max-width: 899px) {
+        .story-band__stage { aspect-ratio: 1 / 1; }
+        .story-band__img { object-fit: contain; object-position: 50% 0%; }
+        .story-band__scrim { background: linear-gradient(to top, rgba(18,12,10,0.96) 0%, rgba(18,12,10,0.9) 50%, rgba(18,12,10,0.8) 68%, rgba(18,12,10,0.4) 84%, rgba(18,12,10,0) 96%); }
+        .story-band__content { align-items: flex-end; }
+        .story-band__copy { width: 100%; padding: 0 var(--s-5) var(--s-6); }
+        .story-band__title { font-size: 1.875rem; }
+        .story-band__quote { font-size: 1.25rem; margin-block: var(--s-3); }
+        .story-band__body { display: none; }
+        .story-band__trust { padding-top: var(--s-4); }
+      }
+
+      @media (min-width: 900px) {
+        .story-band__stage { height: clamp(560px, 52vw, 760px); background: #3f3a34; }
+        .story-band__img { left: 0; right: auto; width: auto; height: 100%; aspect-ratio: 1 / 1; }
+        .story-band__backdrop {
+          display: block;
+          position: absolute;
+          inset: -8%;
+          width: 116%;
+          height: 116%;
+          object-fit: cover;
+          object-position: 80% 40%;
+          filter: blur(34px) brightness(0.5) saturate(0.8);
+          transform: scale(1.05);
+        }
+        .story-band__img {
+          z-index: 1;
+          -webkit-mask-image: linear-gradient(to left, transparent 0, #000 18%);
+          mask-image: linear-gradient(to left, transparent 0, #000 18%);
+        }
+        .story-band__scrim {
+          z-index: 2;
+          --sw: clamp(560px, 52vw, 760px);
+          background:
+            linear-gradient(to left, rgba(18,12,10,0.55) 0%, rgba(18,12,10,0.45) calc(100% - var(--sw) - 4%), rgba(18,12,10,0.2) calc(100% - var(--sw) * 0.5), rgba(18,12,10,0) calc(100% - var(--sw) * 0.15));
+        }
+        .story-band__content { align-items: center; justify-content: flex-end; }
+        .story-band__copy {
+          width: 100%;
+          max-width: var(--max-w);
+          margin-inline: auto;
+          padding-inline: var(--s-8);
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+        }
+        .story-band__copy > * { width: min(46%, 560px); }
+      }
+
+      /* Editorial Split (Brand Story & Gift Box) */
+      .editorial-split {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--s-5);
+        align-items: center;
+      }
+
+      @media (min-width: 900px) {
+        .editorial-split {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: var(--s-10);
+        }
+        .editorial-split--reverse .editorial-split__media { order: 2; }
+      }
+
+      .editorial-split__media {
+        border-radius: var(--radius-l);
+        overflow: hidden;
+        background: var(--surface-soft);
+        aspect-ratio: 3 / 4;
+        width: 100%;
+      }
+
+      .editorial-split__media--square { aspect-ratio: 1 / 1; }
+      .editorial-split__media--tall { aspect-ratio: 2 / 3; max-width: 460px; margin-inline: auto; }
+
+      .editorial-split__media img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .editorial-split__quote {
+        font-family: var(--font-serif);
+        font-size: var(--step-2);
+        line-height: 1.25;
+        color: var(--ink);
+        margin-block: var(--s-4) var(--s-5);
+      }
+
+      .editorial-split__body {
+        color: var(--ink-muted);
+        max-width: 50ch;
+        margin-bottom: var(--s-6);
+      }
+
+      .trust-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--s-3);
+        padding-top: var(--s-6);
+        border-top: 1px solid var(--border);
+      }
+
+      .trust-strip strong {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink);
+        margin-bottom: 2px;
+      }
+
+      .trust-strip span {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+
+      /* Footer */
+      .footer {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding-block: var(--s-10) var(--s-6);
+      }
+
+      .footer__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--s-6);
+        padding-bottom: var(--s-8);
+        border-bottom: 1px solid var(--border);
+      }
+
+      @media (min-width: 800px) {
+        .footer__grid {
+          grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+        }
+      }
+
+      .footer__logo {
+        height: 30px;
+        width: auto;
+        margin-bottom: var(--s-4);
+      }
+
+      .footer__desc {
+        font-size: 0.875rem;
+        color: var(--ink-muted);
+        max-width: 34ch;
+        margin-bottom: var(--s-3);
+      }
+
+      .footer__heading {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink);
+        margin-bottom: var(--s-4);
+      }
+
+      .footer__links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        font-size: 0.875rem;
+        color: var(--ink-muted);
+      }
+
+      .footer__links a:hover { color: var(--ink); }
+
+      .newsletter-form {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: var(--s-3);
+      }
+
+      .newsletter-form input {
+        flex: 1;
+        min-width: 0;
+        min-height: 44px;
+        padding: 0 1rem;
+        border-radius: 3px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg);
+        font-size: 0.875rem;
+      }
+
+      .footer__insta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin-top: 1rem;
+        min-height: 44px;
+        padding: 0 1rem;
+        border: 1px solid rgba(31,19,27,0.28);
+        border-radius: 3px;
+        color: #1F131B;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+        transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .footer__insta:hover { background: #1F131B; border-color: #1F131B; color: #FFFFFF; }
+      .footer__insta svg { flex: none; }
+
+      .footer__bottom {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--s-4);
+        padding-top: var(--s-6);
+        font-size: 0.8125rem;
+        color: var(--ink-subtle);
+      }
+
+      .payment-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+
+      .payment-pills span {
+        font-size: 0.72rem;
+        padding: 0.25rem 0.55rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xs);
+        color: var(--ink-muted);
+        background: var(--bg);
+      }
+
+      /* Drawers */
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        background: rgba(29, 21, 27, 0.45);
+        backdrop-filter: blur(4px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--dur) var(--ease);
+      }
+
+      .backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .drawer {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        z-index: 90;
+        width: min(100vw, 420px);
+        background: var(--surface);
+        box-shadow: var(--shadow-modal);
+        display: flex;
+        flex-direction: column;
+        transition: transform 280ms var(--ease);
+      }
+
+      .drawer--left {
+        left: 0;
+        transform: translateX(-100%);
+      }
+
+      .drawer--right {
+        right: 0;
+        transform: translateX(100%);
+      }
+
+      .drawer.is-open {
+        transform: translateX(0);
+      }
+
+      .drawer__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--s-4) var(--s-5);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .drawer__title {
+        font-family: var(--font-display);
+        font-size: 1.375rem;
+        font-weight: 500;
+      }
+
+      .drawer__body {
+        flex: 1;
+        overflow-y: auto;
+        padding: var(--s-5);
+      }
+
+      .drawer__foot {
+        padding: var(--s-5);
+        border-top: 1px solid var(--border);
+        background: var(--bg);
+      }
+
+      .mobile-nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .mobile-nav-list a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 48px;
+        padding: 0.5rem 0.25rem;
+        font-family: var(--font-display);
+        font-size: 1.375rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      /* Bag Delivery Bar & Items */
+      .delivery-meter {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-s);
+        padding: var(--s-4);
+        margin-bottom: var(--s-5);
+      }
+
+      .delivery-meter__text {
+        font-size: 0.8125rem;
+        color: var(--ink);
+        margin-bottom: 0.55rem;
+        font-weight: 500;
+      }
+
+      .delivery-meter__track {
+        height: 6px;
+        border-radius: var(--radius-pill);
+        background: var(--border);
+        overflow: hidden;
+      }
+
+      .delivery-meter__fill {
+        height: 100%;
+        background: var(--accent);
+        border-radius: var(--radius-pill);
+        transition: width 260ms var(--ease), background-color 260ms var(--ease);
+      }
+
+      .delivery-meter__fill.is-free {
+        background: var(--success);
+      }
+
+      .bag-items {
+        display: flex;
+        flex-direction: column;
+        gap: var(--s-4);
+      }
+
+      .bag-item {
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: var(--s-4);
+        padding-bottom: var(--s-4);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .bag-item__img {
+        width: 76px;
+        height: 100px;
+        border-radius: var(--radius-xs);
+        object-fit: contain;
+        background: var(--surface-soft);
+      }
+
+      .bag-item__top {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.5rem;
+        align-items: flex-start;
+      }
+
+      .bag-item__title {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        line-height: 1.25;
+        font-weight: 500;
+      }
+
+      .bag-item__meta {
+        font-size: 0.8125rem;
+        color: var(--ink-muted);
+        margin-block: 0.25rem 0.6rem;
+      }
+
+      .bag-item__controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .qty-stepper {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--border-strong);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .qty-stepper button {
+        width: 40px;
+        height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+      }
+
+      .qty-stepper span {
+        min-width: 24px;
+        text-align: center;
+        font-size: 0.875rem;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .remove-btn {
+        font-size: 0.78rem;
+        color: var(--ink-subtle);
+        text-decoration: underline;
+        min-height: 44px;
+        padding-inline: 0.35rem;
+      }
+
+      .gift-upsell {
+        display: flex;
+        align-items: center;
+        gap: var(--s-3);
+        padding: var(--s-3);
+        margin-top: var(--s-5);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-s);
+        background: var(--bg);
+      }
+
+      .gift-upsell img {
+        width: 56px;
+        height: 56px;
+        border-radius: var(--radius-xs);
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+
+      .gift-upsell__info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .gift-upsell__info strong {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      .gift-upsell__info span {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+
+      .gift-toggle {
+        min-height: 44px;
+        padding: 0 0.95rem;
+        border-radius: 3px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-size: 0.72rem !important;
+        border: 1px solid var(--ink);
+        font-size: 0.78rem;
+        font-weight: 500;
+        flex-shrink: 0;
+      }
+
+      .gift-toggle[aria-pressed="true"] {
+        background: var(--ink);
+        color: #FFFFFF;
+      }
+
+      .bag-summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 0.45rem;
+        font-size: 0.9375rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .bag-summary-row--total {
+        font-weight: 600;
+        font-size: 1.0625rem;
+        padding-top: 0.45rem;
+        margin-bottom: var(--s-4);
+        border-top: 1px solid var(--border);
+      }
+
+      /* Product Detail Modal (PDP) */
+      .modal-wrap {
+        position: fixed;
+        inset: 0;
+        z-index: 95;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity var(--dur) var(--ease);
+      }
+
+      @media (min-width: 768px) {
+        .modal-wrap {
+          align-items: center;
+          padding: var(--s-6);
+        }
+      }
+
+      .modal-wrap.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .pdp-modal {
+        width: 100%;
+        max-width: 960px;
+        max-height: 92dvh;
+        background: var(--surface);
+        border-radius: var(--radius-l) var(--radius-l) 0 0;
+        box-shadow: var(--shadow-modal);
+        overflow-y: auto;
+        position: relative;
+        transform: translateY(16px);
+        transition: transform 260ms var(--ease);
+      }
+
+      @media (min-width: 768px) {
+        .pdp-modal {
+          border-radius: var(--radius-l);
+          max-height: 88dvh;
+        }
+      }
+
+      .modal-wrap.is-open .pdp-modal {
+        transform: translateY(0);
+      }
+
+      .pdp-close {
+        position: sticky;
+        top: var(--s-3);
+        float: right;
+        margin: var(--s-3) var(--s-3) 0 0;
+        z-index: 5;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid var(--border);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .pdp-grid {
+        clear: both;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--s-5);
+        padding: 0 var(--s-5) var(--s-6);
+      }
+
+      @media (min-width: 768px) {
+        .pdp-grid {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: var(--s-8);
+          padding: var(--s-6) var(--s-8) var(--s-8);
+          margin-top: -3.2rem;
+        }
+      }
+
+      .pdp-main-img {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        margin-inline: auto;
+        height: auto;
+        max-height: 300px;
+        border-radius: var(--radius-m);
+        object-fit: contain;
+        background: var(--surface-soft);
+      }
+
+      @media (min-width: 768px) {
+        .pdp-main-img { max-height: 600px; }
+      }
+
+
+      .pdp-thumbs {
+        display: flex;
+        gap: 0.6rem;
+        margin-top: var(--s-3);
+      }
+
+      .pdp-thumb {
+        width: 60px;
+        height: 76px;
+        border-radius: var(--radius-xs);
+        overflow: hidden;
+        border: 2px solid transparent;
+        padding: 0;
+        background: var(--surface-soft);
+      }
+
+      .pdp-thumb[aria-pressed="true"] {
+        border-color: var(--ink);
+      }
+
+      .pdp-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .pdp-info {
+        display: flex;
+        flex-direction: column;
+        gap: var(--s-4);
+      }
+
+      .pdp-title {
+        font-family: var(--font-serif);
+        font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);
+        font-weight: 500;
+        line-height: 1.15;
+      }
+
+      .size-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .size-btn {
+        min-width: 52px;
+        min-height: 44px;
+        padding: 0 0.9rem;
+        border-radius: var(--radius-xs);
+        border: 1px solid var(--border-strong);
+        font-size: 0.875rem;
+        font-weight: 500;
+        background: var(--surface);
+        transition: all var(--dur) var(--ease);
+      }
+
+      .size-btn[aria-pressed="true"] {
+        background: var(--ink);
+        color: #FFFFFF;
+        border-color: var(--ink);
+      }
+
+      .accordion {
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .accordion__trigger {
+        width: 100%;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-align: left;
+      }
+
+      .accordion__panel {
+        padding-bottom: var(--s-4);
+        font-size: 0.84rem;
+        color: var(--ink-muted);
+        line-height: 1.55;
+      }
+
+      .accordion__panel[hidden] { display: none; }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        left: 50%;
+        top: var(--s-5);
+        z-index: 120;
+        transform: translate(-50%, -16px);
+        background: var(--plum-bar);
+        color: #FFFFFF;
+        padding: 0.85rem 1.35rem;
+        border-radius: var(--radius-pill);
+        font-size: 0.875rem;
+        box-shadow: var(--shadow-modal);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+        max-width: calc(100vw - 2rem);
+        text-align: center;
+      }
+
+      .toast.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    }
+  
+      /* Gift band: full-bleed real photo, gradient into text */
+      .gift-band { background: #d9dbe4; }
+      .gift-band__stage { position: relative; width: 100%; overflow: hidden; }
+      .gift-band__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .gift-band__backdrop { display: none; }
+      .gift-band__scrim { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+      .gift-band__content { position: absolute; inset: 0; display: flex; z-index: 3; }
+      .gift-band__title { color: var(--ink); }
+      .gift-band__body { color: var(--ink); max-width: 46ch; margin: var(--s-4) 0 var(--s-5); }
+
+      @media (max-width: 899px) {
+        .gift-band__stage { aspect-ratio: 2 / 3; }
+        .gift-band__img { object-position: 50% 0%; }
+        .gift-band__scrim { background: linear-gradient(to top, rgba(236,236,242,0.97) 0%, rgba(236,236,242,0.94) 40%, rgba(236,236,242,0.7) 52%, rgba(236,236,242,0) 66%); }
+        .gift-band__content { align-items: flex-end; }
+        .gift-band__copy { width: 100%; padding: 0 var(--s-5) var(--s-6); }
+        .gift-band__title { font-size: 2rem; }
+        .gift-band__body { font-size: 0.9375rem; margin-block: var(--s-3) var(--s-4); }
+      }
+
+      @media (min-width: 900px) {
+        .gift-band__stage { height: clamp(540px, 50vw, 740px); }
+        .gift-band__img { left: auto; right: 0; width: auto; height: 100%; aspect-ratio: 2 / 3; object-fit: contain; z-index: 1; }
+        .gift-band__backdrop {
+          display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+          object-fit: cover; object-position: 50% 60%;
+          filter: blur(22px) brightness(1.02) saturate(0.95); transform: scale(1.2);
+        }
+        .gift-band__img {
+          -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%);
+          mask-image: linear-gradient(to right, transparent 0, #000 22%);
+        }
+        .gift-band__scrim {
+          --gw: calc(clamp(540px, 50vw, 740px) * 0.6667);
+          background: linear-gradient(to right, rgba(226,227,235,0.86) 0%, rgba(226,227,235,0.8) calc(100% - var(--gw) - 6%), rgba(226,227,235,0.35) calc(100% - var(--gw) * 0.72), rgba(226,227,235,0) calc(100% - var(--gw) * 0.45));
+        }
+        .gift-band__content { align-items: center; }
+        .gift-band__copy { width: 100%; max-width: var(--max-w); margin-inline: auto; padding-inline: var(--s-8); }
+        .gift-band__copy > * { max-width: min(46%, 560px); }
+      }
+
+      /* Contrast fixes over photo gradients */
+      .story-band .story-band__trust strong { color: #FFFFFF; }
+      .story-band .story-band__trust span { color: rgba(255,255,255,0.88); }
+      .story-band .story-band__kicker { color: #FFFFFF; }
+      .gift-band .gift-band__kicker { color: #3a2f36; }
+      .collection-card__media::after {
+        background: linear-gradient(to top, rgba(22,13,19,0.92) 0%, rgba(22,13,19,0.74) 26%, rgba(22,13,19,0.28) 48%, rgba(22,13,19,0) 64%);
+      }
+
+      /* Blue feature: real full-length Candy Blue HQ shot, gradient into text */
+      .blue-band { background: #141a2e; color: #FFFFFF; }
+      .blue-band__stage { position: relative; width: 100%; overflow: hidden; }
+      .blue-band__backdrop { display: none; }
+      .blue-band__img { display: block; width: 100%; height: auto; }
+      .blue-band__scrim { position: absolute; pointer-events: none; z-index: 2; }
+      .blue-band__content { position: relative; z-index: 3; }
+      .blue-band__kicker { color: rgba(255,255,255,0.88); }
+      .blue-band__title { color: #FFFFFF; }
+      .blue-band__title em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+      .blue-band__body { color: rgba(255,255,255,0.92); max-width: 44ch; margin: var(--s-3) 0 var(--s-5); line-height: 1.6; }
+      @media (max-width: 899px) {
+        .blue-band__img { -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); }
+        .blue-band__scrim { display: none; }
+        .blue-band__copy { padding: var(--s-2) var(--s-5) var(--s-8); }
+        .blue-band__title { font-size: 2rem; }
+        .blue-band__body { font-size: 0.9375rem; }
+      }
+      @media (min-width: 900px) {
+        .blue-band__stage { height: clamp(600px, 56vw, 820px); }
+        .blue-band__img { position: absolute; top: 0; left: 0; width: auto; height: 100%; aspect-ratio: 3703 / 4800; z-index: 1;
+          -webkit-mask-image: linear-gradient(to left, transparent 0, #000 16%); mask-image: linear-gradient(to left, transparent 0, #000 16%); }
+        .blue-band__backdrop { display: block; position: absolute; inset: -8%; width: 116%; height: 116%; object-fit: cover; object-position: 70% 40%; filter: blur(36px) brightness(0.42) saturate(1.1); transform: scale(1.05); }
+        .blue-band__scrim { inset: 0; --bw: calc(clamp(600px, 56vw, 820px) * 0.7715);
+          background: linear-gradient(to left, rgba(14,18,36,0.35) 0%, rgba(14,18,36,0.25) calc(100% - var(--bw) - 4%), rgba(14,18,36,0) calc(100% - var(--bw) * 0.6)); }
+        .blue-band__content { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; }
+        .blue-band__copy { width: 100%; max-width: var(--max-w); margin-inline: auto; padding-inline: var(--s-8); display: flex; flex-direction: column; align-items: flex-end; }
+        .blue-band__copy > * { width: min(44%, 540px); }
+        .blue-band__title { font-size: clamp(2.25rem, 3.4vw, 3.25rem); }
+      }
+
+      /* H1-scale display headings (semantic h2/h3/p, visual H1 size) */
+      .display-xl { font-family: var(--font-display); font-weight: 700; font-variation-settings: "opsz" 96; font-size: clamp(2.25rem, 4.5vw, 3.6rem); line-height: 1.02; letter-spacing: -0.025em; color: #FFFFFF; text-wrap: balance; margin: 0; }
+      .display-xl em { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+
+      /* Teddy Brown feature: flipped Candy Blue band on espresso */
+      .teddy-band { background: #241712; }
+      @media (min-width: 900px) {
+        .teddy-band .blue-band__img { left: auto; right: 0; aspect-ratio: 3375 / 4385;
+          -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%); mask-image: linear-gradient(to right, transparent 0, #000 16%); }
+        .teddy-band .blue-band__backdrop { object-position: 30% 40%; filter: blur(36px) brightness(0.38) saturate(1.05); }
+        .teddy-band .blue-band__scrim { --bw: calc(clamp(600px, 56vw, 820px) * 0.7697);
+          background: linear-gradient(to right, rgba(36,23,18,0.35) 0%, rgba(36,23,18,0.25) calc(100% - var(--bw) - 4%), rgba(36,23,18,0) calc(100% - var(--bw) * 0.6)); }
+        .teddy-band .blue-band__content { justify-content: flex-start; }
+        .teddy-band .blue-band__copy { align-items: flex-start; }
+      }
+
+      /* Collection features + collection intro banner share one layout */
+      .collections-showcase { background: #FFFFFF; padding-top: var(--s-8); }
+      .collections-showcase__head { margin-bottom: var(--s-5); }
+      .col-feature, .col-intro { background: var(--cf-bg, #1d151b); color: #FFFFFF; }
+      .col-intro[hidden] { display: none; }
+      .col-feature__stage, .col-intro__stage { position: relative; width: 100%; overflow: hidden; }
+      .col-feature__backdrop, .col-intro__backdrop { display: none; }
+      .col-feature__img, .col-intro__img { display: block; width: 100%; height: auto;
+        -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); }
+      .col-feature__content, .col-intro__content { position: relative; z-index: 3; }
+      .col-feature__kicker, .col-intro__kicker { color: rgba(255,255,255,0.88); }
+      .col-feature__body, .col-intro__body { color: rgba(255,255,255,0.94); max-width: 42ch; margin: var(--s-3) 0 var(--s-5); line-height: 1.6; }
+      .col-feature__copy, .col-intro__copy { padding: var(--s-2) var(--s-5) var(--s-8); }
+      .col-feature__copy .btn, .col-intro__copy .col-intro__back { width: auto; align-self: flex-start; }
+      @media (min-width: 900px) { .col-feature:not(.col-feature--flip) .col-feature__copy .btn, .col-intro__copy .col-intro__back { align-self: flex-start; } }
+      .col-intro__back { background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,0.8); color: #FFFFFF; min-height: 44px; padding: 0.5rem 0.1rem; font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+      .col-intro__back:hover { border-bottom-color: #FFFFFF; }
+      @media (min-width: 900px) {
+        .collections-showcase { padding-top: var(--s-12); }
+        .col-feature__stage, .col-intro__stage { height: clamp(560px, 50vw, 760px); }
+        .col-feature__img, .col-intro__img { position: absolute; top: 0; left: 0; width: auto; height: 100%; aspect-ratio: 3 / 4; object-fit: contain; z-index: 1;
+          -webkit-mask-image: linear-gradient(to left, transparent 0, #000 16%); mask-image: linear-gradient(to left, transparent 0, #000 16%); }
+        .col-feature__backdrop, .col-intro__backdrop { display: block; position: absolute; inset: -8%; width: 116%; height: 116%; object-fit: cover; object-position: 70% 40%; filter: blur(36px) brightness(0.36) saturate(1.1); transform: scale(1.05); }
+        .col-feature__content, .col-intro__content { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; }
+        .col-feature__copy, .col-intro__copy { width: 100%; max-width: var(--max-w); margin-inline: auto; padding-inline: var(--s-8); display: flex; flex-direction: column; align-items: flex-end; }
+        .col-feature__copy > *, .col-intro__copy > * { width: min(44%, 540px); }
+        .col-feature--flip .col-feature__img { left: auto; right: 0;
+          -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%); mask-image: linear-gradient(to right, transparent 0, #000 16%); }
+        .col-feature--flip .col-feature__backdrop { object-position: 30% 40%; }
+        .col-feature--flip .col-feature__content { justify-content: flex-start; }
+        .col-feature--flip .col-feature__copy { align-items: flex-start; }
+      }
+
+      /* Desktop: deepen the blurred panel behind the copy so tinted shade words keep >= 4.5:1 */
+      @media (min-width: 900px) {
+        .col-feature__backdrop, .col-intro__backdrop { filter: blur(36px) brightness(0.22) saturate(1.1); }
+        .blue-band__backdrop { filter: blur(36px) brightness(0.32) saturate(1.1); }
+        .teddy-band .blue-band__backdrop { filter: blur(36px) brightness(0.32) saturate(1.05); }
+      }
+
+      /* Louis George Cafe body/UI face */
+      @font-face {
+        font-family: "Louis George Cafe";
+        src: url("./fonts/louis-george-cafe-light.ttf") format("truetype");
+        font-weight: 300;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Louis George Cafe";
+        src: url("./fonts/louis-george-cafe-light-italic.ttf") format("truetype");
+        font-weight: 300;
+        font-style: italic;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Louis George Cafe";
+        src: url("./fonts/louis-george-cafe-regular.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Louis George Cafe";
+        src: url("./fonts/louis-george-cafe-italic.ttf") format("truetype");
+        font-weight: 400;
+        font-style: italic;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Louis George Cafe";
+        src: url("./fonts/louis-george-cafe-bold.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Louis George Cafe";
+        src: url("./fonts/louis-george-cafe-bold-italic.ttf") format("truetype");
+        font-weight: 700;
+        font-style: italic;
+        font-display: swap;
+      }
+
+      /* Brugty display face for headers */
+      @font-face {
+        font-family: "Brugty";
+        src: url("./fonts/Brugty.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      .hero__title, .section-title, .display-xl {
+        font-family: "Brugty", "Bricolage Grotesque", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-synthesis: none;
+        letter-spacing: 0.005em;
+        line-height: 1.06;
+      }
+      .hero__title { line-height: 1.04; }
+      .hero__title em, .hero__title span,
+      .section-title em, .section-title span,
+      .display-xl em, .display-xl span,
+      .blue-band__title em {
+        font-family: "Brugty", "Bricolage Grotesque", sans-serif;
+        font-style: normal;
+        font-weight: 400;
+        font-synthesis: none;
+        letter-spacing: 0.005em;
+      }
+      /* Secondary headings and sign-offs: bold Louis George Cafe, H3 scale */
+      .section-title.script-title,
+      .section-title.script-title span {
+        font-family: "Louis George Cafe", sans-serif;
+        font-weight: 700;
+        font-style: normal;
+        letter-spacing: -0.01em;
+        line-height: 1.15;
+      }
+      .section-title.script-title { font-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem); padding-block: 0; }
+      .shade-quote__name { font-family: "Louis George Cafe", sans-serif; font-weight: 700; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.005em; }
+      .signoff { font-family: "Louis George Cafe", sans-serif; font-weight: 700; font-style: normal; letter-spacing: 0.01em; line-height: 1.1; margin: var(--s-4) 0 0; }
+      .story-band__signoff { color: #FFFFFF; font-size: 1.5rem; }
+      .footer__signoff { color: #1F131B; font-size: 1.375rem; margin: 0 0 0.2rem; }
+      @media (max-width: 767px) {
+        .section-title.script-title { font-size: 1.5rem; white-space: nowrap; }
+        .shade-quote__name, .signoff, .co-offer h3 { white-space: nowrap; }
+        .collections-showcase .section-head { flex-direction: column; align-items: flex-start; }
+        .shade-quote__name { font-size: 1.1875rem; }
+        .story-band__signoff { font-size: 1.375rem; }
+        .footer__signoff { font-size: 1.25rem; }
+        .co-offer h3 { font-size: 1.25rem; }
+      }
+
+      /* Per-card thumb-swipe image carousel */
+      .card-carousel { position: relative; width: 100%; }
+      .card-carousel__track {
+        display: flex; overflow-x: auto; overflow-y: hidden;
+        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; touch-action: pan-x pan-y; overscroll-behavior-x: contain;
+      }
+      .card-carousel__track::-webkit-scrollbar { display: none; }
+      .card-carousel__slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; aspect-ratio: 3 / 4; background: var(--surface-soft); }
+      .product-card__media .card-carousel__slide img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 20%; display: block; -webkit-user-drag: none; user-select: none; }
+      .card-carousel__dots { position: absolute; left: 50%; top: 6px; bottom: auto; transform: translateX(-50%); display: flex; gap: 2px; z-index: 4; padding: 2px 4px; border-radius: 999px; background: rgba(255,255,255,0.62); }
+      .card-carousel__dot { width: 22px; height: 22px; border: 0; padding: 0; background: transparent; display: grid; place-items: center; cursor: pointer; }
+      .card-carousel__dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: rgba(31,19,27,0.35); transition: background 200ms, transform 200ms; }
+      .card-carousel__dot[aria-current="true"]::before { background: #1F131B; transform: scale(1.25); }
+      .card-carousel__arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 4; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.88); color: #1F131B; display: none; place-items: center; cursor: pointer; opacity: 0; transition: opacity 200ms; font-size: 1.1rem; line-height: 1; }
+      .card-carousel__arrow--prev { left: 8px; }
+      .card-carousel__arrow--next { right: 8px; }
+      @media (hover: hover) and (min-width: 900px) {
+        .card-carousel__arrow { display: grid; }
+        .product-card:hover .card-carousel__arrow, .card-carousel:focus-within .card-carousel__arrow { opacity: 1; }
+        .card-carousel__arrow:disabled { opacity: 0 !important; }
+      }
+
+      /* Light studio panels so the exact deep garment colours stay true and readable */
+      .panel-light .blue-band__title, .panel-light .col-feature__title, .panel-light .col-intro__title, .panel-light.blue-band { color: #1F131B; }
+      .panel-light .blue-band__kicker, .panel-light .col-feature__kicker, .panel-light .col-intro__kicker { color: rgba(31,19,27,0.78); }
+      .panel-light .blue-band__body, .panel-light .col-feature__body, .panel-light .col-intro__body { color: rgba(31,19,27,0.86); }
+      .panel-light .btn--light { background: #1F131B; color: #FFFFFF; }
+      .panel-light .btn--light:hover { background: #3a2a33; }
+      .panel-light .btn--ghost-light { color: #1F131B; border-bottom-color: rgba(31,19,27,0.7); }
+      .panel-light .col-intro__back { color: #1F131B; border-bottom-color: rgba(31,19,27,0.7); }
+      .candy-band { background: #EEF1F6; }
+      .teddy-band { background: #E9E2D9; color: #231712; }
+      .teddy-band .blue-band__title { color: #231712; }
+      @media (min-width: 900px) {
+        .candy-band .blue-band__backdrop { filter: blur(36px) brightness(1.04) saturate(0.55); }
+        .candy-band .blue-band__scrim { background: linear-gradient(to left, rgba(238,241,246,0.55) 0%, rgba(238,241,246,0.35) calc(100% - var(--bw) - 4%), rgba(238,241,246,0) calc(100% - var(--bw) * 0.6)); }
+        .teddy-band .blue-band__backdrop { filter: blur(36px) brightness(1.06) saturate(0.6); }
+        .teddy-band .blue-band__scrim { background: linear-gradient(to right, rgba(233,226,217,0.55) 0%, rgba(233,226,217,0.35) calc(100% - var(--bw) - 4%), rgba(233,226,217,0) calc(100% - var(--bw) * 0.6)); }
+      }
+      .panel-light .col-feature__title em, .panel-light .col-intro__title em { font-style: normal; }
+      @media (min-width: 900px) {
+      .col-feature.panel-light .col-feature__backdrop, .col-intro.panel-light .col-intro__backdrop { filter: blur(36px) brightness(1.05) saturate(0.55); }
+      }
+      @media (min-width: 900px) {
+        .col-feature.panel-light .col-feature__stage::after, .col-intro.panel-light .col-intro__stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+          background: linear-gradient(to right, color-mix(in srgb, var(--cf-bg) 60%, transparent) 0%, color-mix(in srgb, var(--cf-bg) 30%, transparent) 40%, transparent 62%); }
+        .col-feature--flip.panel-light .col-feature__stage::after { background: linear-gradient(to left, color-mix(in srgb, var(--cf-bg) 60%, transparent) 0%, color-mix(in srgb, var(--cf-bg) 30%, transparent) 40%, transparent 62%); }
+        .col-intro.panel-light .col-intro__stage::after { background: linear-gradient(to right, color-mix(in srgb, var(--cf-bg) 60%, transparent) 0%, color-mix(in srgb, var(--cf-bg) 30%, transparent) 40%, transparent 62%); }
+      }
+
+      /* Best Sellers / New In rows */
+      .edit-row--soft { background: var(--surface-soft, #F4F0EB); }
+      .edit-row__grid { grid-auto-flow: column; grid-auto-columns: 72%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--s-5)); padding-inline: var(--s-5); scroll-padding-inline: var(--s-5); }
+      .edit-row__grid::-webkit-scrollbar { display: none; }
+      .edit-row__grid .product-card { scroll-snap-align: start; }
+      @media (min-width: 768px) {
+        .edit-row__grid { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; }
+      }
+      @media (min-width: 1100px) { .edit-row__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+      /* Light panels: solid sampled studio tone behind the copy on desktop, so the exact garment hues stay readable */
+      @media (min-width: 900px) {
+        .candy-band .blue-band__backdrop, .teddy-band .blue-band__backdrop,
+        .col-feature.panel-light .col-feature__backdrop, .col-intro.panel-light .col-intro__backdrop { display: none; }
+        .candy-band .blue-band__scrim { background: linear-gradient(to left, rgba(238,241,246,0) 0%, rgba(238,241,246,0) calc(100% - var(--bw) - 4%), rgba(238,241,246,0) 100%); }
+        .col-feature.panel-light .col-feature__stage::after, .col-intro.panel-light .col-intro__stage::after,
+        .col-feature--flip.panel-light .col-feature__stage::after { background: none; }
+      }
+      .panel-light .col-feature__body, .panel-light .col-intro__body, .panel-light .blue-band__body { color: #3a2a30; }
+      .teddy-band .blue-band__body { color: #3A2A22; }
+
+
+      /* Quick Add prominence */
+      .card-action-btn--quick {
+        background: #1F131B; color: #FFFFFF; border: 1px solid #1F131B; border-radius: 3px;
+        padding: 0 0.85rem; min-height: 40px; letter-spacing: 0.08em; font-weight: 700;
+      }
+      .card-action-btn--quick:hover { background: #3a2a33; border-color: #3a2a33; color: #FFFFFF; }
+      .card-action-btn--view { color: var(--ink-muted, #6b5d64); }
+      .product-card__quick { background: #1F131B; color: #FFFFFF; border-color: #1F131B; font-weight: 700; letter-spacing: 0.06em; }
+      .product-card__quick:hover { background: #3a2a33; }
+
+      /* Quick Add sheet + checkout */
+      .qa { position: fixed; inset: 0; z-index: 140; display: none; }
+      .qa.is-open { display: block; }
+      .qa__backdrop { position: absolute; inset: 0; background: rgba(20,12,17,0.5); }
+      .qa__panel {
+        position: absolute; left: 0; right: 0; bottom: 0; max-height: 92dvh; overflow-y: auto;
+        background: #FCFAF8; border-radius: 14px 14px 0 0; padding: 0.75rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+        box-shadow: 0 -12px 40px rgba(20,12,17,0.18);
+      }
+      .qa__grip { width: 40px; height: 4px; border-radius: 2px; background: #D9D1CB; margin: 0 auto 0.75rem; }
+      .qa__close { position: absolute; top: 0.5rem; right: 0.5rem; z-index: 5; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; font-size: 1.6rem; line-height: 1; color: #1F131B; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+      .qa__close:active { background: rgba(31,19,27,0.08); }
+      .qa__grip { position: relative; }
+      .qa__grip::before { content: ""; position: absolute; left: 50%; top: -0.75rem; transform: translateX(-50%); width: 120px; height: 36px; }
+      .qa__panel { touch-action: pan-y; }
+      .qa__panel.is-dragging { transition: none !important; }
+      .qa__grip, .qa__grip::before, .qa__product { cursor: grab; touch-action: none; }
+      @media (min-width: 768px) {
+        .qa__panel { left: 50%; right: auto; bottom: auto; top: 50%; transform: translate(-50%, -50%); width: min(560px, 92vw); max-height: 90vh; border-radius: 8px; padding: 1.75rem 2rem 2rem; }
+        .qa__panel--wide { width: min(860px, 94vw); }
+        .qa__grip { display: none; }
+      }
+      .qa__product { display: flex; gap: 1rem; align-items: center; padding-right: 2.5rem; margin-bottom: 1.1rem; }
+      .qa__product img { width: 72px; height: 96px; object-fit: cover; object-position: 50% 15%; border-radius: 3px; background: #F3EFEA; flex: none; }
+      .qa__kicker { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: #6b5d64; margin: 0 0 0.2rem; }
+      .qa__title { font-family: "Louis George Cafe", sans-serif; font-weight: 700; font-size: 1.05rem; line-height: 1.3; margin: 0 0 0.25rem; color: #1F131B; }
+      .qa__price { margin: 0; font-size: 0.95rem; color: #1F131B; }
+      .qa__group { border: 0; padding: 0; margin: 0 0 1rem; }
+      .qa__legend { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: #1F131B; margin-bottom: 0.5rem; padding: 0; display: flex; gap: 0.5rem; align-items: baseline; }
+      .qa__legend span { font-weight: 400; letter-spacing: 0; text-transform: none; color: #8a2d55; font-size: 0.8rem; }
+      .qa__sizes { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+      .qa__size { min-width: 46px; min-height: 44px; padding: 0 0.7rem; border: 1px solid #CFC5BE; border-radius: 3px; background: #FFFFFF; color: #1F131B; font-size: 0.875rem; font-weight: 500; cursor: pointer; }
+      .qa__size[aria-pressed="true"] { background: #1F131B; border-color: #1F131B; color: #FFFFFF; }
+      .qa__cta { width: 100%; min-height: 50px; border: 0; border-radius: 3px; background: #1F131B; color: #FFFFFF; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85rem; cursor: pointer; margin-top: 0.25rem; }
+      .qa__cta:disabled { background: #E4DDD7; color: #7a6e74; cursor: not-allowed; }
+      .qa__note { font-size: 0.78rem; color: #6b5d64; margin: 0.5rem 0 0; text-align: center; }
+      .qa__added { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #2f6b45; font-weight: 700; margin: 0 2.6rem 0.6rem 0; }
+      .qa__offer-title { font-family: "Brugty", sans-serif; font-weight: 400; font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.3rem); line-height: 1.08; margin: 0 0 0.35rem; color: #1F131B; }
+      .qa__offer-title em { font-style: normal; color: #9A134A; }
+      .qa__offer-sub { margin: 0 0 1rem; font-size: 0.9rem; color: #5d5057; }
+      .qa__offers { display: grid; gap: 0.75rem; }
+      @media (min-width: 768px) { .qa__offers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      .qa-offer { border: 1px solid #E4DDD7; border-radius: 6px; background: #FFFFFF; padding: 0.75rem; display: grid; grid-template-columns: 84px 1fr; gap: 0.75rem; }
+      @media (min-width: 768px) { .qa-offer { grid-template-columns: 1fr; } .qa-offer img { width: 100% !important; height: auto !important; aspect-ratio: 3 / 4; } }
+      .qa-offer img { width: 84px; height: 112px; object-fit: cover; object-position: 50% 15%; border-radius: 3px; background: #F3EFEA; }
+      .qa-offer__name { font-weight: 700; font-size: 0.9rem; line-height: 1.3; margin: 0 0 0.25rem; color: #1F131B; }
+      .qa-offer__price { margin: 0 0 0.5rem; font-size: 0.9rem; }
+      .qa-offer__price strong { color: #9A134A; }
+      .qa-offer__price s { color: #8a7d83; margin-left: 0.35rem; }
+      .qa-offer__pick { display: grid; gap: 0.35rem; margin-bottom: 0.5rem; }
+      .qa-offer__pick label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #5d5057; display: grid; gap: 0.15rem; }
+      .qa-offer__pick select { min-height: 40px; border: 1px solid #CFC5BE; border-radius: 3px; background: #FFFFFF; padding: 0 0.5rem; font: inherit; font-size: 0.875rem; color: #1F131B; }
+      .qa-offer__add { width: 100%; min-height: 44px; border: 0; border-radius: 3px; background: #1F131B; color: #FFFFFF; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+      .qa-offer__add:disabled { background: #E4DDD7; color: #7a6e74; cursor: not-allowed; }
+      .qa__foot { display: flex; gap: 0.75rem; margin-top: 1rem; align-items: center; }
+      .qa__foot .qa__cta { flex: 1; margin: 0; }
+      .qa__link { background: none; border: 0; border-bottom: 1px solid #1F131B; color: #1F131B; min-height: 44px; padding: 0 0.2rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+
+      .bag-item__offer { display: inline-block; margin-top: 0.2rem; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: #9A134A; font-weight: 700; }
+      .bag-summary-row--discount { color: #9A134A; font-weight: 700; }
+      .co__title { font-family: "Brugty", sans-serif; font-weight: 400; font-size: 2.1rem; line-height: 1.08; margin: 0 0 1rem; color: #1F131B; }
+      .co__lines { border-top: 1px solid #E4DDD7; border-bottom: 1px solid #E4DDD7; padding: 0.6rem 0; margin-bottom: 0.75rem; }
+      .co__line { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; padding: 0.25rem 0; color: #1F131B; }
+      .co__line--muted { color: #5d5057; }
+      .co__line--discount { color: #9A134A; font-weight: 700; }
+      .co__line--total { font-weight: 700; font-size: 1.05rem; border-top: 1px solid #E4DDD7; margin-top: 0.35rem; padding-top: 0.6rem; }
+      .co-offer { background: #F6EEF1; border: 1px solid #EBD6DF; border-radius: 6px; padding: 1rem; margin: 0.9rem 0; }
+      .co-offer h3 { font-family: "Louis George Cafe", sans-serif; font-weight: 700; font-size: 1.375rem; letter-spacing: -0.005em; line-height: 1.1; margin: 0 0 0.25rem; color: #1F131B; }
+      .co-offer p { margin: 0 0 0.75rem; font-size: 0.875rem; color: #5d5057; }
+      .co-offer label { display: grid; gap: 0.2rem; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #5d5057; margin-bottom: 0.6rem; }
+      .co-offer input { min-height: 46px; border: 1px solid #CFC5BE; border-radius: 3px; padding: 0 0.75rem; font: inherit; font-size: 1rem; background: #FFFFFF; color: #1F131B; }
+      .co-offer__err { color: #9A134A; font-size: 0.82rem; margin: 0 0 0.5rem; }
+      .co-offer__done { display: flex; align-items: center; gap: 0.5rem; background: #EDF5EF; border: 1px solid #CFE3D5; color: #2f6b45; font-weight: 700; border-radius: 6px; padding: 0.8rem 1rem; margin: 0.9rem 0; }
+      .co__demo { font-size: 0.75rem; color: #6b5d64; text-align: center; margin: 0.6rem 0 0; }
+
+            /* Responsive card actions: never overflow the column */
+      .product-card, .product-grid > *, .edit-row__grid > * { min-width: 0; }
+      .product-card__actions { flex-wrap: wrap; max-width: 100%; min-width: 0; }
+      .card-action-btn { max-width: 100%; box-sizing: border-box; }
+      @media (max-width: 899px) {
+        .product-card__actions { flex-direction: column; align-items: stretch; gap: 2px; }
+        .product-card__actions .card-action-btn--quick {
+          order: -1; width: 100%; max-width: 100%; flex: 0 0 auto;
+          padding: 10px 8px; font-size: 11px; letter-spacing: 0.08em; white-space: nowrap;
+          min-height: 44px; text-align: center;
+        }
+        .product-card__actions .card-action-btn--view {
+          align-self: center; width: auto; padding: 0 0.2rem; min-height: 40px; text-align: center;
+        }
+      }
+      @media (max-width: 359px) {
+        .product-card__actions .card-action-btn--quick { font-size: 10px; letter-spacing: 0.05em; padding: 10px 4px; }
+      }
+
+            /* Compact homepage collections strip */
+      .col-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+      @media (min-width: 900px) { .col-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; } }
+      .col-strip__card { display: flex; flex-direction: column; gap: 0.5rem; text-decoration: none; color: var(--ink); min-width: 0; }
+      .col-strip__card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 12%; border-radius: 4px; background: var(--surface-soft); display: block; }
+      .col-strip__name { font-family: "Louis George Cafe", sans-serif; font-weight: 700; font-size: 1.45rem; line-height: 1.15; white-space: nowrap; }
+      .col-strip__desc { font-size: 0.8rem; color: var(--ink-muted, #6b5d64); line-height: 1.4; }
+      @media (max-width: 767px) { .col-strip__name { font-size: clamp(1rem, 4.6vw, 1.2rem); } .col-strip__desc { display: none; } }
+      .card-carousel--single .card-carousel__slide { width: 100%; }
+      .card-carousel--single img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 20%; display: block; }
+      /* Collection page */
+      .col-page__bar { padding-top: 0.9rem; padding-bottom: 0.9rem; }
+      .col-page__back { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--border-strong); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+      #collectionPage .col-feature { display: block; }
+      body.is-collection #homeView { display: none; }
+
+            /* PDP swipeable main gallery */
+      .pdp-gallery { position: relative; }
+      .pdp-track { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; touch-action: pan-x pan-y; overscroll-behavior-x: contain; border-radius: var(--radius-m); }
+      .pdp-track::-webkit-scrollbar { display: none; }
+      .pdp-slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; display: flex; justify-content: center; background: var(--surface-soft); }
+      .pdp-slide img { display: block; width: auto; max-width: 100%; height: auto; max-height: 300px; object-fit: contain; -webkit-user-drag: none; user-select: none; }
+      @media (min-width: 768px) { .pdp-slide img { max-height: 600px; } }
+      .pdp-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.9); color: #1F131B; display: none; place-items: center; cursor: pointer; font-size: 1.3rem; line-height: 1; opacity: 0; transition: opacity 200ms; z-index: 3; }
+      .pdp-arrow--prev { left: 10px; } .pdp-arrow--next { right: 10px; }
+      @media (hover: hover) and (min-width: 768px) {
+        .pdp-arrow { display: grid; }
+        .pdp-gallery:hover .pdp-arrow, .pdp-gallery:focus-within .pdp-arrow { opacity: 1; }
+        .pdp-arrow:disabled { opacity: 0 !important; pointer-events: none; }
+      }
+
+      .shade-accent-hero { color: #CAAEAC; }
+      .shade-accent-word { color: #9A134A; transition: color 240ms var(--ease); }
+      .accent-candy { color: #162F6A; }
+      .accent-teddy { color: #4F301E; }
+      #checkoutDemoBtn { background: #1F131B; color: #FFFFFF; }
+      #checkoutDemoBtn:hover { background: #3a2a33; }
+
+      /* Understated Brugty for Most Loved & Just Landed */
+      #bestsellers-heading,
+      #newin-heading,
+      #best-heading,
+      #new-heading,
+      .heading-brugty-sm {
+        font-family: "Brugty", var(--font-display), serif;
+        font-weight: 400;
+        font-size: clamp(1.3rem, 3.6vw, 1.75rem);
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+      }
+    
+      /* Shade-matched feature CTA buttons */
+      .candy-band .btn--light,
+      .panel-light.candy-band .btn--light {
+        background: #162F6A;
+        color: #FFFFFF;
+        border-color: #162F6A;
+      }
+      .candy-band .btn--light:hover,
+      .panel-light.candy-band .btn--light:hover {
+        background: #0F2352;
+        border-color: #0F2352;
+      }
+      .teddy-band .btn--light,
+      .panel-light.teddy-band .btn--light {
+        background: #4F301E;
+        color: #FFFFFF;
+        border-color: #4F301E;
+      }
+      .teddy-band .btn--light:hover,
+      .panel-light.teddy-band .btn--light:hover {
+        background: #3A2215;
+        border-color: #3A2215;
+      }
+      .col-feature__cta {
+        background: var(--cf-btn-bg, #1F131B);
+        color: var(--cf-btn-fg, #FFFFFF);
+        border: 1px solid var(--cf-btn-bg, #1F131B);
+      }
+      .col-feature__cta:hover {
+        filter: brightness(0.92);
+      }
+    </style>
+</head>
+<body>
+  <!-- Sleek Plum-Ink Announcement Bar -->
+  <div class="announcement" role="region" aria-label="Store delivery notice">
+    <span class="announcement__desktop">Free standard UK delivery over £50 &nbsp;·&nbsp; Designed in London &nbsp;·&nbsp; 28-day returns from dispatch</span>
+    <span class="announcement__mobile">Free UK delivery over £50 · 28-day returns</span>
+  </div>
+
+  <!-- Crisp Header with Real SHADE LINGERIE Wordmark -->
+  <header class="header">
+    <div class="container header__inner">
+      <div style="display:flex;align-items:center;gap:0.25rem;">
+        <button class="icon-btn mobile-menu-btn" id="openMenuBtn" aria-label="Open menu" aria-controls="mobileNavDrawer" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="#home" class="brand-logo" aria-label="Shade Lingerie home" id="brandHome">
+          <img src="https://www.shadelingerie.com/cdn/shop/files/logo.png" alt="Shade Lingerie" width="110" height="52" />
+        </a>
+      </div>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a href="#shop" data-nav-col="All">Shop All</a>
+        <a href="#shop" data-nav-col="All Hours">All Hours</a>
+        <a href="#shop" data-nav-col="Cupid's Muse">Cupid's Muse</a>
+        <a href="#shop" data-nav-col="Signature">Signature</a>
+        <a href="#shop" data-nav-col="Forever Summer">Forever Summer</a>
+        <a href="#shop" data-nav-col="Sunday Selection">Sunday Selection</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="openBagBtn" aria-label="Open shopping bag" aria-controls="bagDrawer" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="bag-badge" id="bagCountBadge" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero: Sleek editorial split, Bricolage Grotesque display, zoomed-out full-face campaign art -->
+    <!-- Hero: full-bleed real Shade photo, text over a subtle gradient -->
+    <!-- Dedicated collection page (hash route #collection/<slug>) -->
+    <div id="collectionPage" hidden>
+      <div class="col-page__bar container">
+        <a href="#home" class="col-page__back" id="colPageBack">&larr; Back to Home</a>
+      </div>
+      <div id="collectionPageHero"></div>
+      <section class="section" aria-labelledby="colPageGridHeading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="kicker">Shop the collection</span>
+              <h2 class="section-title script-title" id="colPageGridHeading"></h2>
+            </div>
+            <span class="result-count" id="colPageCount"></span>
+          </div>
+          <div class="product-grid" id="collectionPageGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="homeView">
+    <section class="hero" aria-label="Introduction">
+      <div class="hero__stage">
+        <img class="hero__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/IMG_2467.jpg" alt="" aria-hidden="true" />
+        <img class="hero__img" src="https://www.shadelingerie.com/cdn/shop/files/IMG_2467.jpg" alt="Model wearing a black lace Shade bra and thong, standing in a bright panelled room" width="2000" height="2665" />
+        <div class="hero__scrim" aria-hidden="true"></div>
+        <div class="hero__content">
+          <div class="hero__copy">
+            <p class="hero__eyebrow"><span class="hero__eyebrow-dot" aria-hidden="true"></span>Designed in London</p>
+            <h1 class="hero__title">Lingerie in <span class="shade-accent-hero">full colour.</span></h1>
+            <p class="hero__sub">Colourful lingerie sets designed in London. Bold, soft, and made for every mood. What's your shade?</p>
+            <div class="hero__ctas">
+              <a href="#shop" class="btn btn--light">Shop all shades</a>
+              <a href="#shades" class="btn btn--ghost btn--ghost-light">Explore by shade</a>
+            </div>
+            <div class="hero__meta">
+              <div><strong>Free UK delivery</strong>Over £50 standard shipping</div>
+              <div><strong>28-day returns</strong>Easy returns from dispatch</div>
+              <div><strong>Luxury gifting</strong>Signature presentation box</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's Your Shade? Swatch Strip -->
+    <section class="shade-strip" id="shades" aria-labelledby="shades-heading">
+      <div class="container shade-strip__inner">
+        <div>
+          <span class="kicker">Shop by mood</span>
+          <h2 class="section-title script-title" id="shades-heading">What's your <span class="shade-accent-word" id="shadeAccentWord">shade?</span></h2>
+        </div>
+
+        <div class="swatch-row" id="swatchRow" role="group" aria-label="Filter lingerie by shade"></div>
+
+        <div class="shade-quote" aria-live="polite">
+          <p class="shade-quote__name" id="shadeQuoteName" hidden></p>
+          <p class="shade-quote__line" id="shadeQuoteLine">From bold brights to dreamy pastels. Tap a shade to filter the edit.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collection intro banner: revealed when a collection is selected -->
+    <section class="col-intro" id="collectionIntro" aria-labelledby="colIntroTitle" hidden>
+      <div class="col-intro__stage">
+        <img class="col-intro__backdrop" id="colIntroBackdrop" src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="" aria-hidden="true" />
+        <img class="col-intro__img" id="colIntroImg" src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="" width="3703" height="4800" />
+        <div class="col-intro__content">
+          <div class="col-intro__copy">
+            <span class="kicker col-intro__kicker">The collection</span>
+            <h2 class="display-xl col-intro__title" id="colIntroTitle"></h2>
+            <p class="col-intro__body" id="colIntroBody"></p>
+            <div class="hero__ctas">
+              <button type="button" class="col-intro__back" id="colIntroBack">&larr; Back to all sets</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Shop Grid -->
+    <section class="section" id="shop" aria-labelledby="shop-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">The collection</span>
+            <h2 class="section-title script-title" id="shop-heading">Shop every shade</h2>
+          </div>
+          <span class="result-count" id="resultCount">Showing 14 sets</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" id="collectionFilterPills" role="group" aria-label="Filter by collection"></div>
+        </div>
+
+        <div class="size-filter" id="sizeFilter">
+          <button type="button" class="size-filter__toggle" id="sizeFilterToggle" aria-expanded="false" aria-controls="sizeFilterPanel">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            <span>Filter by size</span>
+            <span class="size-filter__value" id="sizeFilterValue" hidden></span>
+            <svg class="size-filter__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <button type="button" class="size-filter__clear" id="sizeFilterClear" hidden>Clear size</button>
+          <div class="size-filter__panel" id="sizeFilterPanel" hidden></div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Best Sellers and New In edit rows -->
+    <section class="section edit-row" id="best-sellers" aria-labelledby="best-sellers-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title script-title heading-brugty-sm" id="best-sellers-heading">Most Loved</h2>
+          </div>
+          <a href="#shop" class="text-link edit-row__link">Shop all sets</a>
+        </div>
+        <div class="product-grid edit-row__grid" id="bestSellersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Full-body editorial feature: real Candy Blue HQ shot -->
+    <section class="blue-band candy-band panel-light" id="candy-blue" aria-labelledby="blue-heading">
+      <div class="blue-band__stage">
+        <img class="blue-band__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <img class="blue-band__img" src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="Model wearing the Candy Blue Balcony Set, full-length shot against a white panelled wall" loading="lazy" width="3703" height="4800" />
+        <div class="blue-band__scrim" aria-hidden="true"></div>
+        <div class="blue-band__content">
+          <div class="blue-band__copy">
+            <span class="kicker blue-band__kicker">Cupid's Muse</span>
+            <p class="display-xl blue-band__title" id="blue-heading"><span class="accent-candy">Candy Blue</span></p>
+            <p class="blue-band__body">Sculpted floral lace in a deep, confident blue. The Candy Blue Balcony Set is one of our boldest shades, cut high on the leg and finished with delicate straps.</p>
+            <div class="hero__ctas">
+              <button type="button" class="btn btn--light" data-open-pdp="candy-blue-balcony">Shop Candy Blue</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Full-body editorial feature: real Teddy Brown HQ shot -->
+    <section class="blue-band teddy-band panel-light" id="teddy-brown" aria-labelledby="teddy-heading">
+      <div class="blue-band__stage">
+        <img class="blue-band__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/C9EA531F-01EC-4721-B510-814E5E7F3E27.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <img class="blue-band__img" src="https://www.shadelingerie.com/cdn/shop/files/C9EA531F-01EC-4721-B510-814E5E7F3E27.jpg" alt="Model wearing the Teddy Brown ribbed bra and thong, full-length shot against a white panelled wall" loading="lazy" width="3375" height="4385" />
+        <div class="blue-band__scrim" aria-hidden="true"></div>
+        <div class="blue-band__content">
+          <div class="blue-band__copy">
+            <span class="kicker blue-band__kicker">Sunday Selection</span>
+            <p class="display-xl blue-band__title" id="teddy-heading"><span class="accent-teddy">Teddy Brown</span></p>
+            <p class="blue-band__body">Warm, cosy and gentle. Soft ribbed cotton in a rich chocolate brown, with a matching scrunchie, made for slow Sunday mornings and all-day comfort.</p>
+            <div class="hero__ctas">
+              <button type="button" class="btn btn--light" data-open-pdp="teddy-brown-thong-set">Shop Teddy Brown</button>
+              <button type="button" class="btn btn--ghost btn--ghost-light" data-col-jump="Sunday Selection">Explore Sunday Selection</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section edit-row edit-row--soft" id="new-in" aria-labelledby="new-in-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title script-title heading-brugty-sm" id="new-in-heading">Just Landed</h2>
+          </div>
+          <a href="#shop" class="text-link edit-row__link">Shop all sets</a>
+        </div>
+        <div class="product-grid edit-row__grid" id="newInGrid"></div>
+      </div>
+    </section>
+
+    <!-- Brand Story: full-bleed real photo with gradient into the quote -->
+    <section class="story-band" id="story" aria-labelledby="story-heading">
+      <div class="story-band__stage">
+        <img class="story-band__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/Untitled_design_2_jpg.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <img class="story-band__img" src="https://www.shadelingerie.com/cdn/shop/files/Untitled_design_2_jpg.jpg" alt="Model in a pink lace Shade bra and thong, sitting on a sunlit wooden floor" loading="lazy" width="2000" height="2000" />
+        <div class="story-band__scrim" aria-hidden="true"></div>
+        <div class="story-band__content">
+          <div class="story-band__copy">
+            <h2 class="section-title story-band__title" id="story-heading">Lingerie you'll actually love wearing every day.</h2>
+            <p class="editorial-split__quote story-band__quote">“Shade is colour you can wear, confidence you can feel, and a vibe that's totally yours.”</p>
+            <p class="story-band__body">At Shade, lingerie isn't just something you wear. It's something you feel. Thoughtful details, flattering shapes, and an effortless fit make each piece your new go-to. From bold brights to dreamy pastels, Shade is made for every version of you.</p>
+            <p class="signoff story-band__signoff">Shade x</p>
+            <div class="trust-strip story-band__trust">
+              <div><strong>London studio</strong><span>Designed in-house</span></div>
+              <div><strong>Free UK delivery</strong><span>Orders over £50</span></div>
+              <div><strong>28-day returns</strong><span>From dispatch</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Luxury Presentation Gift Box -->
+    <section class="gift-band" id="gifting" aria-labelledby="gift-heading">
+      <div class="gift-band__stage">
+        <img class="gift-band__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/lifestylepackaging-philippa-sian-photography-5.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <img class="gift-band__img" src="https://www.shadelingerie.com/cdn/shop/files/lifestylepackaging-philippa-sian-photography-5.jpg" alt="Shade Lingerie white luxury presentation gift box with ribbon alongside pastel lace sets" loading="lazy" width="2000" height="3000" />
+        <div class="gift-band__scrim" aria-hidden="true"></div>
+        <div class="gift-band__content">
+          <div class="gift-band__copy">
+            <span class="kicker gift-band__kicker">Luxury presentation</span>
+            <h2 class="section-title script-title gift-band__title" id="gift-heading">Wrap it like you mean it.</h2>
+            <p class="gift-band__body">Add our signature white SHADE Presentation Box to your order and make every unboxing feel like a celebration, finished with ribbon and ready for gifting to someone special, or yourself.</p>
+            <div class="hero__ctas">
+              <button type="button" class="btn btn--ink" id="addGiftBoxDirectBtn">Add Luxury Gift Box, £2</button>
+              <a href="#shop" class="btn btn--ghost">Browse pastel sets</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Restrained Footer -->
+    </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="signoff footer__signoff">Shade x</p>
+          <p class="footer__desc">Colourful lingerie sets designed in London. Free standard UK delivery on orders over £50, with 28-day returns from dispatch.</p>
+          <p style="font-size:0.8125rem;color:var(--ink-subtle);">customerservice@shadelingerie.com</p>
+          <a class="footer__insta" href="https://www.instagram.com/shadelingerie_/" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none"/></svg>
+            <span>Follow @shadelingerie_</span>
+          </a>
+        </div>
+
+        <div>
+          <h3 class="footer__heading">Shop</h3>
+          <ul class="footer__links">
+            <li><a href="#shop" data-nav-col="All">Shop All</a></li>
+            <li><a href="#shop" data-nav-col="Cupid's Muse">Cupid's Muse</a></li>
+            <li><a href="#shop" data-nav-col="Signature">Signature</a></li>
+            <li><a href="#shop" data-nav-col="Forever Summer">Forever Summer</a></li>
+            <li><a href="#shop" data-nav-col="Sunday Selection">Sunday Selection</a></li>
+            <li><a href="#shop" data-nav-col="All Hours">All Hours</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__heading">Customer Care</h3>
+          <ul class="footer__links">
+            <li><a href="#story">About Shade</a></li>
+            <li><a href="#gifting">Luxury Gift Box</a></li>
+            <li><a href="#shop">UK Delivery (3–5 days, free over £50)</a></li>
+            <li><a href="#shop">Express UK Delivery (1–2 days, £6)</a></li>
+            <li><a href="#shop">28-Day Returns from Dispatch</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__heading">Join the Shade list</h3>
+          <p class="footer__desc">First look at new colour drops, curated edits, and London studio launches.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <label for="newsletterEmail" class="sr-only">Email address</label>
+            <input id="newsletterEmail" type="email" placeholder="Your email address" required />
+            <button type="submit" class="btn btn--ink" style="min-height:44px;padding-inline:1.2rem;">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Shade Lingerie. Designed in London.</span>
+        <div class="payment-pills" aria-label="Accepted payment methods">
+          <span>Visa</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>Google Pay</span><span>PayPal</span><span>Klarna</span><span>Shop Pay</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Overlay Backdrop -->
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="drawer drawer--left" id="mobileNavDrawer" aria-label="Mobile menu" aria-hidden="true">
+    <div class="drawer__head">
+      <img src="https://www.shadelingerie.com/cdn/shop/files/logo.png" alt="Shade Lingerie" style="height:26px;width:auto;" />
+      <button class="icon-btn" id="closeMenuBtn" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer__body">
+      <nav class="mobile-nav-list" aria-label="Mobile navigation">
+        <a href="#shop" data-mobile-col="All">Shop All <span>→</span></a>
+        <a href="#shop" data-mobile-col="All Hours">All Hours <span>→</span></a>
+        <a href="#shop" data-mobile-col="Cupid's Muse">Cupid's Muse <span>→</span></a>
+        <a href="#shop" data-mobile-col="Signature">Signature <span>→</span></a>
+        <a href="#shop" data-mobile-col="Forever Summer">Forever Summer <span>→</span></a>
+        <a href="#shop" data-mobile-col="Sunday Selection">Sunday Selection <span>→</span></a>
+        <a href="#gifting" data-mobile-anchor="true">Luxury Gift Box <span>→</span></a>
+      </nav>
+    </div>
+    <div class="drawer__foot" style="font-size:0.8125rem;color:var(--ink-muted);">
+      Free standard UK delivery over £50 · 28-day returns
+    </div>
+  </aside>
+
+  <!-- Slide-Out Shopping Bag Drawer -->
+  <aside class="drawer drawer--right" id="bagDrawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer__head">
+      <h2 class="drawer__title">Your bag (<span id="bagDrawerCount">0</span>)</h2>
+      <button class="icon-btn" id="closeBagBtn" aria-label="Close shopping bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer__body">
+      <div class="delivery-meter" aria-live="polite">
+        <p class="delivery-meter__text" id="deliveryText">Add £50.00 more for free standard UK delivery</p>
+        <div class="delivery-meter__track">
+          <div class="delivery-meter__fill" id="deliveryFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div id="bagEmptyState" style="text-align:center;padding:2.5rem 1rem;color:var(--ink-muted);">
+        <p style="font-family:var(--font-serif);font-size:1.375rem;color:var(--ink);margin-bottom:0.4rem;">Your bag is empty</p>
+        <p style="font-size:0.875rem;margin-bottom:1.25rem;">Find your shade and add a set to unlock free UK delivery over £50.</p>
+        <button type="button" class="btn btn--ink" id="bagContinueBtn">Browse sets</button>
+      </div>
+
+      <div class="bag-items" id="bagItems"></div>
+
+      <div class="gift-upsell" id="giftUpsell">
+        <img src="https://www.shadelingerie.com/cdn/shop/files/lifestylepackaging-philippa-sian-photography-5.jpg" alt="Shade Luxury Gift Box" />
+        <div class="gift-upsell__info">
+          <strong>Luxury Presentation Box</strong>
+          <span>Signature white box · <span style="white-space:nowrap;">+£2</span></span>
+        </div>
+        <button type="button" class="gift-toggle" id="giftToggleBtn" aria-pressed="false">Add</button>
+      </div>
+    </div>
+
+    <div class="drawer__foot">
+      <div class="bag-summary-row">
+        <span>UK Standard Delivery</span>
+        <span id="bagShipping">£3.50</span>
+      </div>
+      <div class="bag-summary-row bag-summary-row--total">
+        <span>Subtotal</span>
+        <span id="bagSubtotal">£0.00</span>
+      </div>
+      <button type="button" class="btn btn--primary" id="checkoutDemoBtn" style="width:100%;" data-ink>Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Product Detail Modal (PDP) -->
+  <div class="modal-wrap" id="pdpModalWrap" role="dialog" aria-modal="true" aria-labelledby="pdpTitle" aria-hidden="true">
+    <div class="pdp-modal" id="pdpModal">
+      <button class="pdp-close" id="closePdpBtn" aria-label="Close product details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="pdp-grid">
+        <div>
+          <div class="pdp-gallery" id="pdpGallery">
+            <div class="pdp-track" id="pdpTrack" tabindex="0" role="group" aria-label="Product photos, swipe to see more"></div>
+            <button type="button" class="pdp-arrow pdp-arrow--prev" id="pdpPrev" aria-label="Previous photo">&#8249;</button>
+            <button type="button" class="pdp-arrow pdp-arrow--next" id="pdpNext" aria-label="Next photo">&#8250;</button>
+          </div>
+          <div class="pdp-thumbs" id="pdpThumbs"></div>
+        </div>
+        <div class="pdp-info">
+          <div>
+            <span class="kicker" id="pdpCollection"></span>
+            <h2 class="pdp-title" id="pdpTitle"></h2>
+          </div>
+          <div class="price-row">
+            <span class="price-now" id="pdpPrice" style="font-size:1.25rem;"></span>
+            <span class="price-was" id="pdpCompare" style="font-size:0.9375rem;"></span>
+          </div>
+          <p id="pdpShadeLine" style="font-size:0.875rem;color:var(--ink-muted);display:flex;align-items:center;gap:0.5rem;"></p>
+
+          <div>
+            <span class="kicker" style="margin-bottom:0.5rem;">Select size</span>
+            <div class="size-grid" id="pdpSizeGrid" role="group" aria-label="Select size"></div>
+          </div>
+
+          <button type="button" class="btn btn--primary" id="pdpAddBtn" style="width:100%;">Add to Bag</button>
+
+          <p id="pdpDesc" style="font-size:0.875rem;color:var(--ink-muted);line-height:1.6;"></p>
+
+          <div class="accordion">
+            <button type="button" class="accordion__trigger" id="deliveryAccBtn" aria-expanded="false" aria-controls="deliveryAccPanel">
+              <span>UK Delivery &amp; 28-Day Returns</span>
+              <span id="deliveryAccIcon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion__panel" id="deliveryAccPanel" hidden>
+              <p><strong>Free standard UK delivery</strong> on orders over £50 (3–5 working days, £3.50 under £50). Express UK delivery (1–2 working days) is £6.00.</p>
+              <p style="margin-top:0.5rem;"><strong>28-day returns:</strong> Unworn items with tags attached can be returned within 28 days of dispatch.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Polite Notification Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SHADES = [
+      { id: "Dream Blue", hex: "#9EACC3", line: "Dreamy, ethereal and euphoric." },
+      { id: "Electric Lime", hex: "#889F86", line: "Vibrant, fierce and electric." },
+      { id: "Candy Pink", hex: "#9A134A", line: "Pretty, soft, delicate and unapologetically playful." },
+      { id: "Lilac", hex: "#958AAC", line: "Passionate, youthful and effortlessly romantic." },
+      { id: "Sorbet Yellow", hex: "#DBCCA8", line: "Fresh, clean and sweet." },
+      { id: "Crushed Coral", hex: "#B66359", line: "Playful, vibrant and exotic." },
+      { id: "Morning Mint", hex: "#A8B6B6", line: "Fresh, clean and bright." },
+      { id: "Teddy Brown", hex: "#4F301E", line: "Warm, cosy and gentle." },
+      { id: "Classic Black", hex: "#0B0709", line: "Elegant, timeless and classic." }
+    ];
+
+    const COLLECTIONS = [
+      {
+        name: "Cupid's Muse",
+        desc: "Confidence and bold floral lace balconettes.",
+        dot: "#9A134A",
+        img: "https://www.shadelingerie.com/cdn/shop/files/339EE8B9-0989-4BB9-84AE-1FA30823A60F.jpg"
+      ,
+        feature: { a: "Cupid's Muse", b: "in Sugared Raspberry.", intro: "Confidence and bold floral lace balconettes, shot here in vivid Sugared Raspberry.", bg: "#F6EEF1", accent: "#9A134A", light: true, alt: "Model wearing the Sugared Raspberry Balcony Set, full-length shot against a white panelled wall" }},
+      {
+        name: "Sunday Selection",
+        desc: "Soft ribbed cotton sets with matching scrunchie.",
+        dot: "#8CCEB8",
+        img: "https://www.shadelingerie.com/cdn/shop/files/B79ABE0D-84F9-4FD5-9B93-9FEA7C2F3598.jpg"
+      ,
+        feature: { a: "Sunday Selection", b: "in Morning Mint.", intro: "Soft ribbed cotton sets with a matching scrunchie, made for slow mornings.", bg: "#122019", accent: "#A8B6B6", alt: "Model wearing the Morning Mint ribbed bra and boxer set, full-length shot" }},
+      {
+        name: "Signature",
+        desc: "Our first ever eyelash lace balcony edit.",
+        dot: "#CAAEAC",
+        img: "https://www.shadelingerie.com/cdn/shop/files/pinkfront.jpg"
+      ,
+        feature: { a: "Signature", b: "in Petal Pink.", intro: "Our first ever eyelash lace balcony edit, delicate and pretty in Petal Pink.", bg: "#2a141d", accent: "#CAAEAC", alt: "Model wearing the Petal Pink Signature balcony bra and thong, full-length shot" }},
+      {
+        name: "Forever Summer",
+        desc: "High-apex plunge sets in radiant brights.",
+        dot: "#A3DF39",
+        img: "https://www.shadelingerie.com/cdn/shop/files/Coralfront.jpg"
+      ,
+        feature: { a: "Forever Summer", b: "in Crushed Coral.", intro: "High-apex plunge sets in radiant brights, warm and sunlit in Crushed Coral.", bg: "#F7EFEC", accent: "#A04E43", light: true, alt: "Model wearing the Crushed Coral plunge bra and thong, full-length shot holding a flower" }},
+      {
+        name: "All Hours",
+        desc: "Versatile cropped tees, vests & lace thongs.",
+        dot: "#5B8CE8",
+        img: "https://www.shadelingerie.com/cdn/shop/files/image00017.jpg"
+      ,
+        feature: { a: "All Hours", b: "in Dream Blue.", intro: "Versatile cropped tees, vests and lace thongs in soft baby blue.", bg: "#121a2c", accent: "#9EACC3", alt: "Model wearing the Dream Blue cropped vest and thong set, full-length back view" }}
+    ];
+
+    const PRODUCTS = [
+      {
+        id: "candy-blue-balcony",
+        title: "Candy Blue Balcony Set",
+        collection: "Cupid's Muse",
+        shade: "Candy Blue",
+        dot: "#162F6A",
+        price: 30,
+        compare: 45,
+        imgs: [
+          "https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/EB82BA45-3BE3-438E-83FE-BF91EBD686A0.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/01BD41C6-D2B6-4506-8D48-C0455100D558.jpg"
+        ],
+        desc: "Part of Cupid's Muse, a collection built around confidence and bold beauty. Features a sculpted floral lace balconette bra paired with a matching high-leg thong."
+      },
+      {
+        id: "sugared-raspberry-balcony",
+        title: "Sugared Raspberry Balcony Set",
+        collection: "Cupid's Muse",
+        shade: "Candy Pink",
+        dot: "#9A134A",
+        price: 30,
+        compare: 45,
+        imgs: [
+          "https://www.shadelingerie.com/cdn/shop/files/339EE8B9-0989-4BB9-84AE-1FA30823A60F.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/6AC08016-D2AB-496F-87E8-AC7DCEC983C8.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/8C01F694-593D-4065-87F2-5F2EFDBEB861.jpg"
+        ],
+        desc: "Bold raspberry floral lace balconette bra and matching high-leg thong from Cupid's Muse, designed to flatter with delicate straps and effortless support."
+      },
+      {
+        id: "dream-blue-balcony",
+        title: "Dream Blue Balcony Bra & Thong",
+        collection: "Signature",
+        shade: "Dream Blue",
+        dot: "#9EACC3",
+        price: 25,
+        compare: 40,
+        imgs: [
+          "https://www.shadelingerie.com/cdn/shop/files/bluefront.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/blueback.jpg"
+        ],
+        desc: "Dream Blue: dreamy, ethereal and euphoric. Our first ever Signature collection combines delicate eyelash lace with soft binding and a flattering high-leg thong."
+      },
+      {
+        id: "petal-pink-balcony",
+        title: "Petal Pink Balcony Bra & Thong",
+        collection: "Signature",
+        shade: "Candy Pink",
+        dot: "#9A134A",
+        price: 25,
+        compare: 40,
+        imgs: [
+          "https://www.shadelingerie.com/cdn/shop/files/pinkfront.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/pink_back.jpg"
+        ],
+        desc: "Petal Pink: pretty, soft and delicate. Delicate eyelash lace balcony bra paired with statement mesh and a matching high-leg thong."
+      },
+      {
+        id: "sorbet-yellow-balcony",
+        title: "Sorbet Yellow Balcony Bra & Thong",
+        collection: "Signature",
+        shade: "Sorbet Yellow",
+        dot: "#DBCCA8",
+        price: 25,
+        compare: 40,
+        imgs: [
+          "https://www.shadelingerie.com/cdn/shop/files/yellowfront.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/Facetune_30-06-2024-16-05-02.jpg"
+        ],
+        desc: "Sorbet Yellow: fresh, clean and sweet. Sunlit pastel eyelash lace balcony bra with soft binding detail and matching high-leg thong."
+      },
+      {
+        id: "electric-lime-plunge",
+        title: "Electric Lime Plunge Bra & Thong",
+        collection: "Forever Summer",
+        shade: "Electric Lime",
+        dot: "#889F86",
+        price: 25,
+        compare: 40,
+        imgs: [
+          "https://www.shadelingerie.com/cdn/shop/files/greenfront.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/green_back.jpg"
+        ],
+        desc: "Electric Lime: vibrant, fierce and electric. High-apex non-padded plunge bra with spot mesh, lace detailing, and satin binding highlights."
+      },
+      {
+        id: "crushed-coral-plunge",
+        title: "Crushed Coral Plunge Bra & Thong",
+        collection: "Forever Summer",
+        shade: "Crushed Coral",
+        dot: "#B66359",
+        price: 25,
+        compare: 40,
+        imgs: [
+          "https://www.shadelingerie.com/cdn/shop/files/Coralfront.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/coralback.jpg"
+        ],
+        desc: "Crushed Coral: playful, vibrant and exotic. High-apex plunge silhouette in sunlit coral lace and spot mesh with picot edge elastic."
+      },
+      {
+        id: "paradise-purple-plunge",
+        title: "Paradise Purple Plunge Bra & Thong",
+        collection: "Forever Summer",
+        shade: "Lilac",
+        dot: "#958AAC",
+        price: 27.5,
+        compare: 40,
+        imgs: [
+          "https://www.shadelingerie.com/cdn/shop/files/purplefront.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/purple_back.jpg"
+        ],
+        desc: "Paradise Purple: passionate and youthful. High-apex non-padded plunge bra and matching thong finished with satin binding and delicate lace."
+      },
+      {
+        id: "morning-mint-thong-set",
+        title: "Morning Mint Bra, Thong & Scrunchie",
+        collection: "Sunday Selection",
+        shade: "Morning Mint",
+        dot: "#A8B6B6",
+        price: 27.5,
+        compare: 40,
+        imgs: [
+          "https://www.shadelingerie.com/cdn/shop/files/032DE3F7-CA72-4A64-B052-6B96D0A7EC72.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/212F84B8-342A-4E65-8229-DFDE40EE8C16.jpg"
+        ],
+        desc: "Morning Mint: fresh, clean and bright. Soft ribbed cotton high-apex balconette bra, matching thong, and coordinated scrunchie designed for slow Sundays."
+      },
+      {
+        id: "teddy-brown-thong-set",
+        title: "Teddy Brown Bra, Thong & Scrunchie",
+        collection: "Sunday Selection",
+        shade: "Teddy Brown",
+        dot: "#4F301E",
+        price: 30,
+        compare: 40,
+        imgs: [
+          "https://www.shadelingerie.com/cdn/shop/files/527FE11C-8D29-48A7-8467-BC8C843EF922.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/74413BEA-463E-427A-9F83-4D04DE9ABD9B.jpg"
+        ],
+        desc: "Teddy Brown: warm, cosy and gentle. Soft ribbed cotton bra, thong, and matching scrunchie crafted for all-day comfort."
+      },
+      {
+        id: "morning-mint-boxer-set",
+        title: "Morning Mint Bra, Boxer & Scrunchie",
+        collection: "Sunday Selection",
+        shade: "Morning Mint",
+        dot: "#A8B6B6",
+        price: 30,
+        compare: 40,
+        imgs: [
+          "https://www.shadelingerie.com/cdn/shop/files/B79ABE0D-84F9-4FD5-9B93-9FEA7C2F3598.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/F6CA28E2-6C00-4172-9682-0C6684B31376.jpg"
+        ],
+        desc: "Our ribbed cotton Sunday Selection balconette bra paired with relaxed-fit ribbed boxers and a matching scrunchie."
+      },
+      {
+        id: "dream-blue-cropped-tee",
+        title: "Dream Blue Cropped T-shirt, Thong & Scrunchie",
+        collection: "All Hours",
+        shade: "Dream Blue",
+        dot: "#9EACC3",
+        price: 35,
+        compare: 50,
+        imgs: [
+          "https://www.shadelingerie.com/cdn/shop/files/image00019.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/image00008.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/image00011.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/image00002.jpg"
+        ],
+        desc: "Our most versatile All Hours set: buttery-soft cropped tee with contrast stitching and embroidered Shade branding, paired with a lace thong and matching scrunchie."
+      },
+      {
+        id: "lunar-black-cropped-tee",
+        title: "Lunar Black Cropped T-shirt, Thong & Scrunchie",
+        collection: "All Hours",
+        shade: "Classic Black",
+        dot: "#0B0709",
+        price: 35,
+        compare: 50,
+        imgs: [
+          "https://www.shadelingerie.com/cdn/shop/files/image00023.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/image00022.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/image00021.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/image00020.jpg"
+        ],
+        desc: "Buttery-soft black cropped tee with tonal stitching and subtle embroidered Shade branding, paired with a delicate lace thong and matching scrunchie."
+      },
+      {
+        id: "dream-blue-cropped-vest",
+        title: "Dream Blue Cropped Vest, Thong & Scrunchie",
+        collection: "All Hours",
+        shade: "Dream Blue",
+        dot: "#9EACC3",
+        price: 35,
+        compare: 50,
+        imgs: [
+          "https://www.shadelingerie.com/cdn/shop/files/image00017.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/image00006.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/image00005.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/image00014.jpg"
+        ],
+        desc: "Our most versatile set yet. A buttery-soft cropped camisole vest in Dream Blue with an underbust lining for subtle support, paired with a lace thong and matching scrunchie."
+      },
+      {
+        id: "lunar-black-cropped-vest",
+        title: "Lunar Black Cropped Vest, Thong & Scrunchie",
+        collection: "All Hours",
+        shade: "Classic Black",
+        dot: "#0B0709",
+        price: 35,
+        compare: 50,
+        imgs: [
+          "https://www.shadelingerie.com/cdn/shop/files/image00025.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/image00024.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/image00027.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/image00026.jpg"
+        ],
+        desc: "Our most versatile set yet. A buttery-soft cropped camisole vest in Lunar Black with an underbust lining for subtle support, paired with a lace thong and matching scrunchie."
+      },
+      {
+        id: "lunar-black-plunge",
+        title: "Lunar Black Plunge Bra & Thong",
+        collection: "Forever Summer",
+        shade: "Classic Black",
+        dot: "#0B0709",
+        price: 25,
+        compare: 40,
+        imgs: [
+          "https://www.shadelingerie.com/cdn/shop/files/blackfront.jpg",
+          "https://www.shadelingerie.com/cdn/shop/files/blackback.jpg"
+        ],
+        desc: "Lunar Black: elegant, timeless and classic. High-apex non-padded plunge bra with spot mesh, lace detailing, and matching thong."
+      }
+    ];
+
+    const SIZES = ["XS", "S", "M", "L", "XL"];
+    const FREE_SHIP_THRESHOLD = 50;
+    const GIFT_BOX_PRICE = 2;
+
+    const state = {
+      activeShade: "All",
+      activeCollection: "All",
+      activeSize: "All",
+      bag: [],
+      giftBox: false,
+      pdpProduct: null,
+      pdpSize: "S"
+    };
+
+    const $ = (s) => document.querySelector(s);
+    const fmt = (n) => "£" + (Number.isInteger(n) ? n : n.toFixed(2));
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = $("#toast");
+      el.textContent = msg;
+      el.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("is-visible"), 3000);
+    }
+
+    function renderSwatches() {
+      const row = $("#swatchRow");
+      row.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "swatch-all-btn";
+      allBtn.textContent = "All Shades";
+      allBtn.dataset.shade = "All";
+      allBtn.setAttribute("aria-pressed", String(state.activeShade === "All"));
+      allBtn.addEventListener("click", () => selectShade("All"));
+      row.appendChild(allBtn);
+
+      SHADES.forEach((sh) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "swatch-btn";
+        btn.dataset.shade = sh.id;
+        btn.setAttribute("aria-label", sh.id);
+        btn.setAttribute("aria-pressed", String(state.activeShade === sh.id));
+        btn.innerHTML = '<span class="swatch-dot" style="background:' + sh.hex + ';"></span>';
+        btn.addEventListener("click", () => selectShade(sh.id));
+        row.appendChild(btn);
+      });
+    }
+
+    function selectShade(shadeId) {
+      state.activeShade = shadeId;
+      state.activeCollection = "All";
+      const found = SHADES.find((s) => s.id === shadeId);
+      const qn = $("#shadeQuoteName");
+      qn.textContent = found ? found.id : "";
+      qn.hidden = !found;
+      $("#shadeQuoteLine").textContent = found
+        ? found.line
+        : "From bold brights to dreamy pastels. Tap a shade to filter the edit.";
+      renderSwatches();
+      renderCollectionPills();
+      renderProducts();
+      renderCollectionIntro();
+      updateShadeAccent();
+    }
+
+    // Sampled garment hues; light shades darkened in lightness only so they read >= 4.5:1 on cream
+    const SHADE_INK = {
+      "Dream Blue": "#5C7194",
+      "Electric Lime": "#5F765D",
+      "Candy Pink": "#9A134A",
+      "Lilac": "#776995",
+      "Sorbet Yellow": "#836D36",
+      "Crushed Coral": "#AD574C",
+      "Morning Mint": "#617474",
+      "Teddy Brown": "#4F301E",
+      "Classic Black": "#0B0709"
+    };
+
+    function updateShadeAccent() {
+      const el = $("#shadeAccentWord");
+      if (el) el.style.color = SHADE_INK[state.activeShade] || "";
+    }
+
+
+    /* ===== Collection pages: #collection/<slug> ===== */
+    const COL_SLUGS = { "Cupid's Muse": "cupids-muse", "Sunday Selection": "sunday-selection", "Signature": "signature", "Forever Summer": "forever-summer", "All Hours": "all-hours" };
+    function slugToCollection(slug) { return Object.keys(COL_SLUGS).find((n) => COL_SLUGS[n] === slug) || null; }
+    function renderCollections() {
+      const grid = $("#collectionsGrid");
+      if (!grid) return;
+      grid.innerHTML = COLLECTIONS.map((c) =>
+        '<a class="col-strip__card" href="#collection/' + COL_SLUGS[c.name] + '" data-col-link="' + c.name + '">' +
+          '<img src="' + c.img + '" alt="' + c.feature.alt + '" loading="lazy" />' +
+          '<span class="col-strip__name">' + c.name + '</span>' +
+          '<span class="col-strip__desc">' + c.desc + '</span>' +
+        '</a>'
+      ).join("");
+    }
+    let homeScrollY = 0;
+    function renderCollectionPage(name) {
+      const c = COLLECTIONS.find((x) => x.name === name);
+      const i = COLLECTIONS.indexOf(c);
+      const hero = $("#collectionPageHero");
+      const btnFg = c.feature.light ? '#FFFFFF' : '#161114';
+      hero.innerHTML =
+        '<article class="col-feature' + (c.feature.light ? ' panel-light' : '') + '" style="--cf-bg:' + c.feature.bg + ';--cf-btn-bg:' + c.feature.accent + ';--cf-btn-fg:' + btnFg + ';">' +
+          '<div class="col-feature__stage">' +
+            '<img class="col-feature__backdrop" src="' + c.img + '" alt="" aria-hidden="true" />' +
+            '<img class="col-feature__img" src="' + c.img + '" alt="' + c.feature.alt + '" />' +
+            '<div class="col-feature__content"><div class="col-feature__copy">' +
+              '<span class="kicker col-feature__kicker">Collection 0' + (i + 1) + '</span>' +
+              '<h1 class="display-xl col-feature__title" id="colPageTitle">' + c.feature.a + ', <em style="color:' + c.feature.accent + '">' + c.feature.b + '</em></h1>' +
+              '<p class="col-feature__body">' + c.feature.intro + '</p>' +
+              '<div class="hero__ctas"><button type="button" class="btn col-feature__cta" id="colHeroShopBtn">Shop ' + c.name + '</button></div>' +
+            '</div></div>' +
+          '</div>' +
+        '</article>';
+      const heroShopBtn = hero.querySelector("#colHeroShopBtn");
+      if (heroShopBtn) {
+        heroShopBtn.addEventListener("click", () => scrollToEl($("#colPageGridHeading")));
+      }
+      const list = PRODUCTS.filter((p) => p.collection === name);
+      $("#colPageGridHeading").textContent = "The " + name + " edit";
+      $("#colPageCount").textContent = list.length + (list.length === 1 ? " set" : " sets");
+      fillGrid($("#collectionPageGrid"), list);
+      document.title = name + " | Shade Lingerie";
+    }
+    function routeFromHash() {
+      const m = location.hash.match(/^#collection\/([a-z-]+)/);
+      const name = m ? slugToCollection(m[1]) : null;
+      const page = $("#collectionPage");
+      const wasCollection = !page.hidden;
+      if (name) {
+        if (!wasCollection) homeScrollY = window.scrollY;
+        renderCollectionPage(name);
+        page.hidden = false;
+        document.body.classList.add("is-collection");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } else {
+        page.hidden = true;
+        document.body.classList.remove("is-collection");
+        document.title = "Shade Lingerie";
+        if (wasCollection) window.scrollTo({ top: homeScrollY, behavior: "instant" });
+      }
+    }
+    function openCollection(name) {
+      if (!COL_SLUGS[name]) {
+        state.activeCollection = "All";
+        renderCollectionPills(); renderProducts();
+        if (location.hash.indexOf("#collection/") === 0) location.hash = "#home";
+        else scrollToEl($("#shop"));
+        return;
+      }
+      location.hash = "#collection/" + COL_SLUGS[name];
+    }
+    window.addEventListener("hashchange", routeFromHash);
+
+    function renderCollectionIntro() {
+      const intro = $("#collectionIntro");
+      const c = COLLECTIONS.find((x) => x.name === state.activeCollection);
+      if (!c) { intro.hidden = true; return; }
+      intro.hidden = false;
+      intro.style.setProperty("--cf-bg", c.feature.bg);
+      intro.classList.toggle("panel-light", !!c.feature.light);
+      $("#colIntroImg").src = c.img;
+      $("#colIntroImg").alt = c.feature.alt;
+      $("#colIntroBackdrop").src = c.img;
+      $("#colIntroTitle").innerHTML = c.feature.a + ', <em style="color:' + c.feature.accent + '">' + c.feature.b + '</em>';
+      $("#colIntroBody").textContent = c.feature.intro;
+    }
+
+    function scrollToEl(el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 64;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+
+
+    function renderCollectionPills() {
+      const names = ["All", ...COLLECTIONS.map((c) => c.name)];
+      const wrap = $("#collectionFilterPills");
+      wrap.innerHTML = names
+        .map(
+          (n) =>
+            '<button type="button" class="filter-pill" data-col-pill="' + n + '" aria-pressed="' + (state.activeCollection === n) + '">' + (n === "All" ? "All Sets" : n) + '</button>'
+        )
+        .join("");
+
+      wrap.querySelectorAll("[data-col-pill]").forEach((btn) => {
+        btn.addEventListener("click", () => { selectCollection(btn.dataset.colPill); scrollToEl($("#shop")); });
+      });
+    }
+
+    function selectCollection(colName) {
+      state.activeCollection = colName;
+      if (colName !== "All") {
+        state.activeShade = "All";
+        const qn = $("#shadeQuoteName");
+        qn.textContent = "";
+        qn.hidden = true;
+        $("#shadeQuoteLine").textContent = "From bold brights to dreamy pastels. Tap a shade to filter the edit.";
+        renderSwatches();
+      }
+      renderCollectionPills();
+      renderProducts();
+      renderCollectionIntro();
+      updateShadeAccent();
+    }
+
+    function getFilteredProducts() {
+      return PRODUCTS.filter((p) => {
+        if (state.activeShade !== "All" && p.shade !== state.activeShade) return false;
+        if (state.activeCollection !== "All" && p.collection !== state.activeCollection) return false;
+        if (state.activeSize !== "All" && !productHasSize(p.id, state.activeSize)) return false;
+        return true;
+      });
+    }
+
+    function cardCarousel(p) {
+      const n = p.imgs.length;
+      const slides = p.imgs.map((src, i) =>
+        '<div class="card-carousel__slide"><img src="' + src + '" alt="' + (i === 0 ? p.title : p.title + ', photo ' + (i + 1)) + '" loading="lazy" draggable="false" /></div>'
+      ).join("");
+      if (n < 2) return '<div class="card-carousel"><div class="card-carousel__track">' + slides + '</div></div>';
+      const dots = p.imgs.map((_, i) =>
+        '<button type="button" class="card-carousel__dot" data-go="' + i + '" aria-label="Photo ' + (i + 1) + ' of ' + n + '" aria-current="' + (i === 0) + '"></button>'
+      ).join("");
+      return '<div class="card-carousel" data-carousel>' +
+        '<div class="card-carousel__track" tabindex="0" role="group" aria-label="' + p.title + ' photos, swipe to see more">' + slides + '</div>' +
+        '<button type="button" class="card-carousel__arrow card-carousel__arrow--prev" data-step="-1" aria-label="Previous photo of ' + p.title + '" disabled>&#8249;</button>' +
+        '<button type="button" class="card-carousel__arrow card-carousel__arrow--next" data-step="1" aria-label="Next photo of ' + p.title + '">&#8250;</button>' +
+        '<div class="card-carousel__dots">' + dots + '</div>' +
+      '</div>';
+    }
+
+    function carouselIndex(track) {
+      return Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    }
+
+    function carouselGo(track, i) {
+      const n = track.children.length;
+      i = Math.max(0, Math.min(n - 1, i));
+      track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+    }
+
+    function bindCarousels(root) {
+      root.querySelectorAll("[data-carousel]").forEach((car) => {
+        const track = car.querySelector(".card-carousel__track");
+        const dots = [...car.querySelectorAll(".card-carousel__dot")];
+        const prev = car.querySelector(".card-carousel__arrow--prev");
+        const next = car.querySelector(".card-carousel__arrow--next");
+        const sync = () => {
+          const i = carouselIndex(track);
+          dots.forEach((d, k) => d.setAttribute("aria-current", String(k === i)));
+          if (prev) prev.disabled = i <= 0;
+          if (next) next.disabled = i >= track.children.length - 1;
+        };
+        let raf = 0;
+        track.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; sync(); }); }, { passive: true });
+        dots.forEach((d) => d.addEventListener("click", (e) => { e.stopPropagation(); carouselGo(track, Number(d.dataset.go)); }));
+        [prev, next].forEach((b) => b && b.addEventListener("click", (e) => { e.stopPropagation(); carouselGo(track, carouselIndex(track) + Number(b.dataset.step)); }));
+        track.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") { e.preventDefault(); carouselGo(track, carouselIndex(track) + 1); }
+          if (e.key === "ArrowLeft") { e.preventDefault(); carouselGo(track, carouselIndex(track) - 1); }
+        });
+        // Desktop mouse drag
+        let down = false, startX = 0, startLeft = 0, moved = 0;
+        track.addEventListener("pointerdown", (e) => {
+          if (e.pointerType !== "mouse") return;
+          down = true; moved = 0; startX = e.clientX; startLeft = track.scrollLeft;
+        });
+        track.addEventListener("pointermove", (e) => {
+          if (!down) return;
+          const dx = e.clientX - startX; moved = Math.max(moved, Math.abs(dx));
+          if (moved > 4) { track.style.scrollSnapType = "none"; track.scrollLeft = startLeft - dx; }
+        });
+        const end = () => {
+          if (!down) return;
+          down = false;
+          if (moved > 4) { track.style.scrollSnapType = ""; carouselGo(track, carouselIndex(track)); }
+        };
+        track.addEventListener("pointerup", end);
+        track.addEventListener("pointerleave", end);
+        track.addEventListener("pointercancel", end);
+        // Suppress the open-PDP click after a swipe or drag
+        let sx = 0, sy = 0, swiped = false;
+        car.addEventListener("pointerdown", (e) => { sx = e.clientX; sy = e.clientY; swiped = false; }, true);
+        car.addEventListener("pointermove", (e) => { if (Math.abs(e.clientX - sx) > 8 || Math.abs(e.clientY - sy) > 8) swiped = true; }, true);
+        car.addEventListener("click", (e) => { if (swiped || moved > 6) { e.stopPropagation(); e.preventDefault(); swiped = false; moved = 0; } }, true);
+        sync();
+      });
+    }
+
+    // Homepage edit rows: Best Sellers and New In (real sets from shadelingerie.com)
+    const EDIT_ROWS = {
+      bestSellersGrid: ["dream-blue-balcony", "electric-lime-plunge", "lunar-black-cropped-vest", "lunar-black-plunge", "paradise-purple-plunge", "candy-blue-balcony"],
+      newInGrid: ["dream-blue-cropped-tee", "lunar-black-cropped-tee", "dream-blue-cropped-vest", "lunar-black-cropped-vest", "morning-mint-boxer-set", "teddy-brown-thong-set"]
+    };
+    function renderEditRows() {
+      Object.keys(EDIT_ROWS).forEach((id) => {
+        const grid = document.getElementById(id);
+        if (!grid) return;
+        fillGrid(grid, EDIT_ROWS[id].map((pid) => PRODUCTS.find((p) => p.id === pid)).filter(Boolean), { carousel: id !== "bestSellersGrid" });
+      });
+    }
+
+    /* ===== Filter by size (Shop every shade) ===== */
+    function productSizeGroups(pid) { return sizeOptions(pid); }
+    function productHasSize(pid, size) {
+      return productSizeGroups(pid).some((g) => g[1].some((v) => v[0] === size));
+    }
+    const CLOTHING_SIZE_ORDER = ["XS", "S", "M", "L", "XL", "XXL"];
+    const CUP_ORDER = ["A", "B", "C", "D", "DD", "E", "F"];
+    function braSort(a, b) {
+      const pa = a.match(/^(\d+)([A-Z]+)$/), pb = b.match(/^(\d+)([A-Z]+)$/);
+      return Number(pa[1]) - Number(pb[1]) || CUP_ORDER.indexOf(pa[2]) - CUP_ORDER.indexOf(pb[2]);
+    }
+    function allFilterSizes() {
+      const clothing = new Set(), bra = new Set();
+      PRODUCTS.forEach((p) => productSizeGroups(p.id).forEach((g) => g[1].forEach((v) => {
+        (/^\d/.test(v[0]) ? bra : clothing).add(v[0]);
+      })));
+      return {
+        clothing: CLOTHING_SIZE_ORDER.filter((x) => clothing.has(x)),
+        bra: [...bra].sort(braSort)
+      };
+    }
+    function renderSizeFilter() {
+      const panel = $("#sizeFilterPanel");
+      if (!panel) return;
+      const sizes = allFilterSizes();
+      const chip = (v, label, cls) => '<button type="button" class="size-chip' + (cls || "") + '" data-size-filter="' + v + '" aria-pressed="' + (state.activeSize === v) + '">' + label + '</button>';
+      panel.innerHTML =
+        '<div class="size-filter__group"><span class="size-filter__label">Clothing sizes: thong, boxer, top and vest</span><div class="size-filter__opts">' +
+          chip("All", "All sizes", " size-chip--all") + sizes.clothing.map((v) => chip(v, v)).join("") +
+        '</div></div>' +
+        '<div class="size-filter__group"><span class="size-filter__label">Bra sizes</span><div class="size-filter__opts">' +
+          sizes.bra.map((v) => chip(v, v)).join("") +
+        '</div></div>';
+      panel.querySelectorAll("[data-size-filter]").forEach((b) => {
+        b.addEventListener("click", () => selectSize(b.dataset.sizeFilter));
+      });
+      const on = state.activeSize !== "All";
+      const toggle = $("#sizeFilterToggle");
+      toggle.classList.toggle("has-size", on);
+      $("#sizeFilterValue").textContent = on ? state.activeSize : "";
+      $("#sizeFilterValue").hidden = !on;
+      $("#sizeFilterClear").hidden = !on;
+    }
+    function selectSize(size) {
+      state.activeSize = size;
+      renderSizeFilter();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const list = getFilteredProducts();
+      $("#resultCount").textContent = "Showing " + list.length + " " + (list.length === 1 ? "set" : "sets");
+      fillGrid($("#productGrid"), list);
+    }
+
+    function fillGrid(grid, list, opts) {
+      const carousel = !(opts && opts.carousel === false);
+      if (!list.length) {
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--ink-muted);"><div class="shop-empty"><p>No sets match these filters yet.</p><button type="button" class="shop-empty__btn" id="resetFiltersBtn">Reset filters</button></div>';
+        $("#resetFiltersBtn").addEventListener("click", () => { state.activeSize = "All"; selectShade("All"); renderSizeFilter(); });
+        return;
+      }
+
+      grid.innerHTML = list
+        .map(
+          (p) =>
+            '<article class="product-card" data-pid="' + p.id + '">' +
+              '<div class="product-card__media" data-open-pdp="' + p.id + '">' +
+                (carousel ? cardCarousel(p) : '<div class="card-carousel card-carousel--single"><div class="card-carousel__slide"><img src="' + p.imgs[0] + '" alt="' + p.title + '" loading="lazy" draggable="false" /></div></div>') +
+                '<button type="button" class="product-card__quick" data-quick-add="' + p.id + '">+ Quick add</button>' +
+              '</div>' +
+              '<div class="product-card__meta">' +
+                '<span class="product-card__col">' + p.collection + '</span>' +
+                '<span class="tiny-dot" style="background:' + p.dot + ';" title="' + p.shade + '"></span>' +
+              '</div>' +
+              '<button type="button" class="product-card__title" data-open-pdp="' + p.id + '">' + p.title + '</button>' +
+              '<div class="price-row">' +
+                '<span class="price-now">' + fmt(p.price) + '</span>' +
+                '<span class="price-was">' + fmt(p.compare) + '</span>' +
+              '</div>' +
+              '<div class="product-card__actions">' +
+                '<button type="button" class="card-action-btn card-action-btn--view" data-open-pdp="' + p.id + '">View set</button>' +
+                '<button type="button" class="card-action-btn card-action-btn--quick" data-quick-add="' + p.id + '">+ Quick add</button>' +
+              '</div>' +
+            '</article>'
+        )
+        .join("");
+
+      grid.querySelectorAll("[data-open-pdp]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          if (e.target.closest("[data-quick-add]")) return;
+          openPdp(el.dataset.openPdp);
+        });
+      });
+
+      grid.querySelectorAll("[data-quick-add]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openQuickAdd(btn.dataset.quickAdd);
+        });
+      });
+      bindCarousels(grid);
+    }
+
+    function closeAllOverlays() {
+      $("#backdrop").classList.remove("is-open");
+      $("#mobileNavDrawer").classList.remove("is-open");
+      $("#mobileNavDrawer").setAttribute("aria-hidden", "true");
+      $("#openMenuBtn").setAttribute("aria-expanded", "false");
+      $("#bagDrawer").classList.remove("is-open");
+      $("#bagDrawer").setAttribute("aria-hidden", "true");
+      $("#openBagBtn").setAttribute("aria-expanded", "false");
+      $("#pdpModalWrap").classList.remove("is-open");
+      $("#pdpModalWrap").setAttribute("aria-hidden", "true");
+      document.body.classList.remove("no-scroll");
+    }
+
+    function openMenu() {
+      closeAllOverlays();
+      $("#backdrop").classList.add("is-open");
+      $("#mobileNavDrawer").classList.add("is-open");
+      $("#mobileNavDrawer").setAttribute("aria-hidden", "false");
+      $("#openMenuBtn").setAttribute("aria-expanded", "true");
+      document.body.classList.add("no-scroll");
+    }
+
+    function openBag() {
+      closeAllOverlays();
+      renderBag();
+      $("#backdrop").classList.add("is-open");
+      $("#bagDrawer").classList.add("is-open");
+      $("#bagDrawer").setAttribute("aria-hidden", "false");
+      $("#openBagBtn").setAttribute("aria-expanded", "true");
+      document.body.classList.add("no-scroll");
+    }
+
+    function openPdp(pid) {
+      const p = PRODUCTS.find((x) => x.id === pid);
+      if (!p) return;
+      closeAllOverlays();
+      state.pdpProduct = p;
+      state.pdpSize = "S";
+
+      $("#pdpCollection").textContent = p.collection;
+      $("#pdpTitle").textContent = p.title;
+      $("#pdpPrice").textContent = fmt(p.price);
+      $("#pdpCompare").textContent = fmt(p.compare);
+      $("#pdpShadeLine").innerHTML = '<span class="tiny-dot" style="background:' + p.dot + ';"></span> Shade: <strong style="color:var(--ink);font-weight:500;">' + p.shade + '</strong>';
+      $("#pdpDesc").textContent = p.desc;
+
+      const track = $("#pdpTrack");
+      track.innerHTML = p.imgs
+        .map((src, idx) => '<div class="pdp-slide"><img src="' + src + '" alt="' + p.title + (idx ? ', photo ' + (idx + 1) : '') + '" draggable="false" /></div>')
+        .join("");
+      track.scrollLeft = 0;
+      const multi = p.imgs.length > 1;
+      $("#pdpPrev").hidden = !multi;
+      $("#pdpNext").hidden = !multi;
+
+      const thumbs = $("#pdpThumbs");
+      thumbs.innerHTML = multi ? p.imgs
+        .map(
+          (src, idx) =>
+            '<button type="button" class="pdp-thumb" data-thumb-idx="' + idx + '" aria-pressed="' + (idx === 0) + '" aria-label="View photo ' + (idx + 1) + '"><img src="' + src + '" alt="" /></button>'
+        )
+        .join("") : "";
+
+      const pdpIndex = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      const pdpGo = (i) => {
+        i = Math.max(0, Math.min(p.imgs.length - 1, i));
+        track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+      };
+      const syncThumbs = () => {
+        const i = pdpIndex();
+        thumbs.querySelectorAll("[data-thumb-idx]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.thumbIdx) === i)));
+        $("#pdpPrev").disabled = i <= 0;
+        $("#pdpNext").disabled = i >= p.imgs.length - 1;
+      };
+      if (!track.dataset.bound) {
+        track.dataset.bound = "1";
+        let raf = 0;
+        track.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (track._sync) track._sync(); }); }, { passive: true });
+        $("#pdpPrev").addEventListener("click", () => track._go && track._go(Math.round(track.scrollLeft / Math.max(1, track.clientWidth)) - 1));
+        $("#pdpNext").addEventListener("click", () => track._go && track._go(Math.round(track.scrollLeft / Math.max(1, track.clientWidth)) + 1));
+        track.addEventListener("keydown", (e) => {
+          const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+          if (e.key === "ArrowRight" && track._go) { e.preventDefault(); track._go(i + 1); }
+          if (e.key === "ArrowLeft" && track._go) { e.preventDefault(); track._go(i - 1); }
+        });
+        // desktop mouse drag
+        let down = false, sx = 0, sl = 0, moved = 0;
+        track.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; moved = 0; sx = e.clientX; sl = track.scrollLeft; });
+        track.addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); if (moved > 4) { track.style.scrollSnapType = "none"; track.scrollLeft = sl - dx; } });
+        const endDrag = () => { if (!down) return; down = false; if (moved > 4) { track.style.scrollSnapType = ""; if (track._go) track._go(Math.round(track.scrollLeft / Math.max(1, track.clientWidth))); } };
+        track.addEventListener("pointerup", endDrag);
+        track.addEventListener("pointerleave", endDrag);
+        track.addEventListener("pointercancel", endDrag);
+      }
+      track._sync = syncThumbs;
+      track._go = pdpGo;
+      thumbs.querySelectorAll("[data-thumb-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => pdpGo(Number(btn.dataset.thumbIdx)));
+      });
+      syncThumbs();
+
+      const sizeGrid = $("#pdpSizeGrid");
+      sizeGrid.innerHTML = SIZES.map(
+        (sz) => '<button type="button" class="size-btn" data-sz="' + sz + '" aria-pressed="' + (sz === state.pdpSize) + '">' + sz + '</button>'
+      ).join("");
+
+      sizeGrid.querySelectorAll("[data-sz]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.pdpSize = btn.dataset.sz;
+          sizeGrid.querySelectorAll("[data-sz]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        });
+      });
+
+      $("#deliveryAccBtn").setAttribute("aria-expanded", "false");
+      $("#deliveryAccPanel").hidden = true;
+      $("#deliveryAccIcon").textContent = "+";
+
+      $("#backdrop").classList.add("is-open");
+      $("#pdpModalWrap").classList.add("is-open");
+      $("#pdpModalWrap").setAttribute("aria-hidden", "false");
+      $("#pdpModal").scrollTop = 0;
+      document.body.classList.add("no-scroll");
+    }
+
+
+    /* ===== Quick Add: two size pickers, then second set 15% off offer ===== */
+    const BRA_BALCONY = ["30C", "30D", "32B", "32C", "32D", "32DD", "34A", "34B", "34C", "34D", "36A", "36B", "36C"];
+    const BRA_PLUNGE = ["30C", "30D", "30DD", "30E", "32B", "32C", "32D", "32DD", "32E", "34A", "34B", "34C", "34D", "34DD", "34E", "36A", "36B", "36C", "36D", "36DD"];
+    const BRA_RIBBED = ["30B", "30C", "30D", "30DD", "32A", "32B", "32C", "32D", "32DD", "32E", "34A", "34B", "34C", "34D", "34DD", "34E", "36B", "36C", "36D", "36DD"];
+    const BRA_TEDDY = ["30B", "30C", "30D", "30DD", "32B", "32C", "32D", "32DD", "34A", "34B", "34C", "34D", "34DD", "36B", "36C", "36D"];
+    const BRA_PURPLE = ["32B", "32C", "32D", "32DD", "32E", "34A", "34B", "34C", "34D", "34DD", "34E", "36A", "36B", "36C", "36D", "36DD"];
+    const BOTTOM = [["XS", "Extra Small"], ["S", "Small"], ["M", "Medium"], ["L", "Large"], ["XL", "Extra Large"]];
+    const TOP = [["XS", "XS"], ["S", "S"], ["M", "M"], ["L", "L"], ["XL", "XL"], ["XXL", "XXL"]];
+    // Real size options from shadelingerie.com products.json
+    const SIZE_OPTIONS = {
+      "candy-blue-balcony": [["Bra size", BRA_BALCONY.map((b) => [b, b])], ["Thong size", BOTTOM]],
+      "sugared-raspberry-balcony": [["Bra size", BRA_BALCONY.map((b) => [b, b])], ["Thong size", BOTTOM]],
+      "dream-blue-balcony": [["Bra size", BRA_BALCONY.map((b) => [b, b])], ["Thong size", BOTTOM]],
+      "petal-pink-balcony": [["Bra size", BRA_BALCONY.map((b) => [b, b])], ["Thong size", BOTTOM]],
+      "sorbet-yellow-balcony": [["Bra size", BRA_BALCONY.map((b) => [b, b])], ["Thong size", BOTTOM]],
+      "electric-lime-plunge": [["Bra size", BRA_PLUNGE.map((b) => [b, b])], ["Thong size", BOTTOM]],
+      "crushed-coral-plunge": [["Bra size", BRA_PLUNGE.map((b) => [b, b])], ["Thong size", BOTTOM]],
+      "lunar-black-plunge": [["Bra size", BRA_PLUNGE.map((b) => [b, b])], ["Thong size", BOTTOM]],
+      "paradise-purple-plunge": [["Bra size", BRA_PURPLE.map((b) => [b, b])], ["Thong size", BOTTOM]],
+      "morning-mint-thong-set": [["Bra size", BRA_RIBBED.map((b) => [b, b])], ["Thong size", BOTTOM]],
+      "teddy-brown-thong-set": [["Bra size", BRA_TEDDY.map((b) => [b, b])], ["Thong size", BOTTOM]],
+      "morning-mint-boxer-set": [["Bra size", BRA_RIBBED.map((b) => [b, b])], ["Boxer size", BOTTOM]],
+      "dream-blue-cropped-tee": [["Top size", TOP], ["Thong size", TOP]],
+      "lunar-black-cropped-tee": [["Top size", TOP], ["Thong size", TOP]],
+      "dream-blue-cropped-vest": [["Vest size", TOP], ["Thong size", TOP]],
+      "lunar-black-cropped-vest": [["Vest size", TOP], ["Thong size", TOP]]
+    };
+    function sizeOptions(pid) { return SIZE_OPTIONS[pid] || [["Bra size", BRA_BALCONY.map((b) => [b, b])], ["Thong size", BOTTOM]]; }
+    const money = (n) => "£" + n.toFixed(2);
+    const r2 = (n) => Math.round(n * 100) / 100;
+    const qa = { pid: null, sel: [null, null], lastAdded: null, offerTaken: false, welcome: false };
+
+    function openQuickAdd(pid) {
+      const p = PRODUCTS.find((x) => x.id === pid);
+      if (!p) return;
+      closeAllOverlays();
+      qa.pid = pid; qa.sel = [null, null];
+      if (state.activeSize && state.activeSize !== "All") {
+        sizeOptions(pid).forEach((g, gi) => { if (g[1].some((v) => v[0] === state.activeSize)) qa.sel[gi] = state.activeSize; });
+      }
+      renderQuickAddStep1();
+      $("#quickAddSheet").classList.add("is-open");
+      $("#quickAddSheet").setAttribute("aria-hidden", "false");
+      document.body.classList.add("no-scroll");
+    }
+    function closeQuickAdd() {
+      $("#quickAddSheet").classList.remove("is-open");
+      $("#quickAddSheet").setAttribute("aria-hidden", "true");
+      $("#qaPanel").classList.remove("qa__panel--wide");
+      document.body.classList.remove("no-scroll");
+    }
+    function productHead(p, kicker) {
+      return '<div class="qa__product"><img src="' + p.imgs[0] + '" alt="' + p.title + '" />' +
+        '<div><p class="qa__kicker">' + kicker + '</p><p class="qa__title" id="qaHeading">' + p.title + '</p>' +
+        '<p class="qa__price">' + money(p.price) + '</p></div></div>';
+    }
+    function renderQuickAddStep1() {
+      const p = PRODUCTS.find((x) => x.id === qa.pid);
+      const opts = sizeOptions(p.id);
+      $("#qaPanel").classList.remove("qa__panel--wide");
+      $("#qaContent").innerHTML = productHead(p, "Quick add") +
+        opts.map((o, gi) =>
+          '<fieldset class="qa__group"><legend class="qa__legend">' + o[0] + (qa.sel[gi] ? '' : ' <span>Choose one</span>') + '</legend>' +
+          '<div class="qa__sizes" data-qa-group="' + gi + '">' +
+          o[1].map((v) => '<button type="button" class="qa__size" data-qa-val="' + v[0] + '" aria-pressed="' + (qa.sel[gi] === v[0]) + '">' + v[0] + '</button>').join("") +
+          '</div></fieldset>'
+        ).join("") +
+        '<button type="button" class="qa__cta" id="qaAddBtn"' + (qa.sel[0] && qa.sel[1] ? '' : ' disabled') + '>Add to bag · ' + money(p.price) + '</button>' +
+        '<p class="qa__note">' + (qa.sel[0] && qa.sel[1] ? 'Ready to add.' : 'Pick your ' + opts[0][0].toLowerCase() + ' and ' + opts[1][0].toLowerCase() + ' to continue.') + '</p>';
+      $("#qaContent").querySelectorAll("[data-qa-group]").forEach((g) => {
+        g.querySelectorAll("[data-qa-val]").forEach((b) => b.addEventListener("click", () => {
+          qa.sel[Number(g.dataset.qaGroup)] = b.dataset.qaVal;
+          renderQuickAddStep1();
+          const again = $("#qaContent").querySelector('[data-qa-group="' + g.dataset.qaGroup + '"] [data-qa-val="' + b.dataset.qaVal + '"]');
+          if (again) again.focus({ preventScroll: true });
+        }));
+      });
+      $("#qaAddBtn").addEventListener("click", () => {
+        const opts2 = sizeOptions(p.id);
+        const label = opts2[0][0].replace(" size", "") + " " + qa.sel[0] + " · " + opts2[1][0].replace(" size", "") + " " + qa.sel[1];
+        addBagLine(p.id, label, false);
+        qa.lastAdded = p.id;
+        renderQuickAddStep2();
+      });
+    }
+    function addBagLine(pid, size, offer) {
+      const existing = state.bag.find((item) => item.id === pid && item.size === size && !!item.offer === !!offer);
+      if (existing) existing.qty += 1;
+      else state.bag.push({ id: pid, size, qty: 1, offer: !!offer });
+      if (offer) qa.offerTaken = true;
+      updateBagBadge();
+    }
+    function offerPicks(excludeId) {
+      const pool = ["candy-blue-balcony", "sugared-raspberry-balcony", "teddy-brown-thong-set", "dream-blue-balcony", "electric-lime-plunge", "morning-mint-thong-set", "lunar-black-cropped-vest"];
+      return pool.filter((id) => id !== excludeId).slice(0, 3).map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
+    }
+    function renderQuickAddStep2() {
+      const added = PRODUCTS.find((x) => x.id === qa.lastAdded);
+      const picks = offerPicks(qa.lastAdded);
+      $("#qaPanel").classList.add("qa__panel--wide");
+      $("#qaContent").innerHTML =
+        '<p class="qa__added" id="qaHeading">&#10003; Added to your bag: ' + added.title + '</p>' +
+        '<p class="qa__offer-title">Add a second set for <em>a further 15% off</em></p>' +
+        '<p class="qa__offer-sub">Pick any of these and take an extra 15% off that set.</p>' +
+        '<div class="qa__offers">' + picks.map((p, i) => {
+          const opts = sizeOptions(p.id);
+          const sel = (gi) => '<label>' + opts[gi][0] + '<select data-offer-sel="' + i + '-' + gi + '"><option value="">Select</option>' +
+            opts[gi][1].map((v) => '<option value="' + v[0] + '">' + v[0] + '</option>').join("") + '</select></label>';
+          return '<div class="qa-offer" data-offer-card="' + i + '"><img src="' + p.imgs[0] + '" alt="' + p.title + '" loading="lazy" />' +
+            '<div><p class="qa-offer__name">' + p.title + '</p>' +
+            '<p class="qa-offer__price"><strong>' + money(r2(p.price * 0.85)) + '</strong><s>' + money(p.price) + '</s></p>' +
+            '<div class="qa-offer__pick">' + sel(0) + sel(1) + '</div>' +
+            '<button type="button" class="qa-offer__add" data-offer-add="' + p.id + '" data-offer-i="' + i + '" disabled>Add for 15% off</button></div></div>';
+        }).join("") + '</div>' +
+        '<div class="qa__foot"><button type="button" class="qa__cta" id="qaViewBag">View bag</button><button type="button" class="qa__link" id="qaNoThanks">No thanks</button></div>';
+      const syncOffer = (i) => {
+        const a = $("#qaContent").querySelector('[data-offer-sel="' + i + '-0"]').value;
+        const b = $("#qaContent").querySelector('[data-offer-sel="' + i + '-1"]').value;
+        $("#qaContent").querySelector('[data-offer-add][data-offer-i="' + i + '"]').disabled = !(a && b);
+      };
+      $("#qaContent").querySelectorAll("[data-offer-sel]").forEach((sEl) => sEl.addEventListener("change", () => syncOffer(sEl.dataset.offerSel.split("-")[0])));
+      $("#qaContent").querySelectorAll("[data-offer-add]").forEach((b) => b.addEventListener("click", () => {
+        const i = b.dataset.offerI;
+        const p = PRODUCTS.find((x) => x.id === b.dataset.offerAdd);
+        const opts = sizeOptions(p.id);
+        const a = $("#qaContent").querySelector('[data-offer-sel="' + i + '-0"]').value;
+        const c = $("#qaContent").querySelector('[data-offer-sel="' + i + '-1"]').value;
+        addBagLine(p.id, opts[0][0].replace(" size", "") + " " + a + " · " + opts[1][0].replace(" size", "") + " " + c, true);
+        closeQuickAdd();
+        openBag();
+      }));
+      $("#qaViewBag").addEventListener("click", () => { closeQuickAdd(); openBag(); });
+      $("#qaNoThanks").addEventListener("click", () => { closeQuickAdd(); openBag(); });
+    }
+    document.addEventListener("click", (e) => {
+      const t = e.target.closest && e.target.closest("[data-qa-close]");
+      if (t) { e.preventDefault(); closeQuickAdd(); }
+    });
+
+    function bagTotals() {
+      const sets = state.bag.reduce((n, it) => n + it.qty, 0);
+      const gross = state.bag.reduce((sum, it) => { const p = PRODUCTS.find((x) => x.id === it.id); return sum + (p ? p.price * it.qty : 0); }, 0);
+      const offerActive = sets >= 2 && state.bag.some((it) => it.offer);
+      const offerDiscount = offerActive ? state.bag.reduce((sum, it) => { const p = PRODUCTS.find((x) => x.id === it.id); return sum + (it.offer && p ? r2(p.price * 0.15) * it.qty : 0); }, 0) : 0;
+      const afterOffer = gross - offerDiscount;
+      const welcomeDiscount = (!offerActive && qa.welcome) ? r2(afterOffer * 0.10) : 0;
+      const items = afterOffer - welcomeDiscount;
+      const subtotal = items + (state.giftBox ? GIFT_BOX_PRICE : 0);
+      return { sets, gross, offerActive, offerDiscount, welcomeDiscount, subtotal };
+    }
+
+    /* ===== Checkout step ===== */
+    function openCheckout() {
+      closeAllOverlays();
+      closeQuickAdd();
+      renderCheckout();
+      $("#checkoutView").classList.add("is-open");
+      $("#checkoutView").setAttribute("aria-hidden", "false");
+      document.body.classList.add("no-scroll");
+    }
+    function closeCheckout() {
+      $("#checkoutView").classList.remove("is-open");
+      $("#checkoutView").setAttribute("aria-hidden", "true");
+      document.body.classList.remove("no-scroll");
+    }
+    function renderCheckout(msg) {
+      const t = bagTotals();
+      const ship = t.subtotal >= FREE_SHIP_THRESHOLD ? 0 : 3.5;
+      const lines = state.bag.map((it) => { const p = PRODUCTS.find((x) => x.id === it.id); return '<div class="co__line co__line--muted"><span>' + p.title + ' &times; ' + it.qty + '</span><span>' + money(p.price * it.qty) + '</span></div>'; }).join("");
+      let offerBox = "";
+      if (t.offerActive) {
+        offerBox = '<div class="co-offer__done" id="coSecondSetActive">&#10003; Second set offer applied</div>';
+      } else if (qa.welcome) {
+        offerBox = '<div class="co-offer__done" id="coWelcomeDone">&#10003; 10% off applied</div>';
+      } else {
+        offerBox = '<form class="co-offer" id="coWelcomeForm" novalidate>' +
+          '<h3 id="coOfferHeading">Unlock 10% off</h3>' +
+          '<p>Pop in your email and phone number and we will take 10% off today.</p>' +
+          '<label>Email address<input type="email" id="coEmail" autocomplete="email" inputmode="email" placeholder="you@example.com" /></label>' +
+          '<label>Phone number<input type="tel" id="coPhone" autocomplete="tel" inputmode="tel" placeholder="07700 900123" /></label>' +
+          (msg ? '<p class="co-offer__err" id="coErr" role="alert">' + msg + '</p>' : '') +
+          '<button type="submit" class="qa__cta" id="coApplyBtn">Apply 10% off</button></form>';
+      }
+      $("#coContent").innerHTML = '<h2 class="co__title" id="coHeading">Checkout</h2>' +
+        '<div class="co__lines">' + lines +
+        (state.giftBox ? '<div class="co__line co__line--muted"><span>Luxury Presentation Box</span><span>' + money(GIFT_BOX_PRICE) + '</span></div>' : '') +
+        (t.offerActive ? '<div class="co__line co__line--discount" id="coOfferLine"><span>Second set offer (-15%)</span><span>-' + money(t.offerDiscount) + '</span></div>' : '') +
+        (t.welcomeDiscount ? '<div class="co__line co__line--discount" id="coWelcomeLine"><span>Welcome offer (-10%)</span><span>-' + money(t.welcomeDiscount) + '</span></div>' : '') +
+        '<div class="co__line co__line--muted"><span>UK Standard Delivery</span><span>' + (ship ? money(ship) : 'Free') + '</span></div>' +
+        '<div class="co__line co__line--total"><span>Total</span><span id="coTotal">' + money(t.subtotal + ship) + '</span></div></div>' +
+        offerBox +
+        '<button type="button" class="qa__cta" id="coPayBtn" style="margin-top:0.75rem;">Continue to payment</button>' +
+        '<p class="co__demo">Pitch demo: live Shopify checkout connects here on launch.</p>';
+      const form = $("#coWelcomeForm");
+      if (form) form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = $("#coEmail").value.trim();
+        const phone = $("#coPhone").value.replace(/[\s()-]/g, "");
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+        const phoneOk = /^(\+44|0044|0)7\d{9}$/.test(phone) || /^(\+44|0044|0)\d{9,10}$/.test(phone);
+        if (!emailOk && !phoneOk) return renderCheckout("Please enter a valid email address and UK phone number.");
+        if (!emailOk) return renderCheckout("Please enter a valid email address.");
+        if (!phoneOk) return renderCheckout("Please enter a valid UK phone number.");
+        qa.welcome = true;
+        renderCheckout();
+      });
+      $("#coPayBtn").addEventListener("click", () => showToast("Pitch demo: live Shopify checkout connects here on launch."));
+    }
+    document.addEventListener("click", (e) => {
+      const t = e.target.closest && e.target.closest("[data-co-close]");
+      if (t) { e.preventDefault(); closeCheckout(); }
+    });
+
+    function addToBag(pid, size) {
+      const p = PRODUCTS.find((x) => x.id === pid);
+      if (!p) return;
+      const existing = state.bag.find((item) => item.id === pid && item.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.bag.push({ id: pid, size, qty: 1 });
+      }
+      updateBagBadge();
+      openBag();
+    }
+
+    function updateQty(pid, size, delta, offer) {
+      const idx = state.bag.findIndex((item) => item.id === pid && item.size === size && (offer === undefined || !!item.offer === (offer === "1")));
+      if (idx === -1) return;
+      state.bag[idx].qty += delta;
+      if (state.bag[idx].qty <= 0) state.bag.splice(idx, 1);
+      updateBagBadge();
+      renderBag();
+    }
+
+    function updateBagBadge() {
+      const count = state.bag.reduce((s, i) => s + i.qty, 0) + (state.giftBox ? 1 : 0);
+      const badge = $("#bagCountBadge");
+      badge.textContent = count;
+      badge.hidden = count === 0;
+      $("#bagDrawerCount").textContent = count;
+    }
+
+    function renderBag() {
+      const itemsSubtotal = state.bag.reduce((sum, item) => {
+        const p = PRODUCTS.find((x) => x.id === item.id);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+      const totals = bagTotals();
+      const subtotal = totals.subtotal;
+      const pct = Math.min(100, Math.round((subtotal / FREE_SHIP_THRESHOLD) * 100));
+      const remaining = Math.max(0, FREE_SHIP_THRESHOLD - subtotal);
+
+      const fill = $("#deliveryFill");
+      fill.style.width = pct + "%";
+      fill.classList.toggle("is-free", remaining === 0);
+      $("#deliveryText").textContent =
+        remaining === 0
+          ? "You've unlocked Free Standard UK Delivery!"
+          : "Add " + fmt(remaining) + " more for free standard UK delivery";
+
+      const hasItems = state.bag.length > 0;
+      $("#bagEmptyState").hidden = hasItems || state.giftBox;
+
+      const listEl = $("#bagItems");
+      listEl.innerHTML = state.bag
+        .map((item) => {
+          const p = PRODUCTS.find((x) => x.id === item.id);
+          return (
+            '<div class="bag-item">' +
+              '<img class="bag-item__img" src="' + p.imgs[0] + '" alt="' + p.title + '" />' +
+              '<div>' +
+                '<div class="bag-item__top">' +
+                  '<span class="bag-item__title">' + p.title + '</span>' +
+                  '<span class="price-now">' + (item.offer && totals.offerActive ? '<s class="price-was">' + money(p.price * item.qty) + '</s> ' + money(r2(p.price * 0.85) * item.qty) : fmt(p.price * item.qty)) + '</span>' +
+                '</div>' +
+                '<p class="bag-item__meta">' + item.size + ' · ' + p.shade + '</p>' + (item.offer && totals.offerActive ? '<span class="bag-item__offer">Second set: 15% off</span>' : '') +
+                '<div class="bag-item__controls">' +
+                  '<div class="qty-stepper">' +
+                    '<button type="button" data-qty-minus="' + item.id + '|' + item.size + '|' + (item.offer ? '1' : '0') + '" aria-label="Decrease quantity">−</button>' +
+                    '<span>' + item.qty + '</span>' +
+                    '<button type="button" data-qty-plus="' + item.id + '|' + item.size + '|' + (item.offer ? '1' : '0') + '" aria-label="Increase quantity">+</button>' +
+                  '</div>' +
+                  '<button type="button" class="remove-btn" data-qty-remove="' + item.id + '|' + item.size + '|' + (item.offer ? '1' : '0') + '">Remove</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        })
+        .join("");
+
+      listEl.querySelectorAll("[data-qty-minus]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const parts = btn.dataset.qtyMinus.split("|");
+          updateQty(parts[0], parts[1], -1, parts[2]);
+        });
+      });
+      listEl.querySelectorAll("[data-qty-plus]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const parts = btn.dataset.qtyPlus.split("|");
+          updateQty(parts[0], parts[1], 1, parts[2]);
+        });
+      });
+      listEl.querySelectorAll("[data-qty-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const parts = btn.dataset.qtyRemove.split("|");
+          updateQty(parts[0], parts[1], -999, parts[2]);
+        });
+      });
+
+      const giftBtn = $("#giftToggleBtn");
+      giftBtn.setAttribute("aria-pressed", String(state.giftBox));
+      giftBtn.textContent = state.giftBox ? "Added ✓" : "Add";
+
+      $("#bagShipping").textContent = subtotal === 0 ? "-" : remaining === 0 ? "Free" : "£3.50";
+      $("#bagSubtotal").textContent = fmt(subtotal);
+      let disc = $("#bagDiscountRows");
+      if (!disc) {
+        disc = document.createElement("div");
+        disc.id = "bagDiscountRows";
+        $("#bagSubtotal").closest(".bag-summary-row").before(disc);
+      }
+      disc.innerHTML =
+        (totals.offerDiscount ? '<div class="bag-summary-row bag-summary-row--discount" id="bagOfferRow"><span>Second set offer (-15%)</span><span>-' + money(totals.offerDiscount) + '</span></div>' : '') +
+        (totals.welcomeDiscount ? '<div class="bag-summary-row bag-summary-row--discount" id="bagWelcomeRow"><span>Welcome offer (-10%)</span><span>-' + money(totals.welcomeDiscount) + '</span></div>' : '');
+      updateBagBadge();
+    }
+
+    $("#openMenuBtn").addEventListener("click", openMenu);
+    $("#closeMenuBtn").addEventListener("click", closeAllOverlays);
+    $("#openBagBtn").addEventListener("click", openBag);
+    $("#closeBagBtn").addEventListener("click", closeAllOverlays);
+    $("#bagContinueBtn").addEventListener("click", () => {
+      closeAllOverlays();
+      $("#shop").scrollIntoView({ behavior: "smooth" });
+    });
+    $("#closePdpBtn").addEventListener("click", closeAllOverlays);
+    $("#backdrop").addEventListener("click", closeAllOverlays);
+    $("#pdpModalWrap").addEventListener("click", (e) => {
+      if (e.target === $("#pdpModalWrap")) closeAllOverlays();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeAllOverlays(); closeQuickAdd(); closeCheckout(); }
+    });
+
+    $("#pdpAddBtn").addEventListener("click", () => {
+      if (state.pdpProduct) openQuickAdd(state.pdpProduct.id);
+    });
+
+    $("#deliveryAccBtn").addEventListener("click", () => {
+      const panel = $("#deliveryAccPanel");
+      const open = panel.hidden;
+      panel.hidden = !open;
+      $("#deliveryAccBtn").setAttribute("aria-expanded", String(open));
+      $("#deliveryAccIcon").textContent = open ? "−" : "+";
+    });
+
+    $("#giftToggleBtn").addEventListener("click", () => {
+      state.giftBox = !state.giftBox;
+      renderBag();
+      showToast(state.giftBox ? "Luxury Presentation Box added (+£2)" : "Luxury Presentation Box removed");
+    });
+
+    $("#addGiftBoxDirectBtn").addEventListener("click", () => {
+      state.giftBox = true;
+      openBag();
+      showToast("Luxury Presentation Box added to your bag");
+    });
+
+    $("#checkoutDemoBtn").addEventListener("click", () => {
+      if (state.bag.length === 0 && !state.giftBox) {
+        showToast("Add a set to your bag first to preview checkout.");
+        return;
+      }
+      openCheckout();
+    });
+
+    $("#newsletterForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      $("#newsletterEmail").value = "";
+      showToast("Thanks for joining the Shade list (pitch demo).");
+    });
+
+    document.querySelectorAll("[data-nav-col]").forEach((link) => {
+      link.addEventListener("click", (e) => { e.preventDefault(); openCollection(link.dataset.navCol); });
+    });
+
+    document.querySelectorAll("[data-mobile-col]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        closeAllOverlays();
+        openCollection(link.dataset.mobileCol);
+      });
+    });
+
+    document.querySelectorAll("[data-mobile-anchor]").forEach((link) => {
+      link.addEventListener("click", () => closeAllOverlays());
+    });
+
+
+    $("#sizeFilterToggle").addEventListener("click", () => {
+      const panel = $("#sizeFilterPanel");
+      const open = panel.hidden;
+      panel.hidden = !open;
+      $("#sizeFilterToggle").setAttribute("aria-expanded", String(open));
+    });
+    $("#sizeFilterClear").addEventListener("click", () => selectSize("All"));
+    renderSizeFilter();
+
+    renderSwatches();
+    renderCollections();
+    routeFromHash();
+    renderCollectionPills();
+    renderProducts();
+    renderEditRows();
+    renderCollectionIntro();
+    renderBag();
+  
+    document.querySelectorAll(".blue-band [data-open-pdp]").forEach((el) => {
+      el.addEventListener("click", () => openPdp(el.dataset.openPdp));
+    });
+
+    document.querySelectorAll("[data-col-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => openCollection(btn.dataset.colJump));
+    });
+    document.querySelectorAll(".teddy-band [data-open-pdp]").forEach((el) => {
+      el.addEventListener("click", () => openPdp(el.dataset.openPdp));
+    });
+    $("#colIntroBack").addEventListener("click", () => {
+      selectCollection("All");
+      scrollToEl($("#shades"));
+    });
+    /* ===== Swipe down to dismiss bottom sheets (Quick Add + Checkout) ===== */
+    (function () {
+      const sheets = [
+        { root: "#quickAddSheet", close: () => closeQuickAdd() },
+        { root: "#checkoutView", close: () => closeCheckout() }
+      ];
+      const init = () => sheets.forEach(({ root, close }) => {
+        const wrap = document.querySelector(root);
+        if (!wrap) return;
+        const panel = wrap.querySelector(".qa__panel");
+        const bd = wrap.querySelector(".qa__backdrop");
+        let active = false, decided = false, dragging = false;
+        let sx = 0, sy = 0, dy = 0, startT = 0, lastY = 0, lastT = 0, vy = 0, fromHandle = false, scrollTop0 = 0;
+        const mobile = () => window.matchMedia("(max-width: 767px)").matches;
+        const reset = (animate) => {
+          panel.style.transition = animate ? "transform 220ms cubic-bezier(.2,.7,.2,1)" : "";
+          panel.style.transform = "";
+          if (bd) { bd.style.transition = animate ? "opacity 220ms ease" : ""; bd.style.opacity = ""; }
+          if (animate) setTimeout(() => { panel.style.transition = ""; if (bd) bd.style.transition = ""; }, 240);
+        };
+        panel.addEventListener("touchstart", (e) => {
+          active = false;
+          if (!mobile() || e.touches.length !== 1) return;
+          if (e.target.closest("button, a, input, select, textarea, label")) return;
+          const t = e.touches[0];
+          active = true; decided = false; dragging = false;
+          sx = t.clientX; sy = t.clientY; dy = 0; lastY = sy;
+          startT = lastT = performance.now(); vy = 0;
+          scrollTop0 = panel.scrollTop;
+          fromHandle = !!e.target.closest(".qa__grip, .qa__product") || t.clientY - panel.getBoundingClientRect().top < 28;
+        }, { passive: true });
+        panel.addEventListener("touchmove", (e) => {
+          if (!active || e.touches.length !== 1) return;
+          const t = e.touches[0];
+          const mx = t.clientX - sx, my = t.clientY - sy;
+          if (!decided) {
+            if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
+            decided = true;
+            dragging = my > 0 && Math.abs(my) > Math.abs(mx) && (fromHandle || scrollTop0 <= 0);
+            if (!dragging) { active = false; return; }
+          }
+          if (!dragging) return;
+          if (e.cancelable) e.preventDefault();
+          const now = performance.now();
+          if (now > lastT) vy = (t.clientY - lastY) / (now - lastT);
+          lastY = t.clientY; lastT = now;
+          dy = Math.max(0, my);
+          panel.style.transition = "none";
+          panel.style.transform = "translateY(" + dy + "px)";
+          if (bd) { bd.style.transition = "none"; bd.style.opacity = String(Math.max(0.2, 1 - dy / 420)); }
+        }, { passive: false });
+        const finish = () => {
+          if (!active) return;
+          active = false;
+          if (!dragging) return;
+          dragging = false;
+          const recent = performance.now() - lastT < 80;
+          if (dy > 70 || (dy > 24 && recent && vy > 0.5)) {
+            panel.style.transition = "transform 200ms ease-in";
+            panel.style.transform = "translateY(105%)";
+            if (bd) { bd.style.transition = "opacity 200ms ease-in"; bd.style.opacity = "0"; }
+            setTimeout(() => { close(); reset(false); if (bd) bd.style.opacity = ""; }, 190);
+          } else {
+            reset(true);
+          }
+        };
+        panel.addEventListener("touchend", finish);
+        panel.addEventListener("touchcancel", () => { if (dragging) { dragging = false; reset(true); } active = false; });
+      });
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+</script>
+
+  <!-- Quick Add sheet (step 1: two sizes, step 2: second set offer) -->
+  <div class="qa" id="quickAddSheet" aria-hidden="true">
+    <div class="qa__backdrop" data-qa-close></div>
+    <div class="qa__panel" role="dialog" aria-modal="true" aria-labelledby="qaHeading" id="qaPanel">
+      <div class="qa__grip" aria-hidden="true"></div>
+      <button type="button" class="qa__close" data-qa-close aria-label="Close quick add">&times;</button>
+      <div id="qaContent"></div>
+    </div>
+  </div>
+
+  <!-- Checkout (pitch demo) -->
+  <div class="qa" id="checkoutView" aria-hidden="true">
+    <div class="qa__backdrop" data-co-close></div>
+    <div class="qa__panel" role="dialog" aria-modal="true" aria-labelledby="coHeading">
+      <div class="qa__grip" aria-hidden="true"></div>
+      <button type="button" class="qa__close" data-co-close aria-label="Close checkout">&times;</button>
+      <div id="coContent"></div>
+    </div>
+  </div>
+</body>
+</html>

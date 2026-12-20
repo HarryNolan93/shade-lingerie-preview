@@ -2636,7 +2636,79 @@
       :root[data-theme="dark"] .express__btn--apple, :root:not([data-theme="light"]) .express__btn--apple { background: #FFFFFF; color: #000000; }
       :root[data-theme="dark"] .express__btn--google, :root:not([data-theme="light"]) .express__btn--google { background: #FFFFFF; color: #1F1F1F; border-color: #FFFFFF; }
       @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .express__btn--apple { background: #000000; color: #FFFFFF; } :root:not([data-theme="dark"]) .express__btn--google { background: #FFFFFF; color: #1F1F1F; border-color: #747775; } }
-    </style>
+    
+      /* ===== v25: bag tray scroll-hide, tighter tray ===== */
+      #bagDrawer { position: fixed; overflow: hidden; }
+      #bagDrawer .drawer__body {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        padding-bottom: calc(var(--tray-h, 300px) + 16px);
+      }
+      #bagTray {
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        z-index: 3;
+        padding: 0.55rem 1.25rem calc(0.7rem + env(safe-area-inset-bottom, 0px));
+        background: var(--surface, var(--bg));
+        box-shadow: 0 -10px 28px -18px rgba(0,0,0,0.45);
+        transform: translateY(0);
+        transition: transform 240ms ease-out;
+        will-change: transform;
+      }
+      #bagTray.is-hidden { transform: translateY(calc(100% + 2px)); }
+      .tray-handle { display: flex; align-items: center; justify-content: center; width: 100%; height: 18px; margin: -0.35rem 0 0.1rem; padding: 0; border: 0; background: none; cursor: pointer; }
+      .tray-handle span { display: block; width: 38px; height: 4px; border-radius: 99px; background: var(--border-strong, #CFC4BD); }
+      .tray-handle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 6px; }
+      #bagTray .bag-summary-row { padding-top: 0.15rem; padding-bottom: 0.35rem; }
+      #bagTray .express { margin: 0.35rem 0 0.55rem; }
+      #bagTray .express__label { margin-bottom: 0.35rem; }
+      #bagTray .express__btn { min-height: 46px; }
+      #bagTray .express__divider { margin-top: 0.55rem; }
+      #bagTray .btn { min-height: 46px; }
+      .trust-row--compact { margin-top: 0.5rem; font-size: 0.72rem; }
+      /* Peek bar shown when the tray is tucked away */
+      .tray-peek {
+        position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+        width: 100%; min-height: 52px; padding: 0.6rem 1.25rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+        border: 0; border-top: 1px solid var(--border);
+        background: var(--surface, var(--bg)); color: var(--ink);
+        font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+        transform: translateY(110%); transition: transform 240ms ease-out;
+      }
+      .tray-peek.is-visible { transform: translateY(0); }
+      .tray-peek__cta { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+      @media (prefers-reduced-motion: reduce) { #bagTray, .tray-peek { transition: none; } }
+
+      /* ===== v25: available-only stock pills + scarcity + restock link ===== */
+      .scarcity { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 0.9rem; padding: 0.38rem 0.75rem 0.38rem 0.6rem; border-radius: 999px; border: 1px solid rgba(184, 128, 58, 0.35); background: rgba(214, 158, 84, 0.10); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.01em; color: #7A4E16; }
+      .scarcity__dot { width: 7px; height: 7px; border-radius: 50%; background: #D8923A; box-shadow: 0 0 0 3px rgba(216, 146, 58, 0.22); }
+      :root[data-theme="dark"] .scarcity, :root:not([data-theme="light"]) .scarcity { color: #F0C48A; border-color: rgba(232, 176, 104, 0.38); background: rgba(232, 176, 104, 0.10); }
+      @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .scarcity { color: #7A4E16; border-color: rgba(184, 128, 58, 0.35); background: rgba(214, 158, 84, 0.10); } }
+      .restock-link { display: inline-flex; align-items: center; gap: 0.45rem; margin: -0.2rem 0 1rem; padding: 0.5rem 0; min-height: 40px; border: 0; background: none; color: var(--ink-muted); font: inherit; font-size: 0.82rem; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); cursor: pointer; }
+      .restock-link:hover { color: var(--ink); }
+      .restock-link__chev { text-decoration: none; font-weight: 700; }
+      .restock { margin-top: -0.4rem; animation: restockIn 220ms ease-out; }
+      @keyframes restockIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+      .restock__group-label { margin: 0.55rem 0 0.35rem; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: var(--ink-muted); }
+      .restock__sizes { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+      .restock-size { min-width: 44px; min-height: 36px; padding: 0 0.6rem; border: 1px solid var(--border-strong); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 0.8rem; cursor: pointer; }
+      .restock-size[aria-pressed="true"] { background: #1F131B; border-color: #1F131B; color: #FFFFFF; }
+      .restock__picked { margin: 0.75rem 0 0.5rem; font-size: 0.82rem; }
+      :root[data-theme="dark"] .restock-size[aria-pressed="true"], :root:not([data-theme="light"]) .restock-size[aria-pressed="true"] { background: #F7F2EE; border-color: #F7F2EE; color: #140F12; }
+      @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .restock-size[aria-pressed="true"] { background: #1F131B; border-color: #1F131B; color: #FFFFFF; } }
+
+      /* v25: PDP add to bag never blue */
+      #pdpAddBtn.btn--primary { background: #1F131B; color: #FFFFFF; }
+      #pdpAddBtn.btn--primary:hover { background: #3A2A33; }
+      :root[data-theme="dark"] #pdpAddBtn.btn--primary, :root:not([data-theme="light"]) #pdpAddBtn.btn--primary { background: #F7F2EE; color: #140F12; }
+      :root[data-theme="dark"] #pdpAddBtn.btn--primary:hover, :root:not([data-theme="light"]) #pdpAddBtn.btn--primary:hover { background: #FFFFFF; }
+      @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) #pdpAddBtn.btn--primary { background: #1F131B; color: #FFFFFF; } }
+      #pdpAddBtn:disabled { opacity: 0.6; }
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -3048,23 +3120,19 @@
       </div>
     </div>
 
-    <div class="drawer__foot">
-      <div class="bag-summary-row">
-        <span>UK Standard Delivery</span>
-        <span id="bagShipping">£3.00</span>
-      </div>
+    <div class="drawer__foot" id="bagTray">
+      <button type="button" class="tray-handle" id="trayHandle" aria-label="Show or hide checkout options" aria-expanded="true"><span></span></button>
       <div class="bag-summary-row bag-summary-row--total">
         <span>Subtotal</span>
         <span id="bagSubtotal">£0.00</span>
       </div>
       <div class="express" id="bagExpress"><p class="express__label">Express checkout</p><div class="express__btns"><button type="button" class="express__btn express__btn--apple" data-express="Apple Pay" aria-label="Pay with Apple Pay"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M16.37 12.63c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.69zM14.1 5.9c.63-.77 1.06-1.83.94-2.9-.91.04-2.01.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.02.08-2.06-.52 2.69-1.27z"/></svg><span>Pay</span></button><button type="button" class="express__btn express__btn--google" data-express="Google Pay" aria-label="Pay with Google Pay"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.23c0-.7-.06-1.37-.18-2.02H12v3.82h5.38a4.6 4.6 0 0 1-2 3.02v2.5h3.23c1.89-1.74 2.99-4.3 2.99-7.32z"/><path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.61-2.43l-3.23-2.5c-.9.6-2.04.95-3.38.95-2.6 0-4.8-1.76-5.59-4.12H3.08v2.59A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.41 13.9a6 6 0 0 1 0-3.8V7.51H3.08a10 10 0 0 0 0 8.98l3.33-2.59z"/><path fill="#EA4335" d="M12 5.98c1.47 0 2.79.5 3.83 1.5l2.86-2.86A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.92 5.51l3.33 2.59C7.2 7.74 9.4 5.98 12 5.98z"/></svg><span>Pay</span></button></div><p class="express__note" data-express-note hidden></p><div class="express__divider"><span>or pay with card</span></div></div>
       <button type="button" class="btn btn--primary" id="checkoutDemoBtn" style="width:100%;" data-ink>Checkout</button>
-      <div class="trust-row" id="bagTrust">
-        <p>UK Standard £3.00 (3-5 days) · Express £6.00 (order before 1pm) · Free over £50</p>
-        <p>28-day returns · Tracked UK dispatch</p>
-        <div class="pay-badges" aria-label="Payment methods"><span class="pay-badge">Shop Pay</span><span class="pay-badge">Apple Pay</span><span class="pay-badge">PayPal</span><span class="pay-badge">Klarna</span></div>
+      <div class="trust-row trust-row--compact" id="bagTrust">
+        <p><span id="bagShipLine">UK Standard £3.00</span> · 3-5 days · Free over £50 · 28-day returns</p>
       </div>
     </div>
+    <button type="button" class="tray-peek" id="trayPeek" tabindex="-1" aria-hidden="true"><span id="trayPeekText">Subtotal</span><span class="tray-peek__cta">Checkout &#8593;</span></button>
   </aside>
 
   <!-- Product Detail Modal (PDP) -->
@@ -4052,12 +4120,17 @@
       for (const b of order) for (const a of opts[0][1]) if (comboAvailable(pid, a[0], b)) return [a[0], b];
       return [null, null];
     }
-    function inStockSummary(pid) {
+    function scarcityHTML(pid, sel) {
       const opts = sizeOptions(pid);
-      const a = opts[0][1].map((v) => v[0]).filter((v) => valueAvailable(pid, 0, v, [null, null]));
-      const b = opts[1][1].map((v) => v[0]).filter((v) => valueAvailable(pid, 1, v, [null, null]));
-      const short = (n) => n.replace(" size", "");
-      return '<p class="stock-summary"><span class="stock-summary__dot" aria-hidden="true"></span><span><strong>In stock now:</strong> ' + short(opts[1][0]) + ' ' + b.join(", ") + ' · ' + short(opts[0][0]) + ' ' + a.join(", ") + '</span></p>';
+      const bottomName = opts[1][0].replace(" size", "");
+      let text;
+      if (sel[1]) {
+        const n = opts[0][1].map((v) => v[0]).filter((x) => comboAvailable(pid, x, sel[1])).length;
+        text = "Selling fast · " + n + " bra size" + (n === 1 ? "" : "s") + " left in " + bottomName + " " + sel[1];
+      } else {
+        text = "High demand · only a few sizes left";
+      }
+      return '<p class="scarcity" role="status"><span class="scarcity__dot" aria-hidden="true"></span>' + text + '</p>';
     }
     const sp = { panel: { qa: null, pdp: null }, pdpSel: [null, null], pdpPid: null };
 
@@ -4097,53 +4170,92 @@
       out.sort((x, y) => y.ratio - x.ratio);
       return out.slice(0, 3);
     }
+    function soldOutChoices(pid, sel) {
+      const opts = sizeOptions(pid);
+      const out = [];
+      [1, 0].forEach((gi) => {
+        opts[gi][1].forEach((v) => {
+          const withOther = valueAvailable(pid, gi, v[0], sel);
+          if (!withOther) out.push({ gi, val: v[0], label: opts[gi][0].replace(" size", "") + " " + v[0] });
+        });
+      });
+      return out;
+    }
+    function restockToggleHTML(ctx, pid, sel) {
+      if (!soldOutChoices(pid, sel).length) return "";
+      const open = !!sp.panel[ctx];
+      return '<button type="button" class="restock-link" data-restock-toggle="' + ctx + '" aria-expanded="' + open + '" aria-controls="' + ctx + 'Restock">' +
+        '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>' +
+        '<span>Don\'t see your size? Get restock alerts</span><span class="restock-link__chev" aria-hidden="true">' + (open ? "−" : "+") + '</span></button>';
+    }
     function restockHTML(ctx, pid, sel) {
       const pan = sp.panel[ctx];
       if (!pan) return "";
       const p = PRODUCTS.find((x) => x.id === pid);
-      const label = sizeLabelLong(pid, pan.gi, pan.val);
-      const swaps = findSwaps(pid, pan.gi, pan.val, sel);
+      const opts = sizeOptions(pid);
+      const choices = soldOutChoices(pid, sel);
+      if (pan.gi === null || pan.gi === undefined || !choices.some((c) => c.gi === pan.gi && c.val === pan.val)) {
+        if (choices.length) { pan.gi = choices[0].gi; pan.val = choices[0].val; }
+      }
       const id = ctx + "Restock";
-      return '<div class="restock" id="' + id + '" role="region" aria-label="Sold out size options">' +
-        '<div class="restock__head"><p class="restock__title">Size ' + (LONG_SIZE[pan.val] || pan.val) + ' (' + sizeOptions(pid)[pan.gi][0].replace(" size", "").toLowerCase() + ') in ' + p.title + ' is sold out right now</p>' +
-        '<button type="button" class="restock__close" data-restock-close="' + ctx + '" aria-label="Close sold out options">&times;</button></div>' +
+      const picked = pan.gi !== null && pan.gi !== undefined;
+      const sizeName = picked ? (LONG_SIZE[pan.val] || pan.val) : "";
+      const groupName = picked ? opts[pan.gi][0].replace(" size", "").toLowerCase() : "";
+      const swaps = picked ? findSwaps(pid, pan.gi, pan.val, [null, null]) : [];
+      const groups = [1, 0].map((gi) => {
+        const cs = choices.filter((c) => c.gi === gi);
+        if (!cs.length) return "";
+        return '<p class="restock__group-label">Sold out ' + opts[gi][0].toLowerCase() + 's</p><div class="restock__sizes">' +
+          cs.map((c) => '<button type="button" class="restock-size" data-restock-pick="' + ctx + '" data-gi="' + c.gi + '" data-val="' + c.val + '" aria-pressed="' + (pan.gi === c.gi && pan.val === c.val) + '" aria-label="' + c.label + ' (sold out)">' + c.val + '</button>').join("") +
+          '</div>';
+      }).join("");
+      return '<div class="restock" id="' + id + '" role="region" aria-label="Restock alerts and in-stock shades">' +
+        '<div class="restock__head"><p class="restock__title">Restock alerts &amp; in-stock shades</p>' +
+        '<button type="button" class="restock__close" data-restock-close="' + ctx + '" aria-label="Close restock alerts">&times;</button></div>' +
+        '<p class="restock__sub">Choose the size you want and we will tell you when it is back.</p>' +
+        groups +
+        (picked ? '<p class="restock__picked">Notify me when <strong>' + groupName + ' ' + sizeName + '</strong> is back in ' + p.title + '</p>' : '') +
         (pan.done
-          ? '<p class="restock__done" role="status">&#10003; You\'re on the restock list for ' + p.title + ' (' + (LONG_SIZE[pan.val] || pan.val) + ').</p>'
-          : '<p class="restock__sub">Want it in this size? Leave your email or phone and we will tell you when it is back.</p>' +
-            '<form class="restock__form" data-restock-form="' + ctx + '" novalidate><label class="sr-only" for="' + id + 'Input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Email or phone</label><input id="' + id + 'Input" type="text" inputmode="email" autocomplete="email" placeholder="Email or phone" />' +
-            '<button type="submit" class="restock__btn">Notify me when back in stock</button></form>' +
+          ? '<p class="restock__done" role="status">&#10003; You\'re on the restock list for ' + p.title + ' (' + sizeName + ').</p>'
+          : '<form class="restock__form" data-restock-form="' + ctx + '" novalidate><label class="sr-only" for="' + id + 'Input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Email or phone</label><input id="' + id + 'Input" type="text" inputmode="email" autocomplete="email" placeholder="Email or phone" />' +
+            '<button type="submit" class="restock__btn">Notify me</button></form>' +
             (pan.err ? '<p class="restock__err" role="alert">' + pan.err + '</p>' : '')) +
-        (swaps.length ? '<div class="restock__swaps"><p class="restock__swaps-label">In stock in your size</p><div class="restock__chips">' +
+        (swaps.length ? '<div class="restock__swaps"><p class="restock__swaps-label">Available right now in your size</p><div class="restock__chips">' +
           swaps.map((s) => '<button type="button" class="swap-chip" data-swap="' + s.p.id + '" data-swap-a="' + s.combo[0] + '" data-swap-b="' + s.combo[1] + '" data-swap-ctx="' + ctx + '"><img src="' + s.p.imgs[0] + '" alt="" /><span class="swap-chip__dot" style="background:' + s.p.dot + ';" aria-hidden="true"></span>' + swapLabel(s.p) + '</button>').join("") +
-          '</div></div>' : '') +
+          '</div></div>' : (picked ? '<p class="restock__sub" style="margin-top:0.7rem;">No other shades have this size right now.</p>' : '')) +
         '</div>';
-      void label;
     }
     function pickerGroupsHTML(ctx, pid, sel) {
       const opts = sizeOptions(pid);
       const attr = ctx === "qa" ? "data-qa-group" : "data-pdp-group";
       const vattr = ctx === "qa" ? "data-qa-val" : "data-pdp-val";
       const cls = ctx === "qa" ? "qa__size" : "qa__size pdp-size";
-      const pan = sp.panel[ctx];
-      return opts.map((o, gi) => {
+      return [1, 0].map((gi) => {
+        const o = opts[gi];
         const other = sel[1 - gi];
         const otherName = opts[1 - gi][0].replace(" size", "").toLowerCase();
+        const vals = o[1].filter((v) => valueAvailable(pid, gi, v[0], sel));
         return '<fieldset class="qa__group"><legend class="qa__legend">' + o[0] + (sel[gi] ? '' : ' <span>Choose one</span>') +
-          (other ? ' <span class="sp-legend-note">with ' + otherName + ' ' + other + '</span>' : '') + '</legend>' +
+          (other && gi === 0 ? ' <span class="sp-legend-note">with ' + otherName + ' ' + other + '</span>' : '') + '</legend>' +
           '<div class="qa__sizes" ' + attr + '="' + gi + '">' +
-          o[1].map((v) => {
-            const ok = valueAvailable(pid, gi, v[0], sel);
-            const anywhere = valueAvailable(pid, gi, v[0], [null, null]);
-            const pressed = sel[gi] === v[0] && ok;
-            const focus = pan && pan.gi === gi && pan.val === v[0];
-            return '<button type="button" class="' + cls + ' sp-pill' + (ok ? '' : ' is-oos') + (!ok || anywhere ? '' : '') + (anywhere && !ok ? ' is-partial' : '') + (focus ? ' is-focus' : '') + '" ' + vattr + '="' + v[0] + '"' +
-              ' aria-pressed="' + pressed + '"' + (ok ? '' : ' aria-label="' + v[1] + ' (sold out)' + (anywhere ? ' with ' + otherName + ' ' + other : '') + '" data-oos="1"') + '>' + v[0] + '</button>';
-          }).join("") +
+          vals.map((v) => '<button type="button" class="' + cls + ' sp-pill" ' + vattr + '="' + v[0] + '" aria-pressed="' + (sel[gi] === v[0]) + '" aria-label="' + v[1] + '">' + v[0] + '</button>').join("") +
           '</div></fieldset>';
       }).join("");
     }
     function bindRestock(root, ctx, pid, rerender) {
       root.querySelectorAll('[data-restock-close="' + ctx + '"]').forEach((b) => b.addEventListener("click", () => { sp.panel[ctx] = null; rerender(); }));
+      root.querySelectorAll('[data-restock-toggle="' + ctx + '"]').forEach((b) => b.addEventListener("click", () => {
+        sp.panel[ctx] = sp.panel[ctx] ? null : { gi: null, val: null, done: false, err: "" };
+        rerender();
+        const el = document.getElementById(ctx + "Restock");
+        if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }));
+      root.querySelectorAll('[data-restock-pick="' + ctx + '"]').forEach((b) => b.addEventListener("click", () => {
+        const pan = sp.panel[ctx] || { done: false, err: "" };
+        pan.gi = Number(b.dataset.gi); pan.val = b.dataset.val; pan.done = false; pan.err = "";
+        sp.panel[ctx] = pan;
+        rerender();
+      }));
       const form = root.querySelector('[data-restock-form="' + ctx + '"]');
       if (form) form.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -4258,9 +4370,10 @@
       $("#qaPanel").classList.remove("qa__panel--wide");
       const ready = qa.sel[0] && qa.sel[1] && comboAvailable(p.id, qa.sel[0], qa.sel[1]);
       root.innerHTML = productHead(p, "Quick add") +
-        (isSparse(p.id) ? inStockSummary(p.id) : '') +
+        (isSparse(p.id) ? scarcityHTML(p.id, qa.sel) : '') +
         styleHTML("qa", p.id, qa.style) +
         pickerGroupsHTML("qa", p.id, qa.sel) +
+        restockToggleHTML("qa", p.id, qa.sel) +
         restockHTML("qa", p.id, qa.sel) +
         '<button type="button" class="qa__cta" id="qaAddBtn"' + (ready ? '' : ' disabled') + '>Add to bag · ' + money(p.price) + '</button>' +
         '<p class="qa__note">' + (ready ? 'In stock. Ready to add.' : 'Pick your ' + opts[0][0].toLowerCase() + ' and ' + opts[1][0].toLowerCase() + ' to continue.') + '</p>';
@@ -4287,9 +4400,10 @@
       if (!p || !root) return;
       const sel = sp.pdpSel;
       const ready = sel[0] && sel[1] && comboAvailable(p.id, sel[0], sel[1]);
-      root.innerHTML = (isSparse(p.id) ? inStockSummary(p.id) : '') +
+      root.innerHTML = (isSparse(p.id) ? scarcityHTML(p.id, sel) : '') +
         styleHTML("pdp", p.id, sp.pdpStyle) +
         pickerGroupsHTML("pdp", p.id, sel) +
+        restockToggleHTML("pdp", p.id, sel) +
         restockHTML("pdp", p.id, sel);
       root.querySelectorAll("[data-pdp-group]").forEach((g) => {
         g.querySelectorAll("[data-pdp-val]").forEach((b) => b.addEventListener("click", () => {
@@ -4570,7 +4684,7 @@
       giftBtn.setAttribute("aria-pressed", String(state.giftBox));
       giftBtn.textContent = state.giftBox ? "Added ✓" : "Add";
 
-      $("#bagShipping").textContent = subtotal === 0 ? "-" : remaining === 0 ? "Free" : "£3.00";
+      $("#bagShipLine").textContent = "UK Standard " + (subtotal === 0 ? "£3.00" : remaining === 0 ? "Free" : "£3.00");
       $("#bagSubtotal").textContent = fmt(subtotal);
       let disc = $("#bagDiscountRows");
       if (!disc) {
@@ -4861,6 +4975,66 @@
       note.hidden = false;
       note.textContent = b.dataset.express + " opens here on the live Shopify store. Pitch demo.";
     });
+    /* ===== v25: hide bag checkout tray on scroll down, show on scroll up ===== */
+    (function () {
+      const drawer = $("#bagDrawer");
+      const body = drawer.querySelector(".drawer__body");
+      const tray = $("#bagTray");
+      const peek = $("#trayPeek");
+      const handle = $("#trayHandle");
+      let hidden = false, lastY = 0, anchor = 0, touchY = null;
+      function measure() {
+        drawer.style.setProperty("--tray-h", tray.offsetHeight + "px");
+      }
+      function setHidden(v) {
+        if (v === hidden) return;
+        hidden = v;
+        tray.classList.toggle("is-hidden", v);
+        tray.setAttribute("aria-hidden", String(v));
+        peek.classList.toggle("is-visible", v);
+        peek.setAttribute("aria-hidden", String(!v));
+        peek.tabIndex = v ? 0 : -1;
+        handle.setAttribute("aria-expanded", String(!v));
+      }
+      function onScroll() {
+        const y = Math.max(0, body.scrollTop);
+        const dy = y - lastY;
+        if (y <= 8) { setHidden(false); anchor = y; }
+        else if (dy > 0) {
+          if (hidden) anchor = y; else if (y - anchor > 16) setHidden(true);
+        } else if (dy < 0) {
+          if (!hidden) anchor = y; else if (anchor - y > 6) setHidden(false);
+        }
+        if (dy > 0 && !hidden && y - anchor <= 16) { /* keep anchor */ } 
+        lastY = y;
+      }
+      body.addEventListener("scroll", onScroll, { passive: true });
+      body.addEventListener("touchstart", (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+      body.addEventListener("touchmove", (e) => {
+        if (touchY === null) return;
+        const y = e.touches[0].clientY;
+        const finger = y - touchY; // negative = finger moving up = scrolling down the list
+        if (finger < -14 && body.scrollTop > 8) setHidden(true);
+        else if (finger > 10) setHidden(false);
+        touchY = y;
+      }, { passive: true });
+      handle.addEventListener("click", () => setHidden(!hidden));
+      peek.addEventListener("click", () => setHidden(false));
+      let ty = null;
+      tray.addEventListener("touchstart", (e) => { ty = e.touches[0].clientY; }, { passive: true });
+      tray.addEventListener("touchmove", (e) => { if (ty !== null && e.touches[0].clientY - ty > 24) { setHidden(true); ty = null; } }, { passive: true });
+      window.addEventListener("resize", measure);
+      const mo = new MutationObserver(() => {
+        measure();
+        const t = $("#bagSubtotal");
+        $("#trayPeekText").textContent = "Subtotal " + (t ? t.textContent : "");
+        if (!drawer.classList.contains("is-open")) { setHidden(false); lastY = 0; anchor = 0; }
+      });
+      mo.observe(drawer, { attributes: true, attributeFilter: ["class"] });
+      mo.observe($("#bagSubtotal"), { childList: true, characterData: true, subtree: true });
+      if (window.ResizeObserver) new ResizeObserver(measure).observe(tray);
+      measure();
+    })();
 </script>
 
   <!-- Quick Add sheet (step 1: two sizes, step 2: second set offer) -->

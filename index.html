@@ -2567,7 +2567,104 @@
 /* dark: bag count badge */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bag-badge { background: #8FA6F0; color: #140F12; } }
 :root[data-theme="dark"] .bag-badge { background: #8FA6F0; color: #140F12; }
-</style>
+
+      /* ===== v24: smart stock picker, free delivery bar, trust row ===== */
+      .stock-summary { display: flex; gap: 0.55rem; align-items: flex-start; margin: 0 0 0.9rem; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 4px; background: var(--surface-soft); font-size: 0.8125rem; line-height: 1.45; color: var(--ink); }
+      .stock-summary__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #B7791F; margin-top: 0.38rem; }
+      .stock-summary strong { font-weight: 700; }
+      .sp-pill { position: relative; overflow: hidden; }
+      .sp-pill.is-oos { color: #6E626A !important; background: transparent !important; border-style: dashed !important; border-color: #B9ADA5 !important; cursor: pointer; }
+      .sp-pill.is-oos::after { content: ""; position: absolute; left: -12%; right: -12%; top: 50%; height: 1px; background: currentColor; opacity: 0.75; transform: rotate(-22deg); pointer-events: none; }
+      .sp-pill.is-oos.is-focus { border-color: #6E626A !important; box-shadow: 0 0 0 1px #6E626A; }
+      .sp-pill.is-partial:not(.is-oos):not([aria-pressed="true"]) { border-color: #B9ADA5; }
+      .sp-legend-note { font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 0.76rem; color: var(--ink-muted); }
+      .sp-hint { margin: -0.4rem 0 0.9rem; font-size: 0.78rem; color: var(--ink-muted); }
+      .restock { margin: 0 0 1rem; padding: 0.85rem 0.9rem; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--ink); }
+      .restock__head { display: flex; justify-content: space-between; gap: 0.75rem; align-items: flex-start; }
+      .restock__title { margin: 0; font-weight: 700; font-size: 0.9rem; line-height: 1.35; }
+      .restock__close { flex: none; width: 32px; height: 32px; margin: -0.35rem -0.4rem 0 0; border: 0; background: none; color: var(--ink-muted); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+      .restock__sub { margin: 0.2rem 0 0.6rem; font-size: 0.8rem; color: var(--ink-muted); }
+      .restock__form { display: flex; gap: 0.4rem; }
+      .restock__form input { flex: 1; min-width: 0; min-height: 44px; border: 1px solid var(--border-strong); border-radius: 3px; padding: 0 0.7rem; font-size: 0.9rem; background: var(--surface); color: var(--ink); }
+      .restock__btn { flex: none; min-height: 44px; padding: 0 0.85rem; border: 0; border-radius: 3px; background: #1F131B; color: #FFFFFF; font-weight: 700; font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+      .restock__err { margin: 0.4rem 0 0; font-size: 0.78rem; color: #9A134A; }
+      .restock__done { margin: 0.2rem 0 0; font-size: 0.85rem; font-weight: 700; color: var(--success); }
+      .restock__swaps { margin-top: 0.8rem; padding-top: 0.7rem; border-top: 1px solid var(--border); }
+      .restock__swaps-label { margin: 0 0 0.45rem; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: var(--ink-muted); }
+      .restock__chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+      .swap-chip { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0.2rem 0.7rem 0.2rem 0.3rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 0.8rem; cursor: pointer; }
+      .swap-chip img { width: 28px; height: 34px; object-fit: cover; object-position: 50% 12%; border-radius: 999px; }
+      .swap-chip__dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.12); }
+      .limited-pill { position: absolute; top: 0.5rem; left: 0.5rem; z-index: 3; padding: 0.22rem 0.5rem; border-radius: 2px; background: rgba(255, 252, 250, 0.92); color: #1F131B; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; border: 1px solid rgba(31, 19, 27, 0.12); pointer-events: none; }
+      .pdp-picker { display: grid; gap: 0; }
+      .pdp-picker .qa__group { margin-bottom: 0.9rem; }
+      .pdp-delivery { margin: 0.6rem 0 0; font-size: 0.78rem; color: var(--ink-muted); text-align: center; }
+      .pdp-acc .accordion__panel table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.78rem; }
+      .pdp-acc .accordion__panel th, .pdp-acc .accordion__panel td { border: 1px solid var(--border); padding: 0.3rem 0.35rem; text-align: left; }
+      .pdp-acc .accordion__panel ul { margin: 0.35rem 0 0.5rem 1.1rem; padding: 0; }
+      .pdp-acc .accordion__panel li { margin: 0.15rem 0; }
+      .pdp-acc .accordion__panel h4 { margin: 0.6rem 0 0.2rem; font-size: 0.8rem; font-weight: 700; }
+      .trust-row { margin-top: 0.7rem; display: grid; gap: 0.35rem; font-size: 0.74rem; line-height: 1.45; color: var(--ink-muted); text-align: center; }
+      .trust-row p { margin: 0; }
+      .pay-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; margin-top: 0.15rem; }
+      .pay-badge { display: inline-flex; align-items: center; min-height: 22px; padding: 0 0.45rem; border-radius: 3px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.02em; }
+      .delivery-meter__nudge { margin: 0.5rem 0 0; font-size: 0.76rem; color: var(--ink-muted); }
+      .delivery-meter__fill { transition: width 420ms var(--ease), background-color 320ms var(--ease); }
+      .co-meter { margin: 0 0 0.9rem; }
+      :root[data-theme="dark"] .sp-pill.is-oos, :root:not([data-theme="light"]) .sp-pill.is-oos { color: #B8AAB1 !important; border-color: rgba(255,245,240,0.32) !important; }
+      :root[data-theme="dark"] .sp-pill.is-oos.is-focus, :root:not([data-theme="light"]) .sp-pill.is-oos.is-focus { border-color: #C2B5BC !important; box-shadow: 0 0 0 1px #C2B5BC; }
+      :root[data-theme="dark"] .restock__btn, :root:not([data-theme="light"]) .restock__btn { background: #F7F2EE; color: #140F12; }
+      :root[data-theme="dark"] .restock__done, :root:not([data-theme="light"]) .restock__done { color: #8FD3B6; }
+      :root[data-theme="dark"] .restock__err, :root:not([data-theme="light"]) .restock__err { color: #F0A3BC; }
+      :root[data-theme="dark"] .stock-summary__dot, :root:not([data-theme="light"]) .stock-summary__dot { background: #E2B15A; }
+      @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .sp-pill.is-oos { color: #6E626A !important; border-color: #B9ADA5 !important; } :root:not([data-theme="dark"]) .restock__btn { background: #1F131B; color: #FFFFFF; } :root:not([data-theme="dark"]) .restock__done { color: var(--success); } }
+      @media (max-width: 380px) { .restock__form { flex-wrap: wrap; } .restock__btn { width: 100%; } }
+
+
+      /* v24: express checkout */
+      .express { margin: 0 0 0.75rem; }
+      .express__label { margin: 0 0 0.4rem; text-align: center; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--ink-muted); }
+      .express__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .express__btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; min-height: 50px; border-radius: 4px; border: 1px solid transparent; font-size: 1.05rem; font-weight: 600; cursor: pointer; }
+      .express__btn--apple { background: #000000; color: #FFFFFF; }
+      .express__btn--google { background: #FFFFFF; color: #1F1F1F; border-color: #747775; }
+      .express__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .express__note { margin: 0.45rem 0 0; text-align: center; font-size: 0.76rem; color: var(--ink-muted); }
+      .express__divider { display: flex; align-items: center; gap: 0.7rem; margin: 0.8rem 0 0; color: var(--ink-muted); font-size: 0.74rem; }
+      .express__divider::before, .express__divider::after { content: ""; flex: 1; height: 1px; background: var(--border-strong); }
+      .trust-row p { text-wrap: balance; }
+      :root[data-theme="dark"] .express__btn--apple, :root:not([data-theme="light"]) .express__btn--apple { background: #FFFFFF; color: #000000; }
+      :root[data-theme="dark"] .express__btn--google, :root:not([data-theme="light"]) .express__btn--google { background: #FFFFFF; color: #1F1F1F; border-color: #FFFFFF; }
+      @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .express__btn--apple { background: #000000; color: #FFFFFF; } :root:not([data-theme="dark"]) .express__btn--google { background: #FFFFFF; color: #1F1F1F; border-color: #747775; } }
+    </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.shadelingerie.com/#organization",
+        "name": "Shade Lingerie",
+        "url": "https://www.shadelingerie.com/",
+        "logo": "https://www.shadelingerie.com/cdn/shop/files/logo.png",
+        "email": "customerservice@shadelingerie.com",
+        "sameAs": [
+          "https://www.instagram.com/shadelingerie_/",
+          "https://www.facebook.com/p/shadelingerie_-100068509135748/",
+          "https://www.tiktok.com/@shadelingerie"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.shadelingerie.com/#website",
+        "name": "Shade Lingerie",
+        "url": "https://www.shadelingerie.com/",
+        "inLanguage": "en-GB",
+        "publisher": { "@id": "https://www.shadelingerie.com/#organization" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- Sleek Plum-Ink Announcement Bar -->
@@ -2633,7 +2730,7 @@
     <div id="homeView">
     <section class="hero" aria-label="Introduction">
       <div class="hero__stage">
-        <img class="hero__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/IMG_2467.jpg" alt="" aria-hidden="true" />
+        <img class="hero__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/IMG_2467.jpg" alt="Shade campaign backdrop" aria-hidden="true" />
         <img class="hero__img" src="https://www.shadelingerie.com/cdn/shop/files/IMG_2467.jpg" alt="Model wearing a black lace Shade bra and thong, standing in a bright panelled room" width="2000" height="2665" />
         <div class="hero__scrim" aria-hidden="true"></div>
         <div class="hero__content">
@@ -2675,8 +2772,8 @@
     <!-- Collection intro banner: revealed when a collection is selected -->
     <section class="col-intro" id="collectionIntro" aria-labelledby="colIntroTitle" hidden>
       <div class="col-intro__stage">
-        <img class="col-intro__backdrop" id="colIntroBackdrop" src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="" aria-hidden="true" />
-        <img class="col-intro__img" id="colIntroImg" src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="" width="3703" height="4800" />
+        <img class="col-intro__backdrop" id="colIntroBackdrop" src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="Shade collection backdrop" aria-hidden="true" />
+        <img class="col-intro__img" id="colIntroImg" src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="Model wearing the Candy Blue lace balcony set, full length" width="3703" height="4800" />
         <div class="col-intro__content">
           <div class="col-intro__copy">
             <span class="kicker col-intro__kicker">The collection</span>
@@ -2736,7 +2833,7 @@
     <!-- Full-body editorial feature: real Candy Blue HQ shot -->
     <section class="blue-band candy-band panel-light" id="candy-blue" aria-labelledby="blue-heading">
       <div class="blue-band__stage">
-        <img class="blue-band__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <img class="blue-band__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="Candy Blue campaign backdrop" aria-hidden="true" loading="lazy" />
         <img class="blue-band__img" src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="Model wearing the Candy Blue Balcony Set, full-length shot against a white panelled wall" loading="lazy" width="3703" height="4800" />
         <div class="blue-band__scrim" aria-hidden="true"></div>
         <div class="blue-band__content">
@@ -2756,7 +2853,7 @@
     <!-- Full-body editorial feature: real Teddy Brown HQ shot -->
     <section class="blue-band teddy-band panel-light" id="teddy-brown" aria-labelledby="teddy-heading">
       <div class="blue-band__stage">
-        <img class="blue-band__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/C9EA531F-01EC-4721-B510-814E5E7F3E27.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <img class="blue-band__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/C9EA531F-01EC-4721-B510-814E5E7F3E27.jpg" alt="Teddy Brown campaign backdrop" aria-hidden="true" loading="lazy" />
         <img class="blue-band__img" src="https://www.shadelingerie.com/cdn/shop/files/C9EA531F-01EC-4721-B510-814E5E7F3E27.jpg" alt="Model wearing the Teddy Brown ribbed bra and thong, full-length shot against a white panelled wall" loading="lazy" width="3375" height="4385" />
         <div class="blue-band__scrim" aria-hidden="true"></div>
         <div class="blue-band__content">
@@ -2788,7 +2885,7 @@
     <!-- Brand Story: full-bleed real photo with gradient into the quote -->
     <section class="story-band" id="story" aria-labelledby="story-heading">
       <div class="story-band__stage">
-        <img class="story-band__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/Untitled_design_2_jpg.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <img class="story-band__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/Untitled_design_2_jpg.jpg" alt="Shade brand story backdrop" aria-hidden="true" loading="lazy" />
         <img class="story-band__img" src="https://www.shadelingerie.com/cdn/shop/files/Untitled_design_2_jpg.jpg" alt="Model in a pink lace Shade bra and thong, sitting on a sunlit wooden floor" loading="lazy" width="2000" height="2000" />
         <div class="story-band__scrim" aria-hidden="true"></div>
         <div class="story-band__content">
@@ -2810,7 +2907,7 @@
     <!-- Luxury Presentation Gift Box -->
     <section class="gift-band" id="gifting" aria-labelledby="gift-heading">
       <div class="gift-band__stage">
-        <img class="gift-band__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/lifestylepackaging-philippa-sian-photography-5.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <img class="gift-band__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/lifestylepackaging-philippa-sian-photography-5.jpg" alt="Shade luxury gift packaging" aria-hidden="true" loading="lazy" />
         <img class="gift-band__img" src="https://www.shadelingerie.com/cdn/shop/files/lifestylepackaging-philippa-sian-photography-5.jpg" alt="Shade Lingerie white luxury presentation gift box with ribbon alongside pastel lace sets" loading="lazy" width="2000" height="3000" />
         <div class="gift-band__scrim" aria-hidden="true"></div>
         <div class="gift-band__content">
@@ -2926,10 +3023,11 @@
     </div>
     <div class="drawer__body">
       <div class="delivery-meter" aria-live="polite">
-        <p class="delivery-meter__text" id="deliveryText">Add £50.00 more for free standard UK delivery</p>
+        <p class="delivery-meter__text" id="deliveryText">£50.00 away from free UK delivery</p>
         <div class="delivery-meter__track">
           <div class="delivery-meter__fill" id="deliveryFill" style="width:0%"></div>
         </div>
+        <p class="delivery-meter__nudge" id="deliveryNudge">Add a second set and get 15% off the second set.</p>
       </div>
 
       <div id="bagEmptyState" style="text-align:center;padding:2.5rem 1rem;color:var(--ink-muted);">
@@ -2953,13 +3051,19 @@
     <div class="drawer__foot">
       <div class="bag-summary-row">
         <span>UK Standard Delivery</span>
-        <span id="bagShipping">£3.50</span>
+        <span id="bagShipping">£3.00</span>
       </div>
       <div class="bag-summary-row bag-summary-row--total">
         <span>Subtotal</span>
         <span id="bagSubtotal">£0.00</span>
       </div>
+      <div class="express" id="bagExpress"><p class="express__label">Express checkout</p><div class="express__btns"><button type="button" class="express__btn express__btn--apple" data-express="Apple Pay" aria-label="Pay with Apple Pay"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M16.37 12.63c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.69zM14.1 5.9c.63-.77 1.06-1.83.94-2.9-.91.04-2.01.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.02.08-2.06-.52 2.69-1.27z"/></svg><span>Pay</span></button><button type="button" class="express__btn express__btn--google" data-express="Google Pay" aria-label="Pay with Google Pay"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.23c0-.7-.06-1.37-.18-2.02H12v3.82h5.38a4.6 4.6 0 0 1-2 3.02v2.5h3.23c1.89-1.74 2.99-4.3 2.99-7.32z"/><path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.61-2.43l-3.23-2.5c-.9.6-2.04.95-3.38.95-2.6 0-4.8-1.76-5.59-4.12H3.08v2.59A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.41 13.9a6 6 0 0 1 0-3.8V7.51H3.08a10 10 0 0 0 0 8.98l3.33-2.59z"/><path fill="#EA4335" d="M12 5.98c1.47 0 2.79.5 3.83 1.5l2.86-2.86A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.92 5.51l3.33 2.59C7.2 7.74 9.4 5.98 12 5.98z"/></svg><span>Pay</span></button></div><p class="express__note" data-express-note hidden></p><div class="express__divider"><span>or pay with card</span></div></div>
       <button type="button" class="btn btn--primary" id="checkoutDemoBtn" style="width:100%;" data-ink>Checkout</button>
+      <div class="trust-row" id="bagTrust">
+        <p>UK Standard £3.00 (3-5 days) · Express £6.00 (order before 1pm) · Free over £50</p>
+        <p>28-day returns · Tracked UK dispatch</p>
+        <div class="pay-badges" aria-label="Payment methods"><span class="pay-badge">Shop Pay</span><span class="pay-badge">Apple Pay</span><span class="pay-badge">PayPal</span><span class="pay-badge">Klarna</span></div>
+      </div>
     </div>
   </aside>
 
@@ -2989,23 +3093,63 @@
           </div>
           <p id="pdpShadeLine" style="font-size:0.875rem;color:var(--ink-muted);display:flex;align-items:center;gap:0.5rem;"></p>
 
-          <div>
-            <span class="kicker" style="margin-bottom:0.5rem;">Select size</span>
-            <div class="size-grid" id="pdpSizeGrid" role="group" aria-label="Select size"></div>
-          </div>
+          <div class="pdp-picker" id="pdpPicker"></div>
 
           <button type="button" class="btn btn--primary" id="pdpAddBtn" style="width:100%;">Add to Bag</button>
+          <p class="pdp-delivery">UK Standard £3.00 (3-5 days) · Express £6.00 · Free over £50</p>
 
           <p id="pdpDesc" style="font-size:0.875rem;color:var(--ink-muted);line-height:1.6;"></p>
 
-          <div class="accordion">
-            <button type="button" class="accordion__trigger" id="deliveryAccBtn" aria-expanded="false" aria-controls="deliveryAccPanel">
-              <span>UK Delivery &amp; 28-Day Returns</span>
-              <span id="deliveryAccIcon" aria-hidden="true">+</span>
+          <div class="accordion pdp-acc">
+            <button type="button" class="accordion__trigger" id="shipAccBtn" aria-expanded="false" aria-controls="shipAccPanel">
+              <span>Shipping</span>
+              <span class="acc-icon" aria-hidden="true">+</span>
             </button>
-            <div class="accordion__panel" id="deliveryAccPanel" hidden>
-              <p><strong>Free standard UK delivery</strong> on orders over £50 (3–5 working days, £3.50 under £50). Express UK delivery (1–2 working days) is £6.00.</p>
-              <p style="margin-top:0.5rem;"><strong>28-day returns:</strong> Unworn items with tags attached can be returned within 28 days of dispatch.</p>
+            <div class="accordion__panel" id="shipAccPanel" hidden>
+              <p><strong>UK Standard:</strong> £3.00, 3 to 5 days. Free on orders over £50.</p>
+              <p style="margin-top:0.4rem;"><strong>UK Express:</strong> £6.00, 1 to 2 days. Order before 1pm for same-day dispatch.</p>
+              <p style="margin-top:0.4rem;">Tracked dispatch across the UK. International rates are shown at checkout.</p>
+            </div>
+            <button type="button" class="accordion__trigger" id="sizeAccBtn" aria-expanded="false" aria-controls="sizeAccPanel">
+              <span>Size &amp; Measuring Guide</span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion__panel" id="sizeAccPanel" hidden>
+              <h4>How to measure your bra size</h4>
+              <ul>
+                <li><strong>Band:</strong> measure snugly around your ribcage, just under the bust, and round to the nearest even number (30, 32, 34, 36).</li>
+                <li><strong>Cup:</strong> measure around the fullest part of your bust. Each inch over the band is one cup: 1 inch A, 2 inches B, 3 inches C, 4 inches D, 5 inches DD, 6 inches E.</li>
+                <li>Between sizes? If you prefer a little more room in lace styles, size up in the cup.</li>
+              </ul>
+              <h4>Bottom size</h4>
+              <table>
+                <thead><tr><th>Size</th><th>UK</th><th>Europe</th><th>USA</th><th>Australia</th></tr></thead>
+                <tbody>
+                  <tr><td>XS</td><td>6</td><td>32</td><td>0-2</td><td>4</td></tr>
+                  <tr><td>S</td><td>8</td><td>34-36</td><td>2-4</td><td>6-8</td></tr>
+                  <tr><td>M</td><td>10</td><td>38-40</td><td>4-6</td><td>10-12</td></tr>
+                  <tr><td>L</td><td>12</td><td>42-44</td><td>6-8</td><td>14-16</td></tr>
+                  <tr><td>XL</td><td>14</td><td>46-48</td><td>8-10</td><td>18-20</td></tr>
+                </tbody>
+              </table>
+              <h4>Band size</h4>
+              <table>
+                <thead><tr><th>UK</th><th>Europe</th><th>USA</th><th>Australia</th></tr></thead>
+                <tbody>
+                  <tr><td>30</td><td>65</td><td>30</td><td>8</td></tr>
+                  <tr><td>32</td><td>70</td><td>32</td><td>10</td></tr>
+                  <tr><td>34</td><td>75</td><td>34</td><td>12</td></tr>
+                  <tr><td>36</td><td>80</td><td>36</td><td>14</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <button type="button" class="accordion__trigger" id="returnsAccBtn" aria-expanded="false" aria-controls="returnsAccPanel">
+              <span>Returns</span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion__panel" id="returnsAccPanel" hidden>
+              <p><strong>28-day returns:</strong> unworn items with all tags and labels attached can be returned within 28 days of dispatch.</p>
+              <p style="margin-top:0.4rem;">Use a tracked return and keep your proof of postage. Refunds are processed within 3 days of your parcel arriving back, and can take up to 10 days to show on your payment method.</p>
             </div>
           </div>
         </div>
@@ -3433,7 +3577,7 @@
       hero.innerHTML =
         '<article class="col-feature' + (c.feature.light ? ' panel-light' : '') + '" data-col="' + COL_SLUGS[c.name] + '" style="--cf-bg:' + c.feature.bg + ';--cf-btn-bg:' + c.feature.accent + ';--cf-btn-fg:' + btnFg + ';">' +
           '<div class="col-feature__stage">' +
-            '<img class="col-feature__backdrop" src="' + c.img + '" alt="" aria-hidden="true" />' +
+            '<img class="col-feature__backdrop" src="' + c.img + '" alt="' + c.name + ' collection backdrop" aria-hidden="true" />' +
             '<img class="col-feature__img" src="' + c.img + '" alt="' + c.feature.alt + '" />' +
             '<div class="col-feature__content"><div class="col-feature__copy">' +
               '<span class="kicker col-feature__kicker">Collection 0' + (i + 1) + '</span>' +
@@ -3701,6 +3845,7 @@
             '<article class="product-card" data-pid="' + p.id + '">' +
               '<div class="product-card__media" data-open-pdp="' + p.id + '">' +
                 (carousel ? cardCarousel(p) : '<div class="card-carousel card-carousel--single"><div class="card-carousel__slide"><img src="' + p.imgs[0] + '" alt="' + p.title + '" loading="lazy" draggable="false" /></div></div>') +
+                (isSparse(p.id) ? '<span class="limited-pill">Limited sizes</span>' : '') +
                 '<button type="button" class="product-card__quick" data-quick-add="' + p.id + '">+ Quick add</button>' +
               '</div>' +
               '<div class="product-card__meta">' +
@@ -3768,12 +3913,21 @@
       document.body.classList.add("no-scroll");
     }
 
-    function openPdp(pid) {
+    function openPdp(pid, preset) {
       const p = PRODUCTS.find((x) => x.id === pid);
       if (!p) return;
       closeAllOverlays();
       state.pdpProduct = p;
-      state.pdpSize = "S";
+      sp.pdpPid = pid;
+      sp.panel.pdp = null;
+      sp.pdpStyle = BOTTOM_STYLE[pid] ? "High Leg Thong" : null;
+      sp.pdpSel = preset ? preset.slice() : defaultCombo(pid);
+      if (!preset && state.activeSize && state.activeSize !== "All") {
+        const f = state.activeSize;
+        const o = sizeOptions(pid);
+        if (o[1][1].some((v) => v[0] === f) && valueAvailable(pid, 1, f, [null, null])) { const c = o[0][1].map((v) => v[0]).find((a) => comboAvailable(pid, a, f)); if (c) sp.pdpSel = [c, f]; }
+        else if (o[0][1].some((v) => v[0] === f) && valueAvailable(pid, 0, f, [null, null])) { const c = o[1][1].map((v) => v[0]).find((b) => comboAvailable(pid, f, b)); if (c) sp.pdpSel = [f, c]; }
+      }
 
       $("#pdpCollection").textContent = p.collection;
       $("#pdpTitle").textContent = p.title;
@@ -3795,7 +3949,7 @@
       thumbs.innerHTML = multi ? p.imgs
         .map(
           (src, idx) =>
-            '<button type="button" class="pdp-thumb" data-thumb-idx="' + idx + '" aria-pressed="' + (idx === 0) + '" aria-label="View photo ' + (idx + 1) + '"><img src="' + src + '" alt="" /></button>'
+            '<button type="button" class="pdp-thumb" data-thumb-idx="' + idx + '" aria-pressed="' + (idx === 0) + '" aria-label="View photo ' + (idx + 1) + '"><img src="' + src + '" alt="' + p.title + ', photo ' + (idx + 1) + '" /></button>'
         )
         .join("") : "";
 
@@ -3837,21 +3991,9 @@
       });
       syncThumbs();
 
-      const sizeGrid = $("#pdpSizeGrid");
-      sizeGrid.innerHTML = SIZES.map(
-        (sz) => '<button type="button" class="size-btn" data-sz="' + sz + '" aria-pressed="' + (sz === state.pdpSize) + '">' + sz + '</button>'
-      ).join("");
+      renderPdpPicker();
+      resetPdpAccordions();
 
-      sizeGrid.querySelectorAll("[data-sz]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.pdpSize = btn.dataset.sz;
-          sizeGrid.querySelectorAll("[data-sz]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        });
-      });
-
-      $("#deliveryAccBtn").setAttribute("aria-expanded", "false");
-      $("#deliveryAccPanel").hidden = true;
-      $("#deliveryAccIcon").textContent = "+";
 
       $("#backdrop").classList.add("is-open");
       $("#pdpModalWrap").classList.add("is-open");
@@ -3860,6 +4002,193 @@
       document.body.classList.add("no-scroll");
     }
 
+
+
+    /* ===== v24: real per-size stock, smart picker, restock alerts ===== */
+    // Source: shadelingerie.com /products.json, 20 Dec 2026. Rows = bottom size XS..XL, columns = bra sizes in SIZE_OPTIONS order.
+    const STOCK = {
+      "lunar-black-plunge": ["....................", "....................", "..YY...Y.Y.....Y..Y.", "....................", "..YY..YY.Y..YY.Y..Y."],
+      "electric-lime-plunge": ["......YY..YYY...Y...", "....................", "......YY..YYY...Y...", "....................", ".....YYY..YYY...Y..."],
+      "paradise-purple-plunge": ["Y..Y.Y..Y....YY.", "................", "Y..Y.Y.......YY.", "................", "Y.YY.Y.......YY."],
+      "dream-blue-balcony": [".Y..Y...Y.YY.", ".Y........Y..", ".Y........Y..", ".Y.Y...YY.Y..", ".Y.YY..YY.Y.."],
+      "petal-pink-balcony": [".Y..Y...Y..Y.", ".............", "YYYY..Y......", "YYYYY.Y.Y..Y.", "YYYYY.Y.Y..Y."],
+      "sorbet-yellow-balcony": ["YY.Y..YY..Y..", "YY....Y...Y..", "YYYY..Y...Y..", "YYYY..YY..Y..", "YYYY..YY..Y.."],
+      "crushed-coral-plunge": ["YYYYYYYYYYYYYY.YYYY.", "YYYYYYYYYYYY...YY..Y", "YYYYYYYY.YYYYY.YYY.Y", "YYYYYYYY.YYYYY..YYY.", "YYYYYYYY.YYYYY.YYY.Y"],
+      "morning-mint-thong-set": ["YYYYYYYYYYYYYYY.YYYY", "YYYYYYYYYYYYYYY.YYYY", "YYYYYYYYYYYYYYY.YYYY", "YYYYYYYYYYYYYYY.YYYY", "YYYYYYYYYYYYYYY.YYYY"]
+    };
+    const BOTTOM_IDX = { XS: 0, S: 1, M: 2, L: 3, XL: 4 };
+    const LONG_SIZE = { XS: "Extra Small", S: "Small", M: "Medium", L: "Large", XL: "Extra Large" };
+    function comboAvailable(pid, a, b) {
+      if (!a || !b) return false;
+      const rows = STOCK[pid];
+      if (!rows) return true;
+      const opts = sizeOptions(pid);
+      const bi = opts[0][1].findIndex((v) => v[0] === a);
+      const ti = BOTTOM_IDX[b];
+      if (bi < 0 || ti === undefined || !rows[ti]) return true;
+      return rows[ti][bi] === "Y";
+    }
+    function stockStats(pid) {
+      const opts = sizeOptions(pid);
+      let total = 0, avail = 0;
+      opts[0][1].forEach((x) => opts[1][1].forEach((y) => { total++; if (comboAvailable(pid, x[0], y[0])) avail++; }));
+      return { total, avail, ratio: total ? avail / total : 1 };
+    }
+    const LIMITED_PIDS = ["lunar-black-plunge", "electric-lime-plunge", "paradise-purple-plunge", "dream-blue-balcony"];
+    function isSparse(pid) { return LIMITED_PIDS.indexOf(pid) >= 0; }
+    function valueAvailable(pid, gi, val, sel) {
+      const opts = sizeOptions(pid);
+      const other = opts[1 - gi][1].map((v) => v[0]);
+      const ok = (o) => gi === 0 ? comboAvailable(pid, val, o) : comboAvailable(pid, o, val);
+      const anyOk = other.some(ok);
+      if (!anyOk) return false;
+      const o = sel[1 - gi];
+      return o ? ok(o) : true;
+    }
+    function defaultCombo(pid) {
+      const opts = sizeOptions(pid);
+      const bottoms = opts[1][1].map((v) => v[0]);
+      const order = ["M", "S", "L", "XS", "XL"].filter((b) => bottoms.includes(b)).concat(bottoms.filter((b) => !["M", "S", "L", "XS", "XL"].includes(b)));
+      for (const b of order) for (const a of opts[0][1]) if (comboAvailable(pid, a[0], b)) return [a[0], b];
+      return [null, null];
+    }
+    function inStockSummary(pid) {
+      const opts = sizeOptions(pid);
+      const a = opts[0][1].map((v) => v[0]).filter((v) => valueAvailable(pid, 0, v, [null, null]));
+      const b = opts[1][1].map((v) => v[0]).filter((v) => valueAvailable(pid, 1, v, [null, null]));
+      const short = (n) => n.replace(" size", "");
+      return '<p class="stock-summary"><span class="stock-summary__dot" aria-hidden="true"></span><span><strong>In stock now:</strong> ' + short(opts[1][0]) + ' ' + b.join(", ") + ' · ' + short(opts[0][0]) + ' ' + a.join(", ") + '</span></p>';
+    }
+    const sp = { panel: { qa: null, pdp: null }, pdpSel: [null, null], pdpPid: null };
+
+    function sizeLabelLong(pid, gi, val) {
+      const name = sizeOptions(pid)[gi][0].replace(" size", "").toLowerCase();
+      return name + " " + (LONG_SIZE[val] || val);
+    }
+    function STOCKLIKE(pid) { return /bra size/i.test(sizeOptions(pid)[0][0]); }
+    function swapLabel(p) {
+      return ({ "lunar-black-plunge": "Lunar Black", "morning-mint-thong-set": "Morning Mint thong", "morning-mint-boxer-set": "Morning Mint boxer", "teddy-brown-thong-set": "Teddy Brown", "petal-pink-balcony": "Petal Pink", "sugared-raspberry-balcony": "Sugared Raspberry", "paradise-purple-plunge": "Paradise Purple" })[p.id] || p.shade;
+    }
+    function findSwaps(pid, gi, val, sel) {
+      const opts = sizeOptions(pid);
+      const otherSel = sel[1 - gi];
+      const out = [];
+      if (!STOCKLIKE(pid)) return out;
+      PRODUCTS.forEach((q) => {
+        if (q.id === pid) return;
+        const qo = sizeOptions(q.id);
+        if (!STOCKLIKE(q.id)) return;
+        let match = null;
+        if (gi === 1) {
+          if (!qo[1][1].some((v) => v[0] === val)) return;
+          const candidates = otherSel ? [otherSel] : qo[0][1].map((v) => v[0]);
+          const bra = candidates.find((x) => qo[0][1].some((v) => v[0] === x) && comboAvailable(q.id, x, val));
+          if (bra) match = [bra, val];
+        } else {
+          if (!qo[0][1].some((v) => v[0] === val)) return;
+          const candidates = otherSel ? [otherSel] : qo[1][1].map((v) => v[0]);
+          const bot = candidates.find((y) => qo[1][1].some((v) => v[0] === y) && comboAvailable(q.id, val, y));
+          if (bot) match = [val, bot];
+        }
+        if (match) out.push({ p: q, combo: match, ratio: stockStats(q.id).ratio, label: swapLabel(q) });
+      });
+      const seen = new Set();
+      for (let i = out.length - 1; i >= 0; i--) { if (seen.has(out[i].label)) out.splice(i, 1); else seen.add(out[i].label); }
+      out.sort((x, y) => y.ratio - x.ratio);
+      return out.slice(0, 3);
+    }
+    function restockHTML(ctx, pid, sel) {
+      const pan = sp.panel[ctx];
+      if (!pan) return "";
+      const p = PRODUCTS.find((x) => x.id === pid);
+      const label = sizeLabelLong(pid, pan.gi, pan.val);
+      const swaps = findSwaps(pid, pan.gi, pan.val, sel);
+      const id = ctx + "Restock";
+      return '<div class="restock" id="' + id + '" role="region" aria-label="Sold out size options">' +
+        '<div class="restock__head"><p class="restock__title">Size ' + (LONG_SIZE[pan.val] || pan.val) + ' (' + sizeOptions(pid)[pan.gi][0].replace(" size", "").toLowerCase() + ') in ' + p.title + ' is sold out right now</p>' +
+        '<button type="button" class="restock__close" data-restock-close="' + ctx + '" aria-label="Close sold out options">&times;</button></div>' +
+        (pan.done
+          ? '<p class="restock__done" role="status">&#10003; You\'re on the restock list for ' + p.title + ' (' + (LONG_SIZE[pan.val] || pan.val) + ').</p>'
+          : '<p class="restock__sub">Want it in this size? Leave your email or phone and we will tell you when it is back.</p>' +
+            '<form class="restock__form" data-restock-form="' + ctx + '" novalidate><label class="sr-only" for="' + id + 'Input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Email or phone</label><input id="' + id + 'Input" type="text" inputmode="email" autocomplete="email" placeholder="Email or phone" />' +
+            '<button type="submit" class="restock__btn">Notify me when back in stock</button></form>' +
+            (pan.err ? '<p class="restock__err" role="alert">' + pan.err + '</p>' : '')) +
+        (swaps.length ? '<div class="restock__swaps"><p class="restock__swaps-label">In stock in your size</p><div class="restock__chips">' +
+          swaps.map((s) => '<button type="button" class="swap-chip" data-swap="' + s.p.id + '" data-swap-a="' + s.combo[0] + '" data-swap-b="' + s.combo[1] + '" data-swap-ctx="' + ctx + '"><img src="' + s.p.imgs[0] + '" alt="" /><span class="swap-chip__dot" style="background:' + s.p.dot + ';" aria-hidden="true"></span>' + swapLabel(s.p) + '</button>').join("") +
+          '</div></div>' : '') +
+        '</div>';
+      void label;
+    }
+    function pickerGroupsHTML(ctx, pid, sel) {
+      const opts = sizeOptions(pid);
+      const attr = ctx === "qa" ? "data-qa-group" : "data-pdp-group";
+      const vattr = ctx === "qa" ? "data-qa-val" : "data-pdp-val";
+      const cls = ctx === "qa" ? "qa__size" : "qa__size pdp-size";
+      const pan = sp.panel[ctx];
+      return opts.map((o, gi) => {
+        const other = sel[1 - gi];
+        const otherName = opts[1 - gi][0].replace(" size", "").toLowerCase();
+        return '<fieldset class="qa__group"><legend class="qa__legend">' + o[0] + (sel[gi] ? '' : ' <span>Choose one</span>') +
+          (other ? ' <span class="sp-legend-note">with ' + otherName + ' ' + other + '</span>' : '') + '</legend>' +
+          '<div class="qa__sizes" ' + attr + '="' + gi + '">' +
+          o[1].map((v) => {
+            const ok = valueAvailable(pid, gi, v[0], sel);
+            const anywhere = valueAvailable(pid, gi, v[0], [null, null]);
+            const pressed = sel[gi] === v[0] && ok;
+            const focus = pan && pan.gi === gi && pan.val === v[0];
+            return '<button type="button" class="' + cls + ' sp-pill' + (ok ? '' : ' is-oos') + (!ok || anywhere ? '' : '') + (anywhere && !ok ? ' is-partial' : '') + (focus ? ' is-focus' : '') + '" ' + vattr + '="' + v[0] + '"' +
+              ' aria-pressed="' + pressed + '"' + (ok ? '' : ' aria-label="' + v[1] + ' (sold out)' + (anywhere ? ' with ' + otherName + ' ' + other : '') + '" data-oos="1"') + '>' + v[0] + '</button>';
+          }).join("") +
+          '</div></fieldset>';
+      }).join("");
+    }
+    function bindRestock(root, ctx, pid, rerender) {
+      root.querySelectorAll('[data-restock-close="' + ctx + '"]').forEach((b) => b.addEventListener("click", () => { sp.panel[ctx] = null; rerender(); }));
+      const form = root.querySelector('[data-restock-form="' + ctx + '"]');
+      if (form) form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const v = form.querySelector("input").value.trim();
+        const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+        const okPhone = /^\+?[\d\s]{9,15}$/.test(v);
+        if (!okEmail && !okPhone) { sp.panel[ctx].err = "Enter an email address or phone number."; rerender(); return; }
+        sp.panel[ctx].done = true; sp.panel[ctx].err = ""; rerender();
+      });
+      root.querySelectorAll('[data-swap-ctx="' + ctx + '"]').forEach((b) => b.addEventListener("click", () => {
+        const nid = b.dataset.swap;
+        sp.panel[ctx] = null;
+        if (ctx === "qa") { qa.pid = nid; qa.sel = [b.dataset.swapA, b.dataset.swapB]; renderQuickAddStep1(); }
+        else { openPdp(nid, [b.dataset.swapA, b.dataset.swapB]); }
+      }));
+    }
+    function handlePill(ctx, pid, sel, gi, val, rerender) {
+      if (!valueAvailable(pid, gi, val, sel)) {
+        sp.panel[ctx] = { gi, val, done: false, err: "" };
+        rerender();
+        const el = document.getElementById(ctx + "Restock");
+        if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        return;
+      }
+      sel[gi] = val;
+      // If the other choice is no longer available with this one, move it to the first available
+      const og = 1 - gi;
+      if (sel[og] && !valueAvailable(pid, og, sel[og], sel)) sel[og] = null;
+      sp.panel[ctx] = null;
+      rerender();
+    }
+
+
+    const BOTTOM_STYLE = { "candy-blue-balcony": true, "sugared-raspberry-balcony": true };
+    const STYLES = [["High Leg Thong", "High Leg Thong"], ["Brief", "Brief"]];
+    function styleHTML(ctx, pid, style) {
+      if (!BOTTOM_STYLE[pid]) return "";
+      return '<fieldset class="qa__group"><legend class="qa__legend">Bottom style</legend><div class="qa__sizes" data-style-ctx="' + ctx + '">' +
+        STYLES.map((v) => '<button type="button" class="qa__size" data-style-val="' + v[0] + '" aria-pressed="' + (style === v[0]) + '">' + v[1] + '</button>').join("") +
+        '</div></fieldset>';
+    }
+    function labelFor(pid, sel, style) {
+      const o = sizeOptions(pid);
+      return (BOTTOM_STYLE[pid] && style ? style + ' · ' : '') + o[0][0].replace(" size", "") + " " + sel[0] + " · " + o[1][0].replace(" size", "") + " " + sel[1];
+    }
 
     /* ===== Quick Add: two size pickers, then second set 15% off offer ===== */
     const BRA_BALCONY = ["30C", "30D", "32B", "32C", "32D", "32DD", "34A", "34B", "34C", "34D", "36A", "36B", "36C"];
@@ -3897,9 +4226,14 @@
       const p = PRODUCTS.find((x) => x.id === pid);
       if (!p) return;
       closeAllOverlays();
-      qa.pid = pid; qa.sel = [null, null];
+      qa.pid = pid; qa.sel = defaultCombo(pid);
+      sp.panel.qa = null;
+      qa.style = BOTTOM_STYLE[pid] ? "High Leg Thong" : null;
       if (state.activeSize && state.activeSize !== "All") {
-        sizeOptions(pid).forEach((g, gi) => { if (g[1].some((v) => v[0] === state.activeSize)) qa.sel[gi] = state.activeSize; });
+        const f = state.activeSize;
+        const o = sizeOptions(pid);
+        if (o[1][1].some((v) => v[0] === f) && valueAvailable(pid, 1, f, [null, null])) { const c = o[0][1].map((v) => v[0]).find((a) => comboAvailable(pid, a, f)); if (c) qa.sel = [c, f]; }
+        else if (o[0][1].some((v) => v[0] === f) && valueAvailable(pid, 0, f, [null, null])) { const c = o[1][1].map((v) => v[0]).find((b) => comboAvailable(pid, f, b)); if (c) qa.sel = [f, c]; }
       }
       renderQuickAddStep1();
       $("#quickAddSheet").classList.add("is-open");
@@ -3920,32 +4254,75 @@
     function renderQuickAddStep1() {
       const p = PRODUCTS.find((x) => x.id === qa.pid);
       const opts = sizeOptions(p.id);
+      const root = $("#qaContent");
       $("#qaPanel").classList.remove("qa__panel--wide");
-      $("#qaContent").innerHTML = productHead(p, "Quick add") +
-        opts.map((o, gi) =>
-          '<fieldset class="qa__group"><legend class="qa__legend">' + o[0] + (qa.sel[gi] ? '' : ' <span>Choose one</span>') + '</legend>' +
-          '<div class="qa__sizes" data-qa-group="' + gi + '">' +
-          o[1].map((v) => '<button type="button" class="qa__size" data-qa-val="' + v[0] + '" aria-pressed="' + (qa.sel[gi] === v[0]) + '">' + v[0] + '</button>').join("") +
-          '</div></fieldset>'
-        ).join("") +
-        '<button type="button" class="qa__cta" id="qaAddBtn"' + (qa.sel[0] && qa.sel[1] ? '' : ' disabled') + '>Add to bag · ' + money(p.price) + '</button>' +
-        '<p class="qa__note">' + (qa.sel[0] && qa.sel[1] ? 'Ready to add.' : 'Pick your ' + opts[0][0].toLowerCase() + ' and ' + opts[1][0].toLowerCase() + ' to continue.') + '</p>';
-      $("#qaContent").querySelectorAll("[data-qa-group]").forEach((g) => {
+      const ready = qa.sel[0] && qa.sel[1] && comboAvailable(p.id, qa.sel[0], qa.sel[1]);
+      root.innerHTML = productHead(p, "Quick add") +
+        (isSparse(p.id) ? inStockSummary(p.id) : '') +
+        styleHTML("qa", p.id, qa.style) +
+        pickerGroupsHTML("qa", p.id, qa.sel) +
+        restockHTML("qa", p.id, qa.sel) +
+        '<button type="button" class="qa__cta" id="qaAddBtn"' + (ready ? '' : ' disabled') + '>Add to bag · ' + money(p.price) + '</button>' +
+        '<p class="qa__note">' + (ready ? 'In stock. Ready to add.' : 'Pick your ' + opts[0][0].toLowerCase() + ' and ' + opts[1][0].toLowerCase() + ' to continue.') + '</p>';
+      root.querySelectorAll("[data-qa-group]").forEach((g) => {
         g.querySelectorAll("[data-qa-val]").forEach((b) => b.addEventListener("click", () => {
-          qa.sel[Number(g.dataset.qaGroup)] = b.dataset.qaVal;
-          renderQuickAddStep1();
-          const again = $("#qaContent").querySelector('[data-qa-group="' + g.dataset.qaGroup + '"] [data-qa-val="' + b.dataset.qaVal + '"]');
+          handlePill("qa", p.id, qa.sel, Number(g.dataset.qaGroup), b.dataset.qaVal, renderQuickAddStep1);
+          const again = root.querySelector('[data-qa-group="' + g.dataset.qaGroup + '"] [data-qa-val="' + b.dataset.qaVal + '"]');
           if (again) again.focus({ preventScroll: true });
         }));
       });
+      root.querySelectorAll('[data-style-ctx="qa"] [data-style-val]').forEach((b) => b.addEventListener("click", () => { qa.style = b.dataset.styleVal; renderQuickAddStep1(); }));
+      bindRestock(root, "qa", p.id, renderQuickAddStep1);
       $("#qaAddBtn").addEventListener("click", () => {
-        const opts2 = sizeOptions(p.id);
-        const label = opts2[0][0].replace(" size", "") + " " + qa.sel[0] + " · " + opts2[1][0].replace(" size", "") + " " + qa.sel[1];
-        addBagLine(p.id, label, false);
+        if (!comboAvailable(p.id, qa.sel[0], qa.sel[1])) return;
+        addBagLine(p.id, labelFor(p.id, qa.sel, qa.style), false);
         qa.lastAdded = p.id;
         renderQuickAddStep2();
       });
     }
+
+    function renderPdpPicker() {
+      const p = PRODUCTS.find((x) => x.id === sp.pdpPid);
+      const root = $("#pdpPicker");
+      if (!p || !root) return;
+      const sel = sp.pdpSel;
+      const ready = sel[0] && sel[1] && comboAvailable(p.id, sel[0], sel[1]);
+      root.innerHTML = (isSparse(p.id) ? inStockSummary(p.id) : '') +
+        styleHTML("pdp", p.id, sp.pdpStyle) +
+        pickerGroupsHTML("pdp", p.id, sel) +
+        restockHTML("pdp", p.id, sel);
+      root.querySelectorAll("[data-pdp-group]").forEach((g) => {
+        g.querySelectorAll("[data-pdp-val]").forEach((b) => b.addEventListener("click", () => {
+          handlePill("pdp", p.id, sp.pdpSel, Number(g.dataset.pdpGroup), b.dataset.pdpVal, renderPdpPicker);
+          const again = root.querySelector('[data-pdp-group="' + g.dataset.pdpGroup + '"] [data-pdp-val="' + b.dataset.pdpVal + '"]');
+          if (again) again.focus({ preventScroll: true });
+        }));
+      });
+      root.querySelectorAll('[data-style-ctx="pdp"] [data-style-val]').forEach((b) => b.addEventListener("click", () => { sp.pdpStyle = b.dataset.styleVal; renderPdpPicker(); }));
+      bindRestock(root, "pdp", p.id, renderPdpPicker);
+      const add = $("#pdpAddBtn");
+      add.disabled = !ready;
+      add.textContent = ready ? "Add to Bag · " + money(p.price) : "Choose your sizes";
+    }
+    function resetPdpAccordions() {
+      ["ship", "size", "returns"].forEach((k) => {
+        const btn = $("#" + k + "AccBtn"), panel = $("#" + k + "AccPanel");
+        if (!btn || !panel) return;
+        btn.setAttribute("aria-expanded", "false");
+        panel.hidden = true;
+        btn.querySelector(".acc-icon").textContent = "+";
+      });
+    }
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest && e.target.closest(".pdp-acc .accordion__trigger");
+      if (!btn) return;
+      const panel = document.getElementById(btn.getAttribute("aria-controls"));
+      const open = panel.hidden;
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.querySelector(".acc-icon").textContent = open ? "−" : "+";
+    });
+
     function addBagLine(pid, size, offer) {
       const existing = state.bag.find((item) => item.id === pid && item.size === size && !!item.offer === !!offer);
       if (existing) existing.qty += 1;
@@ -3963,17 +4340,17 @@
       $("#qaPanel").classList.add("qa__panel--wide");
       $("#qaContent").innerHTML =
         '<p class="qa__added" id="qaHeading">&#10003; Added to your bag: ' + added.title + '</p>' +
-        '<p class="qa__offer-title">Add a second set for <em>a further 15% off</em></p>' +
-        '<p class="qa__offer-sub">Pick any of these and take an extra 15% off that set.</p>' +
+        '<p class="qa__offer-title">Add a second set, <em>15% off that set</em></p>' +
+        '<p class="qa__offer-sub">The 15% comes off the second set only. Your first set stays at its normal price.</p>' +
         '<div class="qa__offers">' + picks.map((p, i) => {
           const opts = sizeOptions(p.id);
           const sel = (gi) => '<label>' + opts[gi][0] + '<select data-offer-sel="' + i + '-' + gi + '"><option value="">Select</option>' +
-            opts[gi][1].map((v) => '<option value="' + v[0] + '">' + v[0] + '</option>').join("") + '</select></label>';
+            opts[gi][1].map((v) => { const ok = valueAvailable(p.id, gi, v[0], [null, null]); return '<option value="' + v[0] + '"' + (ok ? '' : ' disabled') + '>' + v[0] + (ok ? '' : ' (sold out)') + '</option>'; }).join("") + '</select></label>';
           return '<div class="qa-offer" data-offer-card="' + i + '"><img src="' + p.imgs[0] + '" alt="' + p.title + '" loading="lazy" />' +
             '<div><p class="qa-offer__name">' + p.title + '</p>' +
             '<p class="qa-offer__price"><strong>' + money(r2(p.price * 0.85)) + '</strong><s>' + money(p.price) + '</s></p>' +
             '<div class="qa-offer__pick">' + sel(0) + sel(1) + '</div>' +
-            '<button type="button" class="qa-offer__add" data-offer-add="' + p.id + '" data-offer-i="' + i + '" disabled>Add for 15% off</button></div></div>';
+            '<button type="button" class="qa-offer__add" data-offer-add="' + p.id + '" data-offer-i="' + i + '" disabled>Add second set, 15% off</button></div></div>';
         }).join("") + '</div>' +
         '<div class="qa__foot"><button type="button" class="qa__cta" id="qaViewBag">View bag</button><button type="button" class="qa__link" id="qaNoThanks">No thanks</button></div>';
       const syncOffer = (i) => {
@@ -4000,16 +4377,19 @@
       if (t) { e.preventDefault(); closeQuickAdd(); }
     });
 
+    function isOfferLine(item, totals) { return !!(totals.offerActive && totals.offerLine && item === totals.offerLine); }
     function bagTotals() {
       const sets = state.bag.reduce((n, it) => n + it.qty, 0);
       const gross = state.bag.reduce((sum, it) => { const p = PRODUCTS.find((x) => x.id === it.id); return sum + (p ? p.price * it.qty : 0); }, 0);
       const offerActive = sets >= 2 && state.bag.some((it) => it.offer);
-      const offerDiscount = offerActive ? state.bag.reduce((sum, it) => { const p = PRODUCTS.find((x) => x.id === it.id); return sum + (it.offer && p ? r2(p.price * 0.15) * it.qty : 0); }, 0) : 0;
+      const offerLine = offerActive ? state.bag.find((it) => it.offer) : null;
+      const offerProduct = offerLine ? PRODUCTS.find((x) => x.id === offerLine.id) : null;
+      const offerDiscount = offerProduct ? r2(offerProduct.price * 0.15) : 0;
       const afterOffer = gross - offerDiscount;
       const welcomeDiscount = (!offerActive && qa.welcome) ? r2(afterOffer * 0.10) : 0;
       const items = afterOffer - welcomeDiscount;
       const subtotal = items + (state.giftBox ? GIFT_BOX_PRICE : 0);
-      return { sets, gross, offerActive, offerDiscount, welcomeDiscount, subtotal };
+      return { sets, gross, offerActive, offerLine, offerDiscount, welcomeDiscount, subtotal };
     }
 
     /* ===== Checkout step ===== */
@@ -4028,7 +4408,7 @@
     }
     function renderCheckout(msg) {
       const t = bagTotals();
-      const ship = t.subtotal >= FREE_SHIP_THRESHOLD ? 0 : 3.5;
+      const ship = t.subtotal >= FREE_SHIP_THRESHOLD ? 0 : 3;
       const lines = state.bag.map((it) => { const p = PRODUCTS.find((x) => x.id === it.id); return '<div class="co__line co__line--muted"><span>' + p.title + ' &times; ' + it.qty + '</span><span>' + money(p.price * it.qty) + '</span></div>'; }).join("");
       let offerBox = "";
       if (t.offerActive) {
@@ -4044,15 +4424,23 @@
           (msg ? '<p class="co-offer__err" id="coErr" role="alert">' + msg + '</p>' : '') +
           '<button type="submit" class="qa__cta" id="coApplyBtn">Apply 10% off</button></form>';
       }
+      const coRemain = Math.max(0, FREE_SHIP_THRESHOLD - t.subtotal);
+      const coPct = Math.min(100, Math.round((t.subtotal / FREE_SHIP_THRESHOLD) * 100));
       $("#coContent").innerHTML = '<h2 class="co__title" id="coHeading">Checkout</h2>' +
+        '<div class="express" id="coExpress"><p class="express__label">Express checkout</p><div class="express__btns"><button type="button" class="express__btn express__btn--apple" data-express="Apple Pay" aria-label="Pay with Apple Pay"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M16.37 12.63c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.69zM14.1 5.9c.63-.77 1.06-1.83.94-2.9-.91.04-2.01.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.02.08-2.06-.52 2.69-1.27z"/></svg><span>Pay</span></button><button type="button" class="express__btn express__btn--google" data-express="Google Pay" aria-label="Pay with Google Pay"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.23c0-.7-.06-1.37-.18-2.02H12v3.82h5.38a4.6 4.6 0 0 1-2 3.02v2.5h3.23c1.89-1.74 2.99-4.3 2.99-7.32z"/><path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.61-2.43l-3.23-2.5c-.9.6-2.04.95-3.38.95-2.6 0-4.8-1.76-5.59-4.12H3.08v2.59A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.41 13.9a6 6 0 0 1 0-3.8V7.51H3.08a10 10 0 0 0 0 8.98l3.33-2.59z"/><path fill="#EA4335" d="M12 5.98c1.47 0 2.79.5 3.83 1.5l2.86-2.86A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.92 5.51l3.33 2.59C7.2 7.74 9.4 5.98 12 5.98z"/></svg><span>Pay</span></button></div><p class="express__note" data-express-note hidden></p><div class="express__divider"><span>or pay with card</span></div></div>' +
+        '<div class="delivery-meter co-meter" id="coMeter" aria-live="polite"><p class="delivery-meter__text" id="coDeliveryText">' + (coRemain === 0 ? 'Free UK standard delivery unlocked' : money(coRemain) + ' away from free UK delivery') + '</p>' +
+        '<div class="delivery-meter__track"><div class="delivery-meter__fill' + (coRemain === 0 ? ' is-free' : '') + '" id="coDeliveryFill" style="width:' + coPct + '%"></div></div>' +
+        (coRemain === 0 || t.offerActive ? '' : '<p class="delivery-meter__nudge">Add a second set and get 15% off the second set.</p>') + '</div>' +
         '<div class="co__lines">' + lines +
         (state.giftBox ? '<div class="co__line co__line--muted"><span>Luxury Presentation Box</span><span>' + money(GIFT_BOX_PRICE) + '</span></div>' : '') +
-        (t.offerActive ? '<div class="co__line co__line--discount" id="coOfferLine"><span>Second set offer (-15%)</span><span>-' + money(t.offerDiscount) + '</span></div>' : '') +
+        (t.offerActive ? '<div class="co__line co__line--discount" id="coOfferLine"><span>15% off second set</span><span>-' + money(t.offerDiscount) + '</span></div>' : '') +
         (t.welcomeDiscount ? '<div class="co__line co__line--discount" id="coWelcomeLine"><span>Welcome offer (-10%)</span><span>-' + money(t.welcomeDiscount) + '</span></div>' : '') +
         '<div class="co__line co__line--muted"><span>UK Standard Delivery</span><span>' + (ship ? money(ship) : 'Free') + '</span></div>' +
         '<div class="co__line co__line--total"><span>Total</span><span id="coTotal">' + money(t.subtotal + ship) + '</span></div></div>' +
         offerBox +
         '<button type="button" class="qa__cta" id="coPayBtn" style="margin-top:0.75rem;">Continue to payment</button>' +
+        '<div class="trust-row" id="coTrust"><p>UK Standard £3.00 (3-5 days) · Express £6.00 (order before 1pm) · Free over £50</p><p>28-day returns · Tracked UK dispatch</p>' +
+        '<div class="pay-badges" aria-label="Payment methods"><span class="pay-badge">Shop Pay</span><span class="pay-badge">Apple Pay</span><span class="pay-badge">PayPal</span><span class="pay-badge">Klarna</span></div></div>' +
         '<p class="co__demo">Pitch demo: live Shopify checkout connects here on launch.</p>';
       const form = $("#coWelcomeForm");
       if (form) form.addEventListener("submit", (e) => {
@@ -4119,8 +4507,13 @@
       fill.classList.toggle("is-free", remaining === 0);
       $("#deliveryText").textContent =
         remaining === 0
-          ? "You've unlocked Free Standard UK Delivery!"
-          : "Add " + fmt(remaining) + " more for free standard UK delivery";
+          ? "Free UK standard delivery unlocked"
+          : money(remaining) + " away from free UK delivery";
+      const nudge = $("#deliveryNudge");
+      if (nudge) {
+        nudge.hidden = remaining === 0;
+        nudge.textContent = totals.sets >= 1 && !totals.offerActive ? "Add a second set and get 15% off the second set." : "Free standard UK delivery on orders over £50.";
+      }
 
       const hasItems = state.bag.length > 0;
       $("#bagEmptyState").hidden = hasItems || state.giftBox;
@@ -4135,9 +4528,9 @@
               '<div>' +
                 '<div class="bag-item__top">' +
                   '<span class="bag-item__title">' + p.title + '</span>' +
-                  '<span class="price-now">' + (item.offer && totals.offerActive ? '<s class="price-was">' + money(p.price * item.qty) + '</s> ' + money(r2(p.price * 0.85) * item.qty) : fmt(p.price * item.qty)) + '</span>' +
+                  '<span class="price-now">' + (isOfferLine(item, totals) ? '<s class="price-was">' + money(p.price * item.qty) + '</s> ' + money(p.price * item.qty - r2(p.price * 0.15)) : fmt(p.price * item.qty)) + '</span>' +
                 '</div>' +
-                '<p class="bag-item__meta">' + item.size + ' · ' + p.shade + '</p>' + (item.offer && totals.offerActive ? '<span class="bag-item__offer">Second set: 15% off</span>' : '') +
+                '<p class="bag-item__meta">' + item.size + ' · ' + p.shade + '</p>' + (isOfferLine(item, totals) ? '<span class="bag-item__offer">Second set: 15% off</span>' : '') +
                 '<div class="bag-item__controls">' +
                   '<div class="qty-stepper">' +
                     '<button type="button" data-qty-minus="' + item.id + '|' + item.size + '|' + (item.offer ? '1' : '0') + '" aria-label="Decrease quantity">−</button>' +
@@ -4171,11 +4564,13 @@
         });
       });
 
+      const bagEx = $("#bagExpress");
+      if (bagEx) bagEx.hidden = !(state.bag.length || state.giftBox);
       const giftBtn = $("#giftToggleBtn");
       giftBtn.setAttribute("aria-pressed", String(state.giftBox));
       giftBtn.textContent = state.giftBox ? "Added ✓" : "Add";
 
-      $("#bagShipping").textContent = subtotal === 0 ? "-" : remaining === 0 ? "Free" : "£3.50";
+      $("#bagShipping").textContent = subtotal === 0 ? "-" : remaining === 0 ? "Free" : "£3.00";
       $("#bagSubtotal").textContent = fmt(subtotal);
       let disc = $("#bagDiscountRows");
       if (!disc) {
@@ -4184,7 +4579,7 @@
         $("#bagSubtotal").closest(".bag-summary-row").before(disc);
       }
       disc.innerHTML =
-        (totals.offerDiscount ? '<div class="bag-summary-row bag-summary-row--discount" id="bagOfferRow"><span>Second set offer (-15%)</span><span>-' + money(totals.offerDiscount) + '</span></div>' : '') +
+        (totals.offerDiscount ? '<div class="bag-summary-row bag-summary-row--discount" id="bagOfferRow"><span>15% off second set</span><span>-' + money(totals.offerDiscount) + '</span></div>' : '') +
         (totals.welcomeDiscount ? '<div class="bag-summary-row bag-summary-row--discount" id="bagWelcomeRow"><span>Welcome offer (-10%)</span><span>-' + money(totals.welcomeDiscount) + '</span></div>' : '');
       updateBagBadge();
     }
@@ -4207,16 +4602,19 @@
     });
 
     $("#pdpAddBtn").addEventListener("click", () => {
-      if (state.pdpProduct) openQuickAdd(state.pdpProduct.id);
+      const p = state.pdpProduct;
+      if (!p) return;
+      const sel = sp.pdpSel;
+      if (!(sel[0] && sel[1] && comboAvailable(p.id, sel[0], sel[1]))) return;
+      addBagLine(p.id, labelFor(p.id, sel, sp.pdpStyle), false);
+      qa.lastAdded = p.id;
+      closeAllOverlays();
+      renderQuickAddStep2();
+      $("#quickAddSheet").classList.add("is-open");
+      $("#quickAddSheet").setAttribute("aria-hidden", "false");
+      document.body.classList.add("no-scroll");
     });
 
-    $("#deliveryAccBtn").addEventListener("click", () => {
-      const panel = $("#deliveryAccPanel");
-      const open = panel.hidden;
-      panel.hidden = !open;
-      $("#deliveryAccBtn").setAttribute("aria-expanded", String(open));
-      $("#deliveryAccIcon").textContent = open ? "−" : "+";
-    });
 
     $("#giftToggleBtn").addEventListener("click", () => {
       state.giftBox = !state.giftBox;
@@ -4401,7 +4799,69 @@
       }
       sync();
     })();
-  </script>
+      /* v24: Product + Offer structured data with real per-size availability */
+    function shadeColour(p) {
+      return ({ "candy-blue-balcony": "Candy Blue", "sugared-raspberry-balcony": "Sugared Raspberry", "petal-pink-balcony": "Petal Pink", "paradise-purple-plunge": "Paradise Purple", "lunar-black-plunge": "Lunar Black", "lunar-black-cropped-tee": "Lunar Black", "lunar-black-cropped-vest": "Lunar Black" })[p.id] || p.shade;
+    }
+    function buildProductLd() {
+      const base = "https://www.shadelingerie.com/products/";
+      const graph = PRODUCTS.map((p) => {
+        const opts = sizeOptions(p.id);
+        const styles = BOTTOM_STYLE[p.id] ? STYLES.map((s) => s[0]) : [null];
+        const variants = [];
+        styles.forEach((st) => opts[0][1].forEach((a) => opts[1][1].forEach((b) => {
+          const ok = comboAvailable(p.id, a[0], b[0]);
+          variants.push({
+            "@type": "Product",
+            name: p.title + " - " + (st ? st + " / " : "") + a[0] + " / " + b[0],
+            color: shadeColour(p),
+            size: (st ? st + " / " : "") + opts[0][0].replace(" size", "") + " " + a[0] + " / " + opts[1][0].replace(" size", "") + " " + b[0],
+            image: p.imgs[0],
+            offers: {
+              "@type": "Offer",
+              priceCurrency: "GBP",
+              price: p.price.toFixed(2),
+              availability: ok ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+              itemCondition: "https://schema.org/NewCondition",
+            }
+          });
+        })));
+        const any = variants.some((v) => v.offers.availability.indexOf("InStock") > 0);
+        return {
+          "@type": "ProductGroup",
+          "@id": base + p.id + "#product",
+          name: p.title,
+          description: p.desc,
+          brand: { "@type": "Brand", name: "Shade Lingerie" },
+          color: shadeColour(p),
+          image: p.imgs,
+          productGroupID: p.id,
+          variesBy: (BOTTOM_STYLE[p.id] ? ["Bottom style"] : []).concat([opts[0][0], opts[1][0]]),
+          shippingDetails: { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: "3.00", currency: "GBP" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "GB" } },
+          hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: "GB", returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: 28 },
+          offers: { "@type": "AggregateOffer", priceCurrency: "GBP", lowPrice: p.price.toFixed(2), highPrice: p.price.toFixed(2), offerCount: variants.length, availability: any ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" },
+          hasVariant: variants
+        };
+      });
+      const el = document.createElement("script");
+      el.type = "application/ld+json";
+      el.id = "shadeProductLd";
+      el.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+      document.head.appendChild(el);
+    }
+    buildProductLd();
+  
+  
+  
+  
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest && e.target.closest("[data-express]");
+      if (!b) return;
+      const note = b.closest(".express").querySelector("[data-express-note]");
+      note.hidden = false;
+      note.textContent = b.dataset.express + " opens here on the live Shopify store. Pitch demo.";
+    });
+</script>
 
   <!-- Quick Add sheet (step 1: two sizes, step 2: second set offer) -->
   <div class="qa" id="quickAddSheet" aria-hidden="true">

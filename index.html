@@ -2779,6 +2779,18 @@
       /* v30: swatch rings so pale and black swatches never blend into the background */
       .swatch-dot { border-color: rgba(29, 21, 27, 0.28); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25); }
       :root[data-theme="dark"] .swatch-dot, :root:not([data-theme="light"]) .swatch-dot { border-color: rgba(255, 245, 240, 0.55); }
+
+      /* Apply button in the size filter panel */
+      .size-filter__actions { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.2rem; padding-top: 0.9rem; border-top: 1px solid var(--border); }
+      .size-filter__clearbtn { min-height: 44px; padding: 0 0.25rem; border: 0; background: none; font-family: inherit; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      .size-filter__clearbtn:hover { color: var(--ink); }
+      .size-filter__apply { flex: 1 1 auto; max-width: 260px; min-height: 46px; padding: 0 1.25rem; border: 0; border-radius: 999px; background: var(--accent); color: #FFFFFF; font-family: inherit; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background-color var(--dur) var(--ease), transform var(--dur) var(--ease); }
+      .size-filter__apply:hover { background: var(--accent-hover); }
+      .size-filter__apply:active { transform: scale(0.985); }
+      .size-filter__apply:focus-visible, .size-filter__clearbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+      :root[data-theme="dark"] .size-filter__apply, :root:not([data-theme="light"]) .size-filter__apply { background: #3B5BD0; color: #FFFFFF; }
+      :root[data-theme="dark"] .size-filter__apply:hover, :root:not([data-theme="light"]) .size-filter__apply:hover { background: #4A69DC; }
+      #sizeFilter { scroll-margin-top: 110px; }
 </style>
   <script type="application/ld+json">
   {
@@ -3787,6 +3799,7 @@
         return;
       }
       const wasShopAll = !shopAll.hidden;
+      if (wasShopAll && $("#sizeFilterPanel") && !$("#sizeFilterPanel").hidden) closeSizePanel(true);
       shopAll.hidden = true;
       const m = location.hash.match(/^#collection\/([a-z-]+)/);
       const name = m ? slugToCollection(m[1]) : null;
@@ -4002,14 +4015,25 @@
       if (state.activeBottomSize !== "All") parts.push(state.activeBottomSize);
       return parts;
     }
+    /* Draft size choices while the panel is open; Apply commits them. */
+    const draftSizes = { bra: "All", bottom: "All", dirty: false };
+    function syncDraftFromActive() { draftSizes.bra = state.activeBraSize; draftSizes.bottom = state.activeBottomSize; draftSizes.dirty = false; }
+    function draftMatchCount() {
+      return PRODUCTS.filter((p) => {
+        if (state.activeShade !== "All" && p.shade !== state.activeShade) return false;
+        if (state.activeCollection !== "All" && p.collection !== state.activeCollection) return false;
+        return productMatchesSizes(p.id, draftSizes.bra, draftSizes.bottom);
+      }).length;
+    }
     function renderSizeFilter() {
       const panel = $("#sizeFilterPanel");
       if (!panel) return;
       const sizes = allFilterSizes();
       const chip = (kind, v, label) => {
-        const on = (kind === "bra" ? state.activeBraSize : state.activeBottomSize) === v;
+        const on = draftSizes[kind] === v;
         return '<button type="button" class="size-chip" data-size-kind="' + kind + '" data-size-filter="' + v + '" aria-pressed="' + on + '">' + label + '</button>';
       };
+      const n = draftMatchCount();
       panel.innerHTML =
         '<div class="size-filter__group"><span class="size-filter__label">Bra size</span><div class="size-filter__opts">' +
           sizes.bra.map((v) => chip("bra", v, v)).join("") +
@@ -4017,17 +4041,27 @@
         '<div class="size-filter__group"><span class="size-filter__label">Thong / bottom size</span><div class="size-filter__opts">' +
           sizes.clothing.map((v) => chip("bottom", v, v)).join("") +
         '</div></div>' +
-        '<p class="size-filter__hint">Pick a bra size, a thong size, or both.</p>';
+        '<p class="size-filter__hint">Pick a bra size, a thong size, or both, then tap Apply.</p>' +
+        '<div class="size-filter__actions">' +
+          '<button type="button" class="size-filter__clearbtn" id="sizePanelClear">Clear sizes</button>' +
+          '<button type="button" class="size-filter__apply" id="sizeApplyBtn">Apply · ' + n + ' ' + (n === 1 ? "set" : "sets") + '</button>' +
+        '</div>';
       panel.querySelectorAll("[data-size-filter]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const key = btn.dataset.sizeKind === "bra" ? "activeBraSize" : "activeBottomSize";
-          state[key] = state[key] === btn.dataset.sizeFilter ? "All" : btn.dataset.sizeFilter;
+          const kind = btn.dataset.sizeKind;
+          draftSizes[kind] = draftSizes[kind] === btn.dataset.sizeFilter ? "All" : btn.dataset.sizeFilter;
+          draftSizes.dirty = true;
           renderSizeFilter();
-          renderProducts();
-          const again = panel.querySelector('[data-size-kind="' + btn.dataset.sizeKind + '"][data-size-filter="' + btn.dataset.sizeFilter + '"]');
+          const again = panel.querySelector('[data-size-kind="' + kind + '"][data-size-filter="' + btn.dataset.sizeFilter + '"]');
           if (again) again.focus({ preventScroll: true });
         });
       });
+      $("#sizePanelClear").addEventListener("click", () => {
+        draftSizes.bra = "All"; draftSizes.bottom = "All"; draftSizes.dirty = true;
+        renderSizeFilter();
+        $("#sizePanelClear").focus({ preventScroll: true });
+      });
+      $("#sizeApplyBtn").addEventListener("click", applySizeFilters);
       const parts = sizeFilterParts();
       const on = parts.length > 0;
       $("#sizeFilterToggle").classList.toggle("has-size", on);
@@ -4036,14 +4070,34 @@
       $("#sizeFilterClear").textContent = "Clear sizes";
       $("#sizeFilterClear").hidden = !on;
     }
+    function closeSizePanel(discard) {
+      const panel = $("#sizeFilterPanel");
+      panel.hidden = true;
+      $("#sizeFilterToggle").setAttribute("aria-expanded", "false");
+      if (discard) { syncDraftFromActive(); renderSizeFilter(); }
+    }
+    function applySizeFilters() {
+      state.activeBraSize = draftSizes.bra;
+      state.activeBottomSize = draftSizes.bottom;
+      draftSizes.dirty = false;
+      renderSizeFilter();
+      renderProducts();
+      closeSizePanel(false);
+      $("#sizeFilterToggle").focus({ preventScroll: true });
+      const top = $("#sizeFilter").getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.6) $("#sizeFilter").scrollIntoView({ block: "start", behavior: "instant" });
+    }
     function clearSizeFilters() {
       state.activeBraSize = "All";
       state.activeBottomSize = "All";
+      syncDraftFromActive();
       renderSizeFilter();
       renderProducts();
     }
 
     function renderProducts() {
+      const panel0 = $("#sizeFilterPanel");
+      if (panel0 && !panel0.hidden) { if (!draftSizes.dirty) syncDraftFromActive(); renderSizeFilter(); }
       const list = getFilteredProducts();
       const parts = sizeFilterParts();
       $("#resultCount").textContent = "Showing " + list.length + " " + (list.length === 1 ? "set" : "sets") + (parts.length ? " in " + parts.join(" + ") : "");
@@ -4054,7 +4108,7 @@
       const carousel = !(opts && opts.carousel === false);
       if (!list.length) {
         grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--ink-muted);"><div class="shop-empty"><p>No sets match these filters yet.</p><button type="button" class="shop-empty__btn" id="resetFiltersBtn">Reset filters</button></div>';
-        $("#resetFiltersBtn").addEventListener("click", () => { state.activeBraSize = "All"; state.activeBottomSize = "All"; selectShade("All"); renderSizeFilter(); });
+        $("#resetFiltersBtn").addEventListener("click", () => { state.activeBraSize = "All"; state.activeBottomSize = "All"; syncDraftFromActive(); selectShade("All"); renderSizeFilter(); });
         return;
       }
 
@@ -4946,8 +5000,19 @@
     $("#sizeFilterToggle").addEventListener("click", () => {
       const panel = $("#sizeFilterPanel");
       const open = panel.hidden;
-      panel.hidden = !open;
-      $("#sizeFilterToggle").setAttribute("aria-expanded", String(open));
+      if (open) {
+        syncDraftFromActive();
+        renderSizeFilter();
+        panel.hidden = false;
+        $("#sizeFilterToggle").setAttribute("aria-expanded", "true");
+      } else {
+        /* Closing without Apply discards unapplied choices. */
+        closeSizePanel(true);
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      const panel = $("#sizeFilterPanel");
+      if (e.key === "Escape" && panel && !panel.hidden) { closeSizePanel(true); $("#sizeFilterToggle").focus({ preventScroll: true }); }
     });
     $("#sizeFilterClear").addEventListener("click", clearSizeFilters);
     renderSizeFilter();

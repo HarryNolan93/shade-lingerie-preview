@@ -2910,7 +2910,117 @@
       :root[data-theme="dark"] .acct-segment__btn[aria-pressed="true"], :root:not([data-theme="light"]) .acct-segment__btn[aria-pressed="true"] { background: #F7F2EE; color: #140F12; }
       .acct-segment__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       @media (max-width: 360px) { .acct-segment__btn { font-size: 0.72rem; } }
-</style>
+
+      /* ===== v34 Sprint 1 ===== */
+      /* A7: colourful hero, CTAs above the fold on mobile */
+      @media (max-width: 899px) {
+        .hero__stage { aspect-ratio: auto; height: calc(100svh - 98px); min-height: 520px; max-height: 760px; background: #E9E4DF; }
+        .hero__img { left: 0; right: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 12%; -webkit-mask-image: none; mask-image: none; }
+        .hero__scrim { background:
+          linear-gradient(to top, rgba(22,13,19,0.92) 0%, rgba(22,13,19,0.84) 26%, rgba(22,13,19,0.55) 42%, rgba(22,13,19,0.12) 58%, rgba(22,13,19,0) 70%); }
+        .hero__copy { padding-bottom: var(--s-5); }
+      }
+      @media (max-width: 899px) and (max-height: 720px) {
+        .hero__title { font-size: 2.25rem; }
+        .hero__sub { margin-bottom: var(--s-3); }
+      }
+      @media (min-width: 900px) {
+        .hero__stage { background: #E6E1DC; }
+        .hero__img { aspect-ratio: 3703 / 4800; }
+        .hero__backdrop { filter: blur(34px) brightness(0.9) saturate(1.05); }
+      }
+      .pdp-gallery { position: relative; }
+      .model-badge { position: absolute; left: 10px; bottom: 10px; z-index: 3; padding: 0.28rem 0.6rem; border-radius: 999px; background: rgba(255,255,255,0.86); color: #1F131B; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1.3; pointer-events: none; backdrop-filter: blur(4px); }
+      :root[data-theme="dark"] .model-badge, :root:not([data-theme="light"]) .model-badge { background: rgba(20,15,18,0.78); color: #F7F2EE; }
+      /* A12: About Shade story visible on mobile */
+      @media (max-width: 899px) {
+        .story-band__stage { aspect-ratio: auto; min-height: 100vw; }
+        .story-band__content { position: relative; min-height: 118vw; align-items: flex-end; }
+        .story-band__body { display: block; font-size: 0.9375rem; line-height: 1.55; }
+        .story-band__img { object-fit: cover; object-position: 50% 20%; }
+      }
+      /* A11: sold-out sizes stay visible, muted and crossed out */
+      .qa__size.is-soldout, .qa__size.is-soldout[aria-pressed="true"] { color: #9A8F95; background: transparent; border-style: dashed; border-color: #CFC5BE; text-decoration: line-through; text-decoration-thickness: 1px; cursor: pointer; opacity: 0.85; }
+      :root[data-theme="dark"] .qa__size.is-soldout, :root:not([data-theme="light"]) .qa__size.is-soldout { color: #8E828A; border-color: rgba(255,245,240,0.22); background: transparent; }
+      .size-note { margin: 0 0 0.75rem; padding: 0.55rem 0.75rem; border-radius: 4px; background: rgba(154,19,74,0.07); border: 1px solid rgba(154,19,74,0.22); font-size: 0.8125rem; line-height: 1.45; color: var(--ink); }
+      .size-note button { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; text-decoration: underline; color: inherit; cursor: pointer; min-height: 24px; }
+      :root[data-theme="dark"] .size-note, :root:not([data-theme="light"]) .size-note { background: rgba(235,91,150,0.1); border-color: rgba(235,91,150,0.3); }
+      .qa__note.is-prompt { color: #9A134A; font-weight: 600; }
+      :root[data-theme="dark"] .qa__note.is-prompt, :root:not([data-theme="light"]) .qa__note.is-prompt { color: #F3A3C4; }
+      .qa-offer__stock { margin: 0.3rem 0 0; font-size: 0.75rem; color: #9A134A; }
+      :root[data-theme="dark"] .qa-offer__stock, :root:not([data-theme="light"]) .qa-offer__stock { color: #F3A3C4; }
+      /* A5 empty state */
+      .shop-empty { max-width: 460px; margin-inline: auto; }
+      .shop-empty__title { font-size: 1rem; font-weight: 600; color: var(--ink); line-height: 1.45; }
+      .shop-empty__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 0.4rem; }
+      .shop-empty__btn--ghost { background: transparent !important; color: var(--ink) !important; border-color: var(--ink) !important; }
+      .shop-empty__form { display: flex; gap: 0.4rem; justify-content: center; margin-top: 0.9rem; }
+      .shop-empty__form input { flex: 1 1 auto; min-width: 0; max-width: 240px; min-height: 44px; padding: 0 0.75rem; border: 1px solid var(--border-strong); border-radius: 3px; background: var(--surface, #fff); color: var(--ink); font: inherit; font-size: 0.875rem; }
+      .shop-empty__form[hidden], .shop-empty__done[hidden] { display: none !important; }
+      .shop-empty__done { margin-top: 0.8rem; font-size: 0.85rem; color: var(--ink); font-weight: 600; }
+      /* A1 Instagram community strip */
+      .ig-strip { padding: clamp(2.5rem, 6vw, 4.5rem) 0; background: var(--bg); }
+      .ig-strip__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+      .ig-strip__title { margin: 0.2rem 0 0; }
+      .ig-strip__meta { margin: 0.35rem 0 0; font-size: 0.9rem; color: var(--ink-muted); }
+      .ig-strip__follow { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; color: #fff; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; background: linear-gradient(45deg, #F09433 0%, #E6683C 25%, #DC2743 50%, #CC2366 75%, #BC1888 100%); }
+      .ig-strip__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .ig-strip__tile { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface, #eee); border-radius: 3px; }
+      .ig-strip__tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 400ms ease; }
+      .ig-strip__tile:hover img { transform: scale(1.03); }
+      .ig-strip__tile:focus-visible, .ig-strip__follow:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+      @media (min-width: 900px) { .ig-strip__grid { grid-template-columns: repeat(6, 1fr); gap: 10px; } }
+      /* A1 reviews */
+      .pdp-reviews { margin-top: 1.25rem; padding: 1rem; border: 1px solid var(--border); border-radius: 4px; }
+      .pdp-reviews__head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+      .pdp-reviews__title { margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--ink); }
+      .pdp-reviews__badge { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.15rem 0.5rem; white-space: nowrap; }
+      .pdp-reviews__empty { margin: 0.5rem 0 0.75rem; font-size: 0.85rem; line-height: 1.5; color: var(--ink-muted); }
+      .pdp-reviews__btn { min-height: 40px; padding: 0 0.9rem; border: 1px solid var(--ink); border-radius: 3px; background: transparent; color: var(--ink); font: inherit; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+      .pdp-reviews__note { margin: 0.6rem 0 0; font-size: 0.78rem; color: var(--ink-muted); }
+      /* A2 info drawer */
+      .info-drawer .drawer__body { padding: 1.25rem; }
+      .info-drawer h2 { margin: 0; }
+      .info-drawer h3 { font-size: 0.95rem; margin: 1.25rem 0 0.4rem; color: var(--ink); }
+      .info-drawer p, .info-drawer li { font-size: 0.9rem; line-height: 1.6; color: var(--ink); }
+      .info-drawer ul, .info-drawer ol { padding-left: 1.2rem; margin: 0.3rem 0 0.6rem; }
+      .info-drawer li { margin: 0.25rem 0; }
+      .info-drawer a { color: var(--ink); }
+      .info-drawer__nav { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+      .info-drawer__nav button { min-height: 36px; padding: 0 0.75rem; border-radius: 999px; border: 1px solid var(--border-strong); background: transparent; color: var(--ink); font: inherit; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+      .info-drawer__nav button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .info-drawer__table { width: 100%; border-collapse: collapse; margin: 0.4rem 0 0.6rem; font-size: 0.86rem; }
+      .info-drawer__table th, .info-drawer__table td { text-align: left; padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--ink); }
+      .footer__company { margin: 0.9rem 0 0; font-size: 0.8rem; line-height: 1.6; color: var(--ink-muted); }
+      .footer__company a { color: inherit; }
+      .footer__legal { display: inline-flex; gap: 0.9rem; flex-wrap: wrap; }
+      .footer__legal a, .footer__bottom button.footer__linkbtn { color: inherit; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: none; }
+      .footer__links button.footer__linkbtn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+      /* A10 gifting reassurance + gift note */
+      .gift-reassure { display: flex; align-items: center; gap: 0.45rem; margin: 0.55rem 0 0; font-size: 0.78rem; color: var(--ink-muted); }
+      .gift-note { margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--border); }
+      .gift-note__toggle { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 40px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: left; }
+      .gift-note__toggle span:last-child { margin-left: auto; }
+      .gift-note textarea { width: 100%; min-height: 76px; margin-top: 0.4rem; padding: 0.6rem 0.7rem; border: 1px solid var(--border-strong); border-radius: 3px; background: var(--surface, #fff); color: var(--ink); font: inherit; font-size: 0.875rem; resize: vertical; }
+      .gift-note__count { margin: 0.2rem 0 0; font-size: 0.72rem; color: var(--ink-muted); text-align: right; }
+      .co-giftnote { margin: 0.6rem 0 0; padding: 0.6rem 0.75rem; border: 1px dashed var(--border-strong); border-radius: 4px; font-size: 0.82rem; color: var(--ink); }
+      .bag-solo-note { margin: 0.5rem 0 0; font-size: 0.8rem; text-align: center; color: #9A134A; font-weight: 600; }
+      :root[data-theme="dark"] .bag-solo-note, :root:not([data-theme="light"]) .bag-solo-note { color: #F3A3C4; }
+      #checkoutDemoBtn[disabled], #checkoutDemoBtn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+      /* A6 account guest */
+      .acct-guest { margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--ink-muted); }
+      .acct-guest__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.75rem; }
+      .acct-guest__actions .btn { min-height: 42px; }
+      .acct-signin { margin-top: 0.9rem; padding: 0.9rem; border: 1px solid var(--border); border-radius: 4px; max-width: 420px; }
+      .acct-signin label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.3rem; }
+      .acct-signin__row { display: flex; gap: 0.4rem; }
+      .acct-signin input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 0 0.7rem; border: 1px solid var(--border-strong); border-radius: 3px; background: var(--surface, #fff); color: var(--ink); font: inherit; }
+      .acct-signin__msg { margin: 0.5rem 0 0; font-size: 0.82rem; color: var(--ink); }
+      .acct-orders-empty { margin-top: 1rem; padding: 1rem; border: 1px dashed var(--border-strong); border-radius: 4px; font-size: 0.88rem; line-height: 1.55; color: var(--ink-muted); }
+      .acct-address--empty { color: var(--ink-muted); font-size: 0.9rem; }
+      /* A12 top size filter */
+      .size-filter__sub { font-weight: 500; opacity: 0.75; }
+    </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -3016,7 +3126,15 @@
         <header class="acct__head">
           <span class="kicker">Your Shade</span>
           <h1 class="acct__title" id="accountTitle">My Account</h1>
-          <p class="acct__signed">Signed in as Sarah <span class="acct__demo">Preview mode</span></p>
+          <div class="acct-guest" id="acctGuest">
+            <p style="margin:0;">Save your sizes, keep your delivery address and follow restock alerts. Sign in to see your orders, or track an order below with your order number.</p>
+            <div class="acct-guest__actions"><button type="button" class="btn btn--primary" id="acctSignInBtn" aria-expanded="false" aria-controls="acctSignIn">Sign in</button><a class="acct-link" href="#shop-all">Continue shopping</a></div>
+            <form class="acct-signin" id="acctSignIn" hidden novalidate>
+              <label for="acctSignInEmail">Email address</label>
+              <div class="acct-signin__row"><input id="acctSignInEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" /><button type="submit" class="btn btn--primary">Email me a sign-in link</button></div>
+              <p class="acct-signin__msg" id="acctSignInMsg" role="status" hidden></p>
+            </form>
+          </div>
           <nav class="acct__tabs" aria-label="Account sections">
             <a href="#acctOrders" data-acct-jump="acctOrders">Track Orders</a>
             <a href="#acctSize" data-acct-jump="acctSize">My Size</a>
@@ -3030,58 +3148,15 @@
           <section class="acct-card acct-card--orders" id="acctOrders" aria-labelledby="acctOrdersTitle">
             <div class="acct-card__head">
               <h2 class="acct-card__title" id="acctOrdersTitle">Track Orders &amp; Returns</h2>
-              <span class="acct__demo">Sample orders</span>
             </div>
             <form class="acct-track" id="acctTrackForm" novalidate>
-              <div class="acct-track__field"><label for="acctOrderNo">Order number</label><input id="acctOrderNo" name="order" type="text" inputmode="text" autocomplete="off" placeholder="#SL-4821" /></div>
+              <div class="acct-track__field"><label for="acctOrderNo">Order number</label><input id="acctOrderNo" name="order" type="text" inputmode="text" autocomplete="off" placeholder="e.g. SL-1234" /></div>
               <div class="acct-track__field"><label for="acctOrderEmail">Email</label><input id="acctOrderEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
               <button type="submit" class="btn btn--primary acct-track__btn">Track</button>
             </form>
-            <p class="acct-track__msg" id="acctTrackMsg" role="status">Try the sample order #SL-4821 with any email.</p>
+            <p class="acct-track__msg" id="acctTrackMsg" role="status">Enter the order number from your confirmation email and the email you ordered with.</p>
 
-            <article class="order" id="acctOrderActive">
-              <div class="order__top">
-                <div>
-                  <p class="order__no">Order #SL-4821</p>
-                  <p class="order__date">Placed 18 Dec 2026 · Royal Mail Tracked 48</p>
-                </div>
-                <span class="order__status order__status--live">Out for delivery today</span>
-              </div>
-              <ol class="track" aria-label="Delivery progress">
-                <li class="track__step is-done"><span class="track__dot"></span><span>Order placed</span></li>
-                <li class="track__step is-done"><span class="track__dot"></span><span>Packed in London</span></li>
-                <li class="track__step is-done"><span class="track__dot"></span><span>With Royal Mail</span></li>
-                <li class="track__step is-current" aria-current="step"><span class="track__dot"></span><span>Out for delivery</span></li>
-              </ol>
-              <ul class="order__items">
-                <li><img src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="" loading="lazy" /><div><p class="order__item-name">Candy Blue Balcony Set</p><p class="order__item-meta">Bra 32DD · Thong M · Qty 1</p></div><span class="order__price">£40</span></li>
-                <li><img src="https://www.shadelingerie.com/cdn/shop/files/032DE3F7-CA72-4A64-B052-6B96D0A7EC72.jpg" alt="" loading="lazy" /><div><p class="order__item-name">Morning Mint Bra, Thong &amp; Scrunchie</p><p class="order__item-meta">Bra 32DD · Thong M · Qty 1</p></div><span class="order__price">£27.50</span></li>
-              </ul>
-              <dl class="order__meta">
-                <div><dt>Tracking</dt><dd>Royal Mail Tracked 48 · <a href="https://www.royalmail.com/track-your-item" target="_blank" rel="noopener noreferrer">RM4821 7730 6GB</a></dd></div>
-                <div><dt>Delivering to</dt><dd>Sarah N · 14 Example Road, London SW4</dd></div>
-              </dl>
-              <div class="order__actions">
-                <button type="button" class="btn btn--ghost acct-btn" data-acct-action="return">Start a 28-day return</button>
-                <button type="button" class="btn btn--ghost acct-btn" data-acct-action="again" data-pids="candy-blue-balcony,morning-mint-thong-set">Order again</button>
-              </div>
-              <p class="acct-note" data-acct-note hidden role="status"></p>
-            </article>
-
-            <div class="order order--past">
-              <div class="order__top">
-                <div>
-                  <p class="order__no">Order #SL-4309</p>
-                  <p class="order__date">Delivered 4 Nov 2026</p>
-                </div>
-                <span class="order__status">Delivered</span>
-              </div>
-              <div class="order__past-row">
-                <div class="order__thumbs"><img src="https://www.shadelingerie.com/cdn/shop/files/527FE11C-8D29-48A7-8467-BC8C843EF922.jpg" alt="Teddy Brown Bra, Thong &amp; Scrunchie" loading="lazy" /><img src="https://www.shadelingerie.com/cdn/shop/files/blackfront.jpg" alt="Lunar Black Plunge Bra &amp; Thong" loading="lazy" /></div>
-                <p class="order__item-meta">Teddy Brown Bra, Thong &amp; Scrunchie · Lunar Black Plunge Bra &amp; Thong</p>
-                <button type="button" class="acct-link" data-acct-action="again" data-pids="teddy-brown-thong-set,lunar-black-plunge">Buy again</button>
-              </div>
-            </div>
+            <div class="acct-orders-empty" id="acctOrdersEmpty">Your orders appear here once you are signed in. Tracking links are also sent by email as soon as your order is dispatched from London.</div>
           </section>
 
           <div class="acct__side">
@@ -3111,16 +3186,15 @@
             <section class="acct-card" id="acctAddress" aria-labelledby="acctAddressTitle">
               <div class="acct-card__head">
                 <h2 class="acct-card__title" id="acctAddressTitle">Saved Delivery Address</h2>
-                <span class="acct__demo">Sample data</span>
               </div>
               <div id="acctAddressView">
-                <p class="acct-address"><span class="acct-address__tag">Default</span><span id="acctAddressText">Sarah Nolan<br />14 Example Road<br />London SW4 7AA<br />United Kingdom</span></p>
-                <button type="button" class="acct-link" id="acctEditAddress">Edit address</button>
+                <p class="acct-address" id="acctAddressWrap"><span id="acctAddressText" class="acct-address--empty">No saved address yet. Add one to check out faster next time.</span></p>
+                <button type="button" class="acct-link" id="acctEditAddress">Add address</button>
               </div>
               <form id="acctAddressForm" class="acct-form" hidden novalidate>
-                <label>Full name<input name="name" type="text" autocomplete="name" value="Sarah Nolan" /></label>
-                <label>Address<input name="line1" type="text" autocomplete="address-line1" value="14 Example Road" /></label>
-                <div class="acct-form__row"><label>Town / city<input name="city" type="text" autocomplete="address-level2" value="London" /></label><label>Postcode<input name="postcode" type="text" autocomplete="postal-code" value="SW4 7AA" /></label></div>
+                <label>Full name<input name="name" type="text" autocomplete="name" value="" /></label>
+                <label>Address<input name="line1" type="text" autocomplete="address-line1" value="" /></label>
+                <div class="acct-form__row"><label>Town / city<input name="city" type="text" autocomplete="address-level2" value="" /></label><label>Postcode<input name="postcode" type="text" autocomplete="postal-code" value="" /></label></div>
                 <div class="acct-size__actions"><button type="submit" class="btn btn--primary">Save address</button><button type="button" class="acct-link" id="acctCancelAddress">Cancel</button></div>
               </form>
             </section>
@@ -3145,7 +3219,7 @@
           </div>
         </div>
 
-        <p class="acct__signout"><button type="button" class="acct-link" id="acctSignOut">Sign out</button> <span>· Need help? <a href="mailto:customerservice@shadelingerie.com">customerservice@shadelingerie.com</a></span></p>
+        <p class="acct__signout"><span>Need help? <a href="mailto:customerservice@shadelingerie.com">customerservice@shadelingerie.com</a></span></p>
       </div>
     </div>
 
@@ -3224,8 +3298,8 @@
     <div id="homeView">
     <section class="hero" aria-label="Introduction">
       <div class="hero__stage">
-        <img class="hero__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/IMG_2467.jpg" alt="Shade campaign backdrop" aria-hidden="true" />
-        <img class="hero__img" src="https://www.shadelingerie.com/cdn/shop/files/IMG_2467.jpg" alt="Model wearing a black lace Shade bra and thong, standing in a bright panelled room" width="2000" height="2665" />
+        <img class="hero__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="Shade campaign backdrop" aria-hidden="true" />
+        <img class="hero__img" src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="Model wearing the Candy Blue lace balcony bra and thong, full length against a bright white panelled wall" width="3703" height="4800" />
         <div class="hero__scrim" aria-hidden="true"></div>
         <div class="hero__content">
           <div class="hero__copy">
@@ -3311,6 +3385,31 @@
       </div>
     </section>
 
+    <!-- Instagram community strip: real Shade Lingerie photos -->
+    <section class="ig-strip" id="community" aria-labelledby="ig-heading">
+      <div class="container">
+        <div class="ig-strip__head">
+          <div>
+            <span class="kicker">Shade community</span>
+            <h2 class="section-title script-title ig-strip__title" id="ig-heading">As seen on Instagram</h2>
+            <p class="ig-strip__meta">@shadelingerie_ · 10.8K followers</p>
+          </div>
+          <a class="ig-strip__follow" href="https://www.instagram.com/shadelingerie_/" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="0.9" fill="currentColor"/></svg>
+            Follow @shadelingerie_
+          </a>
+        </div>
+        <div class="ig-strip__grid">
+          <a class="ig-strip__tile" href="https://www.instagram.com/shadelingerie_/" target="_blank" rel="noopener noreferrer"><img src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="Candy Blue Balcony Set" loading="lazy" /></a>
+          <a class="ig-strip__tile" href="https://www.instagram.com/shadelingerie_/" target="_blank" rel="noopener noreferrer"><img src="https://www.shadelingerie.com/cdn/shop/files/339EE8B9-0989-4BB9-84AE-1FA30823A60F.jpg" alt="Sugared Raspberry Balcony Set" loading="lazy" /></a>
+          <a class="ig-strip__tile" href="https://www.instagram.com/shadelingerie_/" target="_blank" rel="noopener noreferrer"><img src="https://www.shadelingerie.com/cdn/shop/files/032DE3F7-CA72-4A64-B052-6B96D0A7EC72.jpg" alt="Morning Mint Bra, Thong and Scrunchie" loading="lazy" /></a>
+          <a class="ig-strip__tile" href="https://www.instagram.com/shadelingerie_/" target="_blank" rel="noopener noreferrer"><img src="https://www.shadelingerie.com/cdn/shop/files/527FE11C-8D29-48A7-8467-BC8C843EF922.jpg" alt="Teddy Brown Bra, Thong and Scrunchie" loading="lazy" /></a>
+          <a class="ig-strip__tile" href="https://www.instagram.com/shadelingerie_/" target="_blank" rel="noopener noreferrer"><img src="https://www.shadelingerie.com/cdn/shop/files/image00019.jpg" alt="Dream Blue Cropped T-shirt, Thong and Scrunchie" loading="lazy" /></a>
+          <a class="ig-strip__tile" href="https://www.instagram.com/shadelingerie_/" target="_blank" rel="noopener noreferrer"><img src="https://www.shadelingerie.com/cdn/shop/files/B79ABE0D-84F9-4FD5-9B93-9FEA7C2F3598.jpg" alt="Morning Mint Bra, Boxer and Scrunchie" loading="lazy" /></a>
+        </div>
+      </div>
+    </section>
+
     <!-- Brand Story: full-bleed real photo with gradient into the quote -->
     <section class="story-band" id="story" aria-labelledby="story-heading">
       <div class="story-band__stage">
@@ -3366,6 +3465,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none"/></svg>
             <span>Follow @shadelingerie_</span>
           </a>
+          <p class="footer__company">Shade Lingerie · Designed in London · <a href="mailto:customerservice@shadelingerie.com">customerservice@shadelingerie.com</a></p>
           <p class="signoff footer__signoff">Shade x</p>
         </div>
 
@@ -3373,11 +3473,11 @@
           <h3 class="footer__heading">Shop</h3>
           <ul class="footer__links">
             <li><a href="#shop-all" data-shop-all>Shop All</a></li>
-            <li><a href="#shop" data-nav-col="Cupid's Muse">Cupid's Muse</a></li>
-            <li><a href="#shop" data-nav-col="Signature">Signature</a></li>
-            <li><a href="#shop" data-nav-col="Forever Summer">Forever Summer</a></li>
-            <li><a href="#shop" data-nav-col="Sunday Selection">Sunday Selection</a></li>
-            <li><a href="#shop" data-nav-col="All Hours">All Hours</a></li>
+            <li><a href="#shop-all" data-footer-col="Cupid's Muse">Cupid's Muse</a></li>
+            <li><a href="#shop-all" data-footer-col="Signature">Signature</a></li>
+            <li><a href="#shop-all" data-footer-col="Forever Summer">Forever Summer</a></li>
+            <li><a href="#shop-all" data-footer-col="Sunday Selection">Sunday Selection</a></li>
+            <li><a href="#shop-all" data-footer-col="All Hours">All Hours</a></li>
             <li><a href="#collection/most-loved" data-nav-col="Most Loved">Most Loved</a></li>
           </ul>
         </div>
@@ -3389,9 +3489,10 @@
             <li><a href="#account/orders" data-account-link>Track an Order</a></li>
             <li><a href="#story">About Shade</a></li>
             <li><a href="#gifting">Luxury Gift Box</a></li>
-            <li><a href="#shop-all">UK Delivery (3–5 days, free over £50)</a></li>
-            <li><a href="#shop-all">Express UK Delivery (1–2 days, £6)</a></li>
-            <li><a href="#shop-all">28-Day Returns from Dispatch</a></li>
+            <li><button type="button" class="footer__linkbtn" data-info="delivery">UK &amp; Ireland Delivery (3-5 days, free over £50)</button></li>
+            <li><button type="button" class="footer__linkbtn" data-info="express">Express UK &amp; Ireland Delivery (1-2 days, £5.95)</button></li>
+            <li><button type="button" class="footer__linkbtn" data-info="returns">28-Day Returns: First Return Free</button></li>
+            <li><button type="button" class="footer__linkbtn" data-info="contact">Contact &amp; Company Info</button></li>
             <li class="footer__contact"><span class="footer__contact-label">Email us</span><a class="footer__email" href="mailto:customerservice@shadelingerie.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>customerservice@shadelingerie.com</span></a></li>
           </ul>
         </div>
@@ -3409,6 +3510,7 @@
 
       <div class="footer__bottom">
         <span>© 2026 Shade Lingerie. Designed in London.</span>
+        <span class="footer__legal"><button type="button" class="footer__linkbtn" data-info="privacy">Privacy Policy</button><button type="button" class="footer__linkbtn" data-info="terms">Terms &amp; Conditions</button></span>
         <div class="payment-pills" aria-label="Accepted payment methods">
           <span>Visa</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>Google Pay</span><span>PayPal</span><span>Klarna</span><span>Shop Pay</span>
         </div>
@@ -3478,6 +3580,15 @@
         </div>
         <button type="button" class="gift-toggle" id="giftToggleBtn" aria-pressed="false">Add</button>
       </div>
+
+      <div class="gift-note" id="giftNote" hidden>
+        <button type="button" class="gift-note__toggle" id="giftNoteToggle" aria-expanded="false" aria-controls="giftNoteBody"><span aria-hidden="true">&#9993;</span><span id="giftNoteLabel">Add a free gift note</span><span class="gift-note__chev" aria-hidden="true">+</span></button>
+        <div id="giftNoteBody" hidden>
+          <label class="sr-only" for="giftNoteText" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Gift note</label>
+          <textarea id="giftNoteText" maxlength="200" placeholder="Write a short message to go with the gift"></textarea>
+          <p class="gift-note__count"><span id="giftNoteCount">0</span>/200 · Free, printed on a plain card</p>
+        </div>
+      </div>
     </div>
 
     <div class="drawer__foot" id="bagTray">
@@ -3489,8 +3600,10 @@
       <div class="express" id="bagExpress"><p class="express__label">Express checkout</p><div class="express__btns"><button type="button" class="express__btn express__btn--apple" data-express="Apple Pay" aria-label="Pay with Apple Pay"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M16.37 12.63c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.69zM14.1 5.9c.63-.77 1.06-1.83.94-2.9-.91.04-2.01.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.02.08-2.06-.52 2.69-1.27z"/></svg><span>Pay</span></button><button type="button" class="express__btn express__btn--google" data-express="Google Pay" aria-label="Pay with Google Pay"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.23c0-.7-.06-1.37-.18-2.02H12v3.82h5.38a4.6 4.6 0 0 1-2 3.02v2.5h3.23c1.89-1.74 2.99-4.3 2.99-7.32z"/><path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.61-2.43l-3.23-2.5c-.9.6-2.04.95-3.38.95-2.6 0-4.8-1.76-5.59-4.12H3.08v2.59A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.41 13.9a6 6 0 0 1 0-3.8V7.51H3.08a10 10 0 0 0 0 8.98l3.33-2.59z"/><path fill="#EA4335" d="M12 5.98c1.47 0 2.79.5 3.83 1.5l2.86-2.86A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.92 5.51l3.33 2.59C7.2 7.74 9.4 5.98 12 5.98z"/></svg><span>Pay</span></button></div><p class="express__note" data-express-note hidden></p><div class="express__divider"><span>or pay with card</span></div></div>
       <button type="button" class="btn btn--primary" id="checkoutDemoBtn" style="width:100%;" data-ink>Checkout</button>
       <div class="trust-row trust-row--compact" id="bagTrust">
-        <p><span id="bagShipLine">UK Standard £3.00</span> · 3-5 days · Free over £50 · 28-day returns</p>
+        <p><span id="bagShipLine">UK &amp; Ireland Standard £2.95</span> · 3-5 days · Free over £50 · First return free</p>
+        <p class="gift-reassure" id="bagReassure">Discreet plain packaging · Free first return within 28 days</p>
       </div>
+      <p class="bag-solo-note" id="bagSoloNote" role="status" hidden>Add a lingerie set to include the £2 gift box</p>
     </div>
     <button type="button" class="tray-peek" id="trayPeek" tabindex="-1" aria-hidden="true"><span id="trayPeekText">Subtotal</span><span class="tray-peek__cta">Checkout &#8593;</span></button>
   </aside>
@@ -3507,6 +3620,7 @@
             <div class="pdp-track" id="pdpTrack" tabindex="0" role="group" aria-label="Product photos, swipe to see more"></div>
             <button type="button" class="pdp-arrow pdp-arrow--prev" id="pdpPrev" aria-label="Previous photo">&#8249;</button>
             <button type="button" class="pdp-arrow pdp-arrow--next" id="pdpNext" aria-label="Next photo">&#8250;</button>
+            <span class="model-badge" id="pdpModelBadge">Model size confirmed at launch</span>
           </div>
           <div class="pdp-thumbs" id="pdpThumbs"></div>
         </div>
@@ -3524,9 +3638,21 @@
           <div class="pdp-picker" id="pdpPicker"></div>
 
           <button type="button" class="btn btn--primary" id="pdpAddBtn" style="width:100%;">Add to Bag</button>
-          <p class="pdp-delivery">UK Standard £3.00 (3-5 days) · Express £6.00 · Free over £50</p>
+          <p class="pdp-delivery">UK &amp; Ireland Standard £2.95 (3-5 days) · Express £5.95 · Free over £50 · International £6.95</p>
 
           <p id="pdpDesc" style="font-size:0.875rem;color:var(--ink-muted);line-height:1.6;"></p>
+
+          <section class="pdp-reviews" id="pdpReviews" aria-labelledby="pdpReviewsTitle" data-reviews-app="shopify">
+            <div class="pdp-reviews__head">
+              <h3 class="pdp-reviews__title" id="pdpReviewsTitle">Verified customer reviews</h3>
+              <span class="pdp-reviews__badge">Verified buyers only</span>
+            </div>
+            <div class="pdp-reviews__widget" id="pdpReviewsWidget">
+              <p class="pdp-reviews__empty">No reviews yet. Be the first to review this set. Only customers who bought it can leave a verified review.</p>
+              <button type="button" class="pdp-reviews__btn" id="pdpReviewBtn">Be the first to review</button>
+              <p class="pdp-reviews__note" id="pdpReviewNote" role="status" hidden></p>
+            </div>
+          </section>
 
           <div class="accordion pdp-acc">
             <button type="button" class="accordion__trigger" id="shipAccBtn" aria-expanded="false" aria-controls="shipAccPanel">
@@ -3534,9 +3660,9 @@
               <span class="acc-icon" aria-hidden="true">+</span>
             </button>
             <div class="accordion__panel" id="shipAccPanel" hidden>
-              <p><strong>UK Standard:</strong> £3.00, 3 to 5 days. Free on orders over £50.</p>
-              <p style="margin-top:0.4rem;"><strong>UK Express:</strong> £6.00, 1 to 2 days. Order before 1pm for same-day dispatch.</p>
-              <p style="margin-top:0.4rem;">Tracked dispatch across the UK. International rates are shown at checkout.</p>
+              <p><strong>UK &amp; Ireland Standard:</strong> £2.95, 3 to 5 working days. Free on orders over £50. Includes Northern Ireland and the Scottish Highlands &amp; Islands.</p>
+              <p style="margin-top:0.4rem;"><strong>UK &amp; Ireland Express:</strong> £5.95, 1 to 2 working days. Order before 1pm for same-day dispatch.</p>
+              <p style="margin-top:0.4rem;"><strong>International:</strong> £6.95, tracked dispatch everywhere else.</p>
             </div>
             <button type="button" class="accordion__trigger" id="sizeAccBtn" aria-expanded="false" aria-controls="sizeAccPanel">
               <span>Size &amp; Measuring Guide</span>
@@ -3576,7 +3702,7 @@
               <span class="acc-icon" aria-hidden="true">+</span>
             </button>
             <div class="accordion__panel" id="returnsAccPanel" hidden>
-              <p><strong>28-day returns:</strong> unworn items with all tags and labels attached can be returned within 28 days of dispatch.</p>
+              <p><strong>28-day returns:</strong> your first return is free within 28 days of dispatch, for unworn items with all tags and labels attached and the hygiene seal intact. A second return is £2.95 to cover postage.</p>
               <p style="margin-top:0.4rem;">Use a tracked return and keep your proof of postage. Refunds are processed within 3 days of your parcel arriving back, and can take up to 10 days to show on your payment method.</p>
             </div>
           </div>
@@ -3584,6 +3710,17 @@
       </div>
     </div>
   </div>
+
+  <!-- Info drawer: delivery, returns, privacy, terms, contact -->
+  <aside class="drawer drawer--right info-drawer" id="infoDrawer" role="dialog" aria-modal="true" aria-labelledby="infoTitle" aria-hidden="true">
+    <div class="drawer__head">
+      <h2 class="drawer__title" id="infoTitle">Information</h2>
+      <button class="icon-btn" id="closeInfoBtn" aria-label="Close information">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer__body" id="infoBody"></div>
+  </aside>
 
   <!-- Polite Notification Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -3647,8 +3784,8 @@
         collection: "Cupid's Muse",
         shade: "Candy Blue",
         dot: "#2146A8",
-        price: 30,
-        compare: 45,
+        price: 34.5,
+        compare: 52,
         imgs: [
           "https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg",
           "https://www.shadelingerie.com/cdn/shop/files/EB82BA45-3BE3-438E-83FE-BF91EBD686A0.jpg",
@@ -3662,8 +3799,8 @@
         collection: "Cupid's Muse",
         shade: "Candy Pink",
         dot: "#E0218A",
-        price: 30,
-        compare: 45,
+        price: 34.5,
+        compare: 52,
         imgs: [
           "https://www.shadelingerie.com/cdn/shop/files/339EE8B9-0989-4BB9-84AE-1FA30823A60F.jpg",
           "https://www.shadelingerie.com/cdn/shop/files/6AC08016-D2AB-496F-87E8-AC7DCEC983C8.jpg",
@@ -3677,8 +3814,8 @@
         collection: "Signature",
         shade: "Dream Blue",
         dot: "#8FB4E3",
-        price: 25,
-        compare: 40,
+        price: 29,
+        compare: 46,
         imgs: [
           "https://www.shadelingerie.com/cdn/shop/files/bluefront.jpg",
           "https://www.shadelingerie.com/cdn/shop/files/blueback.jpg"
@@ -3690,9 +3827,10 @@
         title: "Petal Pink Balcony Bra & Thong",
         collection: "Signature",
         shade: "Candy Pink",
+        shadeLabel: "Petal Pink",
         dot: "#E0218A",
-        price: 25,
-        compare: 40,
+        price: 29,
+        compare: 46,
         imgs: [
           "https://www.shadelingerie.com/cdn/shop/files/pinkfront.jpg",
           "https://www.shadelingerie.com/cdn/shop/files/pink_back.jpg"
@@ -3705,8 +3843,8 @@
         collection: "Signature",
         shade: "Sorbet Yellow",
         dot: "#F4E3A1",
-        price: 25,
-        compare: 40,
+        price: 29,
+        compare: 46,
         imgs: [
           "https://www.shadelingerie.com/cdn/shop/files/yellowfront.jpg",
           "https://www.shadelingerie.com/cdn/shop/files/Facetune_30-06-2024-16-05-02.jpg"
@@ -3719,8 +3857,8 @@
         collection: "Forever Summer",
         shade: "Electric Lime",
         dot: "#A9DC8C",
-        price: 25,
-        compare: 40,
+        price: 29,
+        compare: 46,
         imgs: [
           "https://www.shadelingerie.com/cdn/shop/files/greenfront.jpg",
           "https://www.shadelingerie.com/cdn/shop/files/green_back.jpg"
@@ -3733,8 +3871,8 @@
         collection: "Forever Summer",
         shade: "Crushed Coral",
         dot: "#F08A78",
-        price: 25,
-        compare: 40,
+        price: 29,
+        compare: 46,
         imgs: [
           "https://www.shadelingerie.com/cdn/shop/files/Coralfront.jpg",
           "https://www.shadelingerie.com/cdn/shop/files/coralback.jpg"
@@ -3747,8 +3885,8 @@
         collection: "Forever Summer",
         shade: "Lilac",
         dot: "#B39DDB",
-        price: 27.5,
-        compare: 40,
+        price: 31.5,
+        compare: 46,
         imgs: [
           "https://www.shadelingerie.com/cdn/shop/files/purplefront.jpg",
           "https://www.shadelingerie.com/cdn/shop/files/purple_back.jpg"
@@ -3761,8 +3899,8 @@
         collection: "Sunday Selection",
         shade: "Morning Mint",
         dot: "#9FDBC8",
-        price: 27.5,
-        compare: 40,
+        price: 31.5,
+        compare: 46,
         imgs: [
           "https://www.shadelingerie.com/cdn/shop/files/032DE3F7-CA72-4A64-B052-6B96D0A7EC72.jpg",
           "https://www.shadelingerie.com/cdn/shop/files/212F84B8-342A-4E65-8229-DFDE40EE8C16.jpg"
@@ -3775,8 +3913,8 @@
         collection: "Sunday Selection",
         shade: "Teddy Brown",
         dot: "#4F301E",
-        price: 30,
-        compare: 40,
+        price: 34.5,
+        compare: 46,
         imgs: [
           "https://www.shadelingerie.com/cdn/shop/files/527FE11C-8D29-48A7-8467-BC8C843EF922.jpg",
           "https://www.shadelingerie.com/cdn/shop/files/74413BEA-463E-427A-9F83-4D04DE9ABD9B.jpg"
@@ -3789,8 +3927,8 @@
         collection: "Sunday Selection",
         shade: "Morning Mint",
         dot: "#9FDBC8",
-        price: 30,
-        compare: 40,
+        price: 34.5,
+        compare: 46,
         imgs: [
           "https://www.shadelingerie.com/cdn/shop/files/B79ABE0D-84F9-4FD5-9B93-9FEA7C2F3598.jpg",
           "https://www.shadelingerie.com/cdn/shop/files/F6CA28E2-6C00-4172-9682-0C6684B31376.jpg"
@@ -3803,8 +3941,8 @@
         collection: "All Hours",
         shade: "Dream Blue",
         dot: "#8FB4E3",
-        price: 35,
-        compare: 50,
+        price: 40.5,
+        compare: 57.5,
         imgs: [
           "https://www.shadelingerie.com/cdn/shop/files/image00019.jpg",
           "https://www.shadelingerie.com/cdn/shop/files/image00008.jpg",
@@ -3819,8 +3957,8 @@
         collection: "All Hours",
         shade: "Classic Black",
         dot: "#141414",
-        price: 35,
-        compare: 50,
+        price: 40.5,
+        compare: 57.5,
         imgs: [
           "https://www.shadelingerie.com/cdn/shop/files/image00023.jpg",
           "https://www.shadelingerie.com/cdn/shop/files/image00022.jpg",
@@ -3835,8 +3973,8 @@
         collection: "All Hours",
         shade: "Dream Blue",
         dot: "#8FB4E3",
-        price: 35,
-        compare: 50,
+        price: 40.5,
+        compare: 57.5,
         imgs: [
           "https://www.shadelingerie.com/cdn/shop/files/image00017.jpg",
           "https://www.shadelingerie.com/cdn/shop/files/image00006.jpg",
@@ -3851,8 +3989,8 @@
         collection: "All Hours",
         shade: "Classic Black",
         dot: "#141414",
-        price: 35,
-        compare: 50,
+        price: 40.5,
+        compare: 57.5,
         imgs: [
           "https://www.shadelingerie.com/cdn/shop/files/image00025.jpg",
           "https://www.shadelingerie.com/cdn/shop/files/image00024.jpg",
@@ -3867,8 +4005,8 @@
         collection: "Forever Summer",
         shade: "Classic Black",
         dot: "#141414",
-        price: 25,
-        compare: 40,
+        price: 29,
+        compare: 46,
         imgs: [
           "https://www.shadelingerie.com/cdn/shop/files/blackfront.jpg",
           "https://www.shadelingerie.com/cdn/shop/files/blackback.jpg"
@@ -3886,6 +4024,7 @@
       activeCollection: "All",
       activeBraSize: "All",
       activeBottomSize: "All",
+      activeTopSize: "All",
       bag: [],
       giftBox: false,
       pdpProduct: null,
@@ -4175,7 +4314,7 @@
       return PRODUCTS.filter((p) => {
         if (state.activeShade !== "All" && p.shade !== state.activeShade) return false;
         if (state.activeCollection !== "All" && p.collection !== state.activeCollection) return false;
-        if (!productMatchesSizes(p.id, state.activeBraSize, state.activeBottomSize)) return false;
+        if (!productMatchesSizes(p.id, state.activeBraSize, state.activeBottomSize, state.activeTopSize)) return false;
         if (profileFiltersGrid("shop") && !profileMatches(p.id)) return false;
         return true;
       });
@@ -4290,7 +4429,18 @@
       };
     }
     function hasBraGroup(pid) { return /bra size/i.test(sizeOptions(pid)[0][0]); }
-    function productMatchesSizes(pid, bra, bottom) {
+    function isLoungeTop(pid) { return /^(top|vest) size/i.test(sizeOptions(pid)[0][0]); }
+    function productMatchesSizes(pid, bra, bottom, top) {
+      const tp = top && top !== "All";
+      if (tp) {
+        if (!isLoungeTop(pid)) return false;
+        const o0 = sizeOptions(pid);
+        if (!o0[0][1].some((v) => v[0] === top)) return false;
+        if (!(bottom && bottom !== "All")) { if (!valueAvailable(pid, 0, top, [null, null])) return false; }
+        else if (!(o0[1][1].some((v) => v[0] === bottom) && comboAvailable(pid, top, bottom))) return false;
+        if (bra && bra !== "All") return false;
+        return true;
+      }
       const b = bra && bra !== "All", t = bottom && bottom !== "All";
       const o = sizeOptions(pid);
       if (b) {
@@ -4305,17 +4455,18 @@
     function sizeFilterParts() {
       const parts = [];
       if (state.activeBraSize !== "All") parts.push(state.activeBraSize);
+      if (state.activeTopSize && state.activeTopSize !== "All") parts.push("Top " + state.activeTopSize);
       if (state.activeBottomSize !== "All") parts.push(state.activeBottomSize);
       return parts;
     }
     /* Draft size choices while the panel is open; Apply commits them. */
-    const draftSizes = { bra: "All", bottom: "All", dirty: false };
-    function syncDraftFromActive() { draftSizes.bra = state.activeBraSize; draftSizes.bottom = state.activeBottomSize; draftSizes.dirty = false; }
+    const draftSizes = { bra: "All", bottom: "All", top: "All", dirty: false };
+    function syncDraftFromActive() { draftSizes.bra = state.activeBraSize; draftSizes.bottom = state.activeBottomSize; draftSizes.top = state.activeTopSize || "All"; draftSizes.dirty = false; }
     function draftMatchCount() {
       return PRODUCTS.filter((p) => {
         if (state.activeShade !== "All" && p.shade !== state.activeShade) return false;
         if (state.activeCollection !== "All" && p.collection !== state.activeCollection) return false;
-        return productMatchesSizes(p.id, draftSizes.bra, draftSizes.bottom);
+        return productMatchesSizes(p.id, draftSizes.bra, draftSizes.bottom, draftSizes.top);
       }).length;
     }
     function renderSizeFilter() {
@@ -4334,6 +4485,9 @@
         '<div class="size-filter__group"><span class="size-filter__label">Thong / bottom size</span><div class="size-filter__opts">' +
           sizes.clothing.map((v) => chip("bottom", v, v)).join("") +
         '</div></div>' +
+        '<div class="size-filter__group" id="sizeFilterTopGroup"><span class="size-filter__label">Top size <span class="size-filter__sub">(All Hours loungewear)</span></span><div class="size-filter__opts">' +
+          ["XS", "S", "M", "L", "XL"].map((v) => chip("top", v, v)).join("") +
+        '</div></div>' +
         '<p class="size-filter__hint">Pick a bra size, a thong size, or both, then tap Apply.</p>' +
         '<div class="size-filter__actions">' +
           '<button type="button" class="size-filter__clearbtn" id="sizePanelClear">Clear sizes</button>' +
@@ -4343,6 +4497,8 @@
         btn.addEventListener("click", () => {
           const kind = btn.dataset.sizeKind;
           draftSizes[kind] = draftSizes[kind] === btn.dataset.sizeFilter ? "All" : btn.dataset.sizeFilter;
+          if (kind === "top" && draftSizes.top !== "All") draftSizes.bra = "All";
+          if (kind === "bra" && draftSizes.bra !== "All") draftSizes.top = "All";
           draftSizes.dirty = true;
           renderSizeFilter();
           const again = panel.querySelector('[data-size-kind="' + kind + '"][data-size-filter="' + btn.dataset.sizeFilter + '"]');
@@ -4350,7 +4506,7 @@
         });
       });
       $("#sizePanelClear").addEventListener("click", () => {
-        draftSizes.bra = "All"; draftSizes.bottom = "All"; draftSizes.dirty = true;
+        draftSizes.bra = "All"; draftSizes.bottom = "All"; draftSizes.top = "All"; draftSizes.dirty = true;
         renderSizeFilter();
         $("#sizePanelClear").focus({ preventScroll: true });
       });
@@ -4372,7 +4528,8 @@
     function applySizeFilters() {
       state.activeBraSize = draftSizes.bra;
       state.activeBottomSize = draftSizes.bottom;
-      profileManualOverride = state.activeBraSize !== "All" || state.activeBottomSize !== "All";
+      state.activeTopSize = draftSizes.top || "All";
+      profileManualOverride = state.activeBraSize !== "All" || state.activeBottomSize !== "All" || state.activeTopSize !== "All";
       draftSizes.dirty = false;
       renderSizeFilter();
       renderProducts();
@@ -4384,6 +4541,7 @@
     function clearSizeFilters() {
       state.activeBraSize = "All";
       state.activeBottomSize = "All";
+      state.activeTopSize = "All";
       profileManualOverride = false;
       syncDraftFromActive();
       renderSizeFilter();
@@ -4400,11 +4558,122 @@
       renderSizeBanners();
     }
 
+    /* ===== A5: empty states that never dead-end ===== */
+    function gridContext(grid) {
+      if (grid && grid.id === "collectionPageGrid") {
+        const m = location.hash.match(/^#collection\/([a-z-]+)/);
+        return { where: "collection", collection: m ? slugToCollection(m[1]) : null };
+      }
+      return { where: "shop", collection: state.activeCollection !== "All" ? state.activeCollection : null, shade: state.activeShade !== "All" ? state.activeShade : null };
+    }
+    function effectiveSize(where) {
+      if (where === "shop" && (state.activeBraSize !== "All" || state.activeBottomSize !== "All")) return { bra: state.activeBraSize !== "All" ? state.activeBraSize : "", bottom: state.activeBottomSize !== "All" ? state.activeBottomSize : "" };
+      if (profileFiltersGrid(where)) return { bra: profile.bra || "", bottom: profile.bottom || "" };
+      return null;
+    }
+    function sizeText(sz) { return [sz.bra, sz.bottom].filter(Boolean).join(" + "); }
+    function emptyStateHTML(grid) {
+      const ctx = gridContext(grid);
+      const sz = effectiveSize(ctx.where);
+      let title = "No sets match these filters yet.";
+      let extra = "";
+      if (sz) {
+        const st = sizeText(sz);
+        const inSize = PRODUCTS.filter((p) => productMatchesSizes(p.id, sz.bra || "All", sz.bottom || "All"));
+        const scopeName = ctx.shade || ctx.collection;
+        if (scopeName) {
+          const others = inSize.filter((p) => ctx.shade ? p.shade !== ctx.shade : p.collection !== ctx.collection);
+          const scopeWord = ctx.shade ? "in other shades" : "in other collections";
+          const noun = ctx.shade ? ctx.shade + " sets" : ctx.collection + " sets";
+          if (others.length) {
+            title = "No " + noun + " in " + st + ", but " + others.length + (others.length === 1 ? " set is" : " sets are") + " in stock in " + st + " " + scopeWord + ".";
+            extra = '<button type="button" class="shop-empty__btn" data-empty-show="1" data-empty-scope="' + (ctx.shade ? "shade" : "collection") + '">Show ' + others.length + (others.length === 1 ? " set" : " sets") + " in " + st + "</button>";
+          } else if (!inSize.length) {
+            title = "No sets are in stock in " + st + " right now.";
+          } else {
+            title = "No " + noun + " in " + st + " right now.";
+          }
+        } else if (!inSize.length) {
+          title = "No sets are in stock in " + st + " right now.";
+        }
+        if (sz) extra += '<button type="button" class="shop-empty__btn shop-empty__btn--ghost" data-empty-restock>Get restock alerts</button>';
+      }
+      return '<div class="shop-empty" data-empty-where="' + ctx.where + '"><p class="shop-empty__title">' + title + '</p>' +
+        '<div class="shop-empty__actions">' + extra + '<button type="button" class="shop-empty__btn' + (extra ? ' shop-empty__btn--ghost' : '') + '" data-reset-filters>Reset filters</button></div>' +
+        '<form class="shop-empty__form" data-empty-form hidden novalidate><label class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Email or phone</label><input type="text" inputmode="email" autocomplete="email" placeholder="Email or phone" /><button type="submit" class="shop-empty__btn">Notify me</button></form>' +
+        '<p class="shop-empty__done" data-empty-done role="status" hidden></p></div>';
+    }
+    function resetAllFilters(where) {
+      state.activeShade = "All";
+      state.activeCollection = "All";
+      state.activeBraSize = "All";
+      state.activeBottomSize = "All";
+      state.activeTopSize = "All";
+      profileManualOverride = false;
+      profileShowAll = true; // temporarily lift the saved-size filter so every set shows
+      syncDraftFromActive();
+      const qn = $("#shadeQuoteName"); if (qn) { qn.textContent = ""; qn.hidden = true; }
+      const ql = $("#shadeQuoteLine"); if (ql) ql.textContent = "From bold brights to dreamy pastels. Tap a shade to filter the edit.";
+      renderSwatches();
+      renderCollectionPills();
+      renderCollectionIntro();
+      updateShadeAccent();
+      renderSizeFilter();
+      renderProducts();
+      const m = location.hash.match(/^#collection\/([a-z-]+)/);
+      if (m && !$("#collectionPage").hidden) { const n = slugToCollection(m[1]); if (n) renderCollectionPage(n); }
+      renderSizeBanners();
+    }
+    function bindEmptyState(grid) {
+      const box = grid.querySelector(".shop-empty");
+      if (!box) return;
+      const where = box.dataset.emptyWhere;
+      box.querySelector("[data-reset-filters]").addEventListener("click", () => resetAllFilters(where));
+      const show = box.querySelector("[data-empty-show]");
+      if (show) show.addEventListener("click", () => {
+        const sz = effectiveSize(where);
+        if (where === "shop") {
+          state.activeShade = "All"; state.activeCollection = "All";
+          if (sz && (state.activeBraSize !== "All" || state.activeBottomSize !== "All") === false) {
+            // size came from the saved profile: show all shades, keep the saved-size filter on
+            profileShowAll = false;
+          }
+          renderSwatches(); renderCollectionPills(); renderCollectionIntro(); renderProducts();
+          const qn = $("#shadeQuoteName"); if (qn) { qn.textContent = ""; qn.hidden = true; }
+          scrollToEl($("#shop"));
+        } else {
+          if (sz) {
+            // carry the size into Shop All as an explicit size filter
+            state.activeBraSize = sz.bra || "All"; state.activeBottomSize = sz.bottom || "All";
+            profileManualOverride = true;
+          }
+          state.activeShade = "All"; state.activeCollection = "All";
+          syncDraftFromActive();
+          location.hash = "#shop-all";
+        }
+      });
+      const rb = box.querySelector("[data-empty-restock]");
+      if (rb) rb.addEventListener("click", () => { const f = box.querySelector("[data-empty-form]"); f.hidden = !f.hidden; if (!f.hidden) f.querySelector("input").focus(); });
+      const form = box.querySelector("[data-empty-form]");
+      if (form) form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const v = form.querySelector("input").value.trim();
+        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || /^\+?[\d\s]{9,15}$/.test(v);
+        const done = box.querySelector("[data-empty-done]");
+        if (!ok) { done.hidden = false; done.textContent = "Enter an email address or phone number."; return; }
+        const sz = effectiveSize(where);
+        const ctx = gridContext(grid);
+        restockAlerts.push({ pid: "", title: (ctx.shade || ctx.collection || "Any shade"), group: "Size", size: sz ? sizeText(sz) : "" });
+        try { sessionStorage.setItem("shade_restock_alerts", JSON.stringify(restockAlerts)); } catch (x) {}
+        form.hidden = true; done.hidden = false;
+        done.textContent = "You're on the restock list" + (sz ? " for " + sizeText(sz) : "") + ". We'll let you know when it's back.";
+      });
+    }
     function fillGrid(grid, list, opts) {
       const carousel = !(opts && opts.carousel === false);
       if (!list.length) {
-        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--ink-muted);"><div class="shop-empty"><p>No sets match these filters yet.</p><button type="button" class="shop-empty__btn" id="resetFiltersBtn">Reset filters</button></div>';
-        $("#resetFiltersBtn").addEventListener("click", () => { state.activeBraSize = "All"; state.activeBottomSize = "All"; syncDraftFromActive(); selectShade("All"); renderSizeFilter(); });
+        grid.innerHTML = emptyStateHTML(grid);
+        bindEmptyState(grid);
         return;
       }
 
@@ -4452,6 +4721,7 @@
 
     function closeAllOverlays() {
       $("#backdrop").classList.remove("is-open");
+      const inf = $("#infoDrawer"); if (inf) { inf.classList.remove("is-open"); inf.setAttribute("aria-hidden", "true"); }
       $("#mobileNavDrawer").classList.remove("is-open");
       $("#mobileNavDrawer").setAttribute("aria-hidden", "true");
       $("#openMenuBtn").setAttribute("aria-expanded", "false");
@@ -4499,6 +4769,36 @@
       }
       return null;
     }
+    /* A4: the shopper's chosen size = active Shop All size filter, otherwise the saved My Account size. */
+    function preferredSizes() {
+      if (state.activeBraSize !== "All" || state.activeBottomSize !== "All" || (state.activeTopSize && state.activeTopSize !== "All")) return { bra: state.activeBraSize !== "All" ? state.activeBraSize : "", top: state.activeTopSize && state.activeTopSize !== "All" ? state.activeTopSize : "", bottom: state.activeBottomSize !== "All" ? state.activeBottomSize : "", source: "filter" };
+      if (profile.bra || profile.bottom) return { bra: profile.bra || "", bottom: profile.bottom || "", source: "saved" };
+      return null;
+    }
+    function preferredFor(pid) {
+      const pref = preferredSizes();
+      if (!pref) return { sel: [null, null], note: "" };
+      const o = sizeOptions(pid);
+      const braGroup = hasBraGroup(pid);
+      if (!braGroup && pref.top && !pref.bra) pref = Object.assign({}, pref, { bra: pref.top });
+      const inA = pref.bra && o[0][1].some((v) => v[0] === pref.bra);
+      const inB = pref.bottom && o[1][1].some((v) => v[0] === pref.bottom);
+      const sel = [inA ? pref.bra : null, inB ? pref.bottom : null];
+      const label = [pref.bra, pref.bottom].filter(Boolean).join(" + ");
+      const yours = pref.source === "saved" ? "Your saved size " : "Your size ";
+      let note = "";
+      if (pref.bra && !inA) note = braGroup ? yours + pref.bra + " isn't available in this set." : "This set uses " + o[0][0].toLowerCase() + "s, so please pick your " + o[0][0].toLowerCase() + ".";
+      if (pref.bottom && !inB) note = (note ? note + " " : "") + yours + pref.bottom + " isn't available in this set.";
+      if (!note && sel[0] && sel[1] && !comboAvailable(pid, sel[0], sel[1])) note = yours + label + " is sold out in this set. Pick another size or get a restock alert.";
+      else if (!note && ((sel[0] && !valueAvailable(pid, 0, sel[0], sel)) || (sel[1] && !valueAvailable(pid, 1, sel[1], sel)))) note = yours + label + " is sold out in this set. Pick another size or get a restock alert.";
+      else if (!note && (sel[0] || sel[1])) note = (pref.source === "saved" ? "Pre-filled from your saved size " : "Pre-filled from your size filter ") + label + ".";
+      return { sel, note, soldOut: /sold out/.test(note) };
+    }
+    function sizeNoteHTML(ctx) {
+      const n = sp.note[ctx];
+      if (!n) return "";
+      return '<p class="size-note" id="' + ctx + 'SizeNote" role="status">' + n + '</p>';
+    }
     function openPdp(pid, preset) {
       const p = PRODUCTS.find((x) => x.id === pid);
       if (!p) return;
@@ -4507,17 +4807,18 @@
       sp.pdpPid = pid;
       sp.panel.pdp = null;
       sp.pdpStyle = BOTTOM_STYLE[pid] ? "High Leg Thong" : null;
-      sp.pdpSel = preset ? preset.slice() : defaultCombo(pid);
-      if (!preset && (state.activeBraSize !== "All" || state.activeBottomSize !== "All")) { const pre = preselectFromFilters(pid); if (pre) sp.pdpSel = pre; }
-      else if (!preset) { const pre = preselectFromProfile(pid); if (pre) sp.pdpSel = pre; }
+      sp.prompt = { pdp: "" };
+      if (preset) { sp.pdpSel = preset.slice(); sp.note.pdp = ""; }
+      else { const pf = preferredFor(pid); sp.pdpSel = pf.sel; sp.note.pdp = pf.note; }
       if (profile.style && profile.style !== "none" && BOTTOM_STYLE[pid]) sp.pdpStyle = profile.style;
 
       $("#pdpCollection").textContent = p.collection;
       $("#pdpTitle").textContent = p.title;
       $("#pdpPrice").textContent = fmt(p.price);
       $("#pdpCompare").textContent = fmt(p.compare);
-      $("#pdpShadeLine").innerHTML = '<span class="tiny-dot" style="background:' + p.dot + ';"></span> Shade: <strong style="color:var(--ink);font-weight:500;">' + p.shade + '</strong>';
+      $("#pdpShadeLine").innerHTML = '<span class="tiny-dot" style="background:' + p.dot + ';"></span> Shade: <strong style="color:var(--ink);font-weight:500;">' + shadeName(p) + '</strong>';
       $("#pdpDesc").textContent = p.desc;
+      updatePdpStyleCopy();
 
       const track = $("#pdpTrack");
       track.innerHTML = p.imgs
@@ -4651,7 +4952,7 @@
       }
       return '<p class="scarcity" role="status"><span class="scarcity__dot" aria-hidden="true"></span>' + text + '</p>';
     }
-    const sp = { panel: { qa: null, pdp: null }, pdpSel: [null, null], pdpPid: null };
+    const sp = { panel: { qa: null, pdp: null }, pdpSel: [null, null], pdpPid: null, note: { qa: "", pdp: "" }, prompt: { qa: "", pdp: "" } };
 
     function sizeLabelLong(pid, gi, val) {
       const name = sizeOptions(pid)[gi][0].replace(" size", "").toLowerCase();
@@ -4753,11 +5054,11 @@
         const o = (gi === 1 && BOTTOM_STYLE[pid] && style === "Brief") ? ["Brief size", opts[1][1]] : opts[gi];
         const other = sel[1 - gi];
         const otherName = opts[1 - gi][0].replace(" size", "").toLowerCase();
-        const vals = o[1].filter((v) => valueAvailable(pid, gi, v[0], sel));
+        const vals = o[1];
         return '<fieldset class="qa__group"><legend class="qa__legend">' + o[0] + (sel[gi] ? '' : ' <span>Choose one</span>') +
           (other && gi === 1 ? ' <span class="sp-legend-note">with ' + otherName + ' ' + other + '</span>' : '') + '</legend>' +
           '<div class="qa__sizes" ' + attr + '="' + gi + '">' +
-          vals.map((v) => '<button type="button" class="' + cls + ' sp-pill" ' + vattr + '="' + v[0] + '" aria-pressed="' + (sel[gi] === v[0]) + '" aria-label="' + v[1] + '">' + v[0] + '</button>').join("") +
+          vals.map((v) => { const out = !valueAvailable(pid, gi, v[0], sel); return '<button type="button" class="' + cls + ' sp-pill' + (out ? ' is-soldout' : '') + '" ' + vattr + '="' + v[0] + '" aria-pressed="' + (sel[gi] === v[0]) + '" aria-label="' + v[1] + (out ? ', sold out, tap for a restock alert' : '') + '"' + (out ? ' data-soldout="1"' : '') + '>' + v[0] + '</button>'; }).join("") +
           '</div></fieldset>';
       });
       if (style !== undefined && BOTTOM_STYLE[pid]) return groups[0] + styleHTML(ctx, pid, style) + groups[1];
@@ -4804,6 +5105,7 @@
         return;
       }
       sel[gi] = val;
+      sp.note[ctx] = ""; if (sp.prompt) sp.prompt[ctx] = "";
       // If the other choice is no longer available with this one, move it to the first available
       const og = 1 - gi;
       if (sel[og] && !valueAvailable(pid, og, sel[og], sel)) sel[og] = null;
@@ -4819,6 +5121,15 @@
       return '<fieldset class="qa__group"><legend class="qa__legend">Bottom style</legend><div class="qa__sizes" data-style-ctx="' + ctx + '">' +
         STYLES.map((v) => '<button type="button" class="qa__size" data-style-val="' + v[0] + '" aria-pressed="' + (style === v[0]) + '">' + v[1] + '</button>').join("") +
         '</div></fieldset>';
+    }
+    function missingPrompt(pid, sel, style) {
+      const o = sizeOptions(pid);
+      const a = o[0][0].replace(" size", "").toLowerCase();
+      const b = (BOTTOM_STYLE[pid] && style === "Brief" ? "Brief" : o[1][0].replace(" size", "")).toLowerCase();
+      if (!sel[0] && !sel[1]) return "Select " + a + " size and select " + b + " size to continue.";
+      if (!sel[0]) return "Select " + a + " size to continue.";
+      if (!sel[1]) return "Select " + b + " size to continue.";
+      return "That combination is sold out. Pick another size or tap a crossed-out size for a restock alert.";
     }
     function labelFor(pid, sel, style) {
       const o = sizeOptions(pid);
@@ -4853,6 +5164,7 @@
       "dream-blue-cropped-vest": [["Vest size", TOP], ["Thong size", TOP]],
       "lunar-black-cropped-vest": [["Vest size", TOP], ["Thong size", TOP]]
     };
+    function shadeName(p) { return p.shadeLabel || p.shade; }
     function sizeOptions(pid) { return SIZE_OPTIONS[pid] || [["Bra size", BRA_BALCONY.map((b) => [b, b])], ["Thong size", BOTTOM]]; }
     const money = (n) => "£" + n.toFixed(2);
     const r2 = (n) => Math.round(n * 100) / 100;
@@ -4862,11 +5174,12 @@
       const p = PRODUCTS.find((x) => x.id === pid);
       if (!p) return;
       closeAllOverlays();
-      qa.pid = pid; qa.sel = defaultCombo(pid);
+      qa.pid = pid;
+      { const pf = preferredFor(pid); qa.sel = pf.sel; sp.note.qa = pf.note; }
+      sp.prompt = sp.prompt || { qa: "", pdp: "" }; sp.prompt.qa = "";
       sp.panel.qa = null;
       qa.style = BOTTOM_STYLE[pid] ? "High Leg Thong" : null;
-      if (state.activeBraSize !== "All" || state.activeBottomSize !== "All") { const pre = preselectFromFilters(pid); if (pre) qa.sel = pre; }
-      else { const pre = preselectFromProfile(pid); if (pre) qa.sel = pre; }
+
       if (profile.style && profile.style !== "none" && BOTTOM_STYLE[pid]) qa.style = profile.style;
       renderQuickAddStep1();
       $("#quickAddSheet").classList.add("is-open");
@@ -4892,11 +5205,12 @@
       const ready = qa.sel[0] && qa.sel[1] && comboAvailable(p.id, qa.sel[0], qa.sel[1]);
       root.innerHTML = productHead(p, "Quick add") +
         (isSparse(p.id) ? scarcityHTML(p.id, qa.sel) : '') +
+        sizeNoteHTML("qa") +
         pickerGroupsHTML("qa", p.id, qa.sel, qa.style) +
         restockToggleHTML("qa", p.id, qa.sel) +
         restockHTML("qa", p.id, qa.sel) +
-        '<button type="button" class="qa__cta" id="qaAddBtn"' + (ready ? '' : ' disabled') + '>Add to bag · ' + money(p.price) + '</button>' +
-        '<p class="qa__note">' + (ready ? 'In stock. Ready to add.' : 'Pick your ' + opts[0][0].toLowerCase() + ' and ' + opts[1][0].toLowerCase() + ' to continue.') + '</p>';
+        '<button type="button" class="qa__cta" id="qaAddBtn"' + (ready ? '' : ' aria-disabled="true" style="opacity:.6"') + '>Add to bag · ' + money(p.price) + '</button>' +
+        '<p class="qa__note' + (sp.prompt && sp.prompt.qa ? ' is-prompt' : '') + '">' + ((sp.prompt && sp.prompt.qa) || (ready ? 'In stock. Ready to add.' : 'Pick your ' + opts[0][0].toLowerCase() + ' and ' + opts[1][0].toLowerCase() + ' to continue.')) + '</p>';
       root.querySelectorAll("[data-qa-group]").forEach((g) => {
         g.querySelectorAll("[data-qa-val]").forEach((b) => b.addEventListener("click", () => {
           handlePill("qa", p.id, qa.sel, Number(g.dataset.qaGroup), b.dataset.qaVal, renderQuickAddStep1);
@@ -4907,7 +5221,7 @@
       root.querySelectorAll('[data-style-ctx="qa"] [data-style-val]').forEach((b) => b.addEventListener("click", () => { qa.style = b.dataset.styleVal; renderQuickAddStep1(); }));
       bindRestock(root, "qa", p.id, renderQuickAddStep1);
       $("#qaAddBtn").addEventListener("click", () => {
-        if (!comboAvailable(p.id, qa.sel[0], qa.sel[1])) return;
+        if (!(qa.sel[0] && qa.sel[1] && comboAvailable(p.id, qa.sel[0], qa.sel[1]))) { sp.prompt.qa = missingPrompt(p.id, qa.sel, qa.style); renderQuickAddStep1(); return; }
         addBagLine(p.id, labelFor(p.id, qa.sel, qa.style), false);
         qa.lastAdded = p.id;
         renderQuickAddStep2();
@@ -4921,6 +5235,7 @@
       const sel = sp.pdpSel;
       const ready = sel[0] && sel[1] && comboAvailable(p.id, sel[0], sel[1]);
       root.innerHTML = (isSparse(p.id) ? scarcityHTML(p.id, sel) : '') +
+        sizeNoteHTML("pdp") +
         pickerGroupsHTML("pdp", p.id, sel, sp.pdpStyle) +
         restockToggleHTML("pdp", p.id, sel) +
         restockHTML("pdp", p.id, sel);
@@ -4931,11 +5246,23 @@
           if (again) again.focus({ preventScroll: true });
         }));
       });
-      root.querySelectorAll('[data-style-ctx="pdp"] [data-style-val]').forEach((b) => b.addEventListener("click", () => { sp.pdpStyle = b.dataset.styleVal; renderPdpPicker(); }));
+      root.querySelectorAll('[data-style-ctx="pdp"] [data-style-val]').forEach((b) => b.addEventListener("click", () => { sp.pdpStyle = b.dataset.styleVal; renderPdpPicker(); updatePdpStyleCopy(); }));
       bindRestock(root, "pdp", p.id, renderPdpPicker);
       const add = $("#pdpAddBtn");
-      add.disabled = !ready;
+      add.disabled = false;
+      add.setAttribute("aria-disabled", String(!ready));
+      add.style.opacity = ready ? "" : "0.6";
       add.textContent = ready ? "Add to Bag · " + money(p.price) : "Choose your sizes";
+      let pn = $("#pdpPrompt");
+      if (!pn) { pn = document.createElement("p"); pn.id = "pdpPrompt"; pn.className = "qa__note is-prompt"; pn.setAttribute("role", "status"); add.insertAdjacentElement("afterend", pn); }
+      pn.textContent = (sp.prompt && sp.prompt.pdp) || "";
+      pn.hidden = !pn.textContent;
+    }
+    function updatePdpStyleCopy() {
+      const p = state.pdpProduct; if (!p) return;
+      let d = p.desc;
+      if (BOTTOM_STYLE[p.id] && sp.pdpStyle === "Brief") d = d.replace(/matching high-leg thong/g, "matching brief").replace(/high-leg thong/g, "brief");
+      $("#pdpDesc").textContent = d;
     }
     function resetPdpAccordions() {
       ["ship", "size", "returns"].forEach((k) => {
@@ -4977,12 +5304,15 @@
         '<p class="qa__offer-sub">The 15% comes off the second set only. Your first set stays at its normal price.</p>' +
         '<div class="qa__offers">' + picks.map((p, i) => {
           const opts = sizeOptions(p.id);
-          const sel = (gi) => '<label>' + opts[gi][0] + '<select data-offer-sel="' + i + '-' + gi + '"><option value="">Select</option>' +
-            opts[gi][1].map((v) => { const ok = valueAvailable(p.id, gi, v[0], [null, null]); return '<option value="' + v[0] + '"' + (ok ? '' : ' disabled') + '>' + v[0] + (ok ? '' : ' (sold out)') + '</option>'; }).join("") + '</select></label>';
+          const pf = preferredFor(p.id);
+          const want = [pf.sel[0], pf.sel[1]];
+          const sel = (gi) => '<label>' + ((gi === 1 && BOTTOM_STYLE[p.id]) ? opts[gi][0] : opts[gi][0]) + '<select data-offer-sel="' + i + '-' + gi + '"><option value="">Select</option>' +
+            opts[gi][1].map((v) => { const ok = valueAvailable(p.id, gi, v[0], [null, null]); return '<option value="' + v[0] + '"' + (ok ? '' : ' disabled') + (ok && want[gi] === v[0] ? ' selected' : '') + '>' + v[0] + (ok ? '' : ' (sold out)') + '</option>'; }).join("") + '</select></label>';
+          const stockNote = pf.note && (/sold out|isn't available|uses /.test(pf.note)) ? '<p class="qa-offer__stock">' + pf.note.replace(/^Pre-filled[^<]*$/, "") + '</p>' : '';
           return '<div class="qa-offer" data-offer-card="' + i + '"><img src="' + p.imgs[0] + '" alt="' + p.title + '" loading="lazy" />' +
             '<div><p class="qa-offer__name">' + p.title + '</p>' +
             '<p class="qa-offer__price"><strong>' + money(r2(p.price * 0.85)) + '</strong><s>' + money(p.price) + '</s></p>' +
-            '<div class="qa-offer__pick">' + sel(0) + sel(1) + '</div>' +
+            '<div class="qa-offer__pick">' + sel(0) + sel(1) + '</div>' + stockNote +
             '<button type="button" class="qa-offer__add" data-offer-add="' + p.id + '" data-offer-i="' + i + '" disabled>Add second set, 15% off</button></div></div>';
         }).join("") + '</div>' +
         '<div class="qa__foot"><button type="button" class="qa__cta" id="qaViewBag">View bag</button><button type="button" class="qa__link" id="qaNoThanks">No thanks</button></div>';
@@ -4991,6 +5321,17 @@
         const b = $("#qaContent").querySelector('[data-offer-sel="' + i + '-1"]').value;
         $("#qaContent").querySelector('[data-offer-add][data-offer-i="' + i + '"]').disabled = !(a && b);
       };
+      picks.forEach((p, i) => syncOffer(String(i)));
+      // A4: a pre-filled combo that is individually in stock but sold out together gets cleared with a note
+      picks.forEach((p, i) => {
+        const aEl = $("#qaContent").querySelector('[data-offer-sel="' + i + '-0"'), bEl = $("#qaContent").querySelector('[data-offer-sel="' + i + '-1"');
+        if (aEl.value && bEl.value && !comboAvailable(p.id, aEl.value, bEl.value)) {
+          const lab = aEl.value + " + " + bEl.value; aEl.value = ""; bEl.value = "";
+          const card = $("#qaContent").querySelector('[data-offer-card="' + i + '"]');
+          if (!card.querySelector(".qa-offer__stock")) card.querySelector(".qa-offer__pick").insertAdjacentHTML("afterend", '<p class="qa-offer__stock">Your size ' + lab + ' is sold out in this set.</p>');
+          syncOffer(String(i));
+        }
+      });
       $("#qaContent").querySelectorAll("[data-offer-sel]").forEach((sEl) => sEl.addEventListener("change", () => syncOffer(sEl.dataset.offerSel.split("-")[0])));
       $("#qaContent").querySelectorAll("[data-offer-add]").forEach((b) => b.addEventListener("click", () => {
         const i = b.dataset.offerI;
@@ -4998,6 +5339,7 @@
         const opts = sizeOptions(p.id);
         const a = $("#qaContent").querySelector('[data-offer-sel="' + i + '-0"]').value;
         const c = $("#qaContent").querySelector('[data-offer-sel="' + i + '-1"]').value;
+        if (!comboAvailable(p.id, a, c)) { showToast("That size combination is sold out. Please pick another."); return; }
         addBagLine(p.id, labelFor(p.id, [a, c], null), true);
         closeQuickAdd();
         openBag();
@@ -5010,23 +5352,32 @@
       if (t) { e.preventDefault(); closeQuickAdd(); }
     });
 
-    function isOfferLine(item, totals) { return !!(totals.offerActive && totals.offerLine && item === totals.offerLine); }
+    function isOfferLine(item, totals) { return !!(totals.discountedUnits && totals.discountedUnits.get(item)); }
+    function lineDiscount(item, totals) { const p = PRODUCTS.find((x) => x.id === item.id); const n = (totals.discountedUnits && totals.discountedUnits.get(item)) || 0; return p ? r2(p.price * 0.15 * n) : 0; }
     function bagTotals() {
       const sets = state.bag.reduce((n, it) => n + it.qty, 0);
       const gross = state.bag.reduce((sum, it) => { const p = PRODUCTS.find((x) => x.id === it.id); return sum + (p ? p.price * it.qty : 0); }, 0);
-      const offerActive = sets >= 2 && state.bag.some((it) => it.offer);
-      const offerLine = offerActive ? state.bag.find((it) => it.offer) : null;
-      const offerProduct = offerLine ? PRODUCTS.find((x) => x.id === offerLine.id) : null;
-      const offerDiscount = offerProduct ? r2(offerProduct.price * 0.15) : 0;
+      // A3: 15% off the second (cheaper) set whenever 2+ sets are in the bag, however they were added. One discounted set per pair.
+      const units = [];
+      state.bag.forEach((it) => { const p = PRODUCTS.find((x) => x.id === it.id); if (p) for (let k = 0; k < it.qty; k++) units.push({ it, price: p.price }); });
+      units.sort((a, b) => a.price - b.price);
+      const pairs = Math.floor(sets / 2);
+      const discounted = units.slice(0, pairs);
+      const offerActive = pairs >= 1;
+      const offerLine = offerActive ? discounted[discounted.length - 1].it : null;
+      const offerDiscount = r2(discounted.reduce((s, u) => s + u.price * 0.15, 0));
+      const discountedUnits = new Map();
+      discounted.forEach((u) => discountedUnits.set(u.it, (discountedUnits.get(u.it) || 0) + 1));
       const afterOffer = gross - offerDiscount;
       const welcomeDiscount = (!offerActive && qa.welcome) ? r2(afterOffer * 0.10) : 0;
       const items = afterOffer - welcomeDiscount;
       const subtotal = items + (state.giftBox ? GIFT_BOX_PRICE : 0);
-      return { sets, gross, offerActive, offerLine, offerDiscount, welcomeDiscount, subtotal };
+      return { sets, gross, offerActive, offerLine, offerDiscount, welcomeDiscount, subtotal, discountedUnits, pairs };
     }
 
     /* ===== Checkout step ===== */
     function openCheckout() {
+      if (state.giftBox && state.bag.length === 0) { showToast("Add a lingerie set to include the £2 gift box"); return; }
       closeAllOverlays();
       closeQuickAdd();
       renderCheckout();
@@ -5041,7 +5392,7 @@
     }
     function renderCheckout(msg) {
       const t = bagTotals();
-      const ship = t.subtotal >= FREE_SHIP_THRESHOLD ? 0 : 3;
+      const ship = t.subtotal >= FREE_SHIP_THRESHOLD ? 0 : 2.95;
       const lines = state.bag.map((it) => { const p = PRODUCTS.find((x) => x.id === it.id); return '<div class="co__line co__line--muted"><span>' + p.title + ' &times; ' + it.qty + '</span><span>' + money(p.price * it.qty) + '</span></div>'; }).join("");
       let offerBox = "";
       if (t.offerActive) {
@@ -5066,15 +5417,16 @@
         (coRemain === 0 || t.offerActive ? '' : '<p class="delivery-meter__nudge">Add a second set and get 15% off the second set.</p>') + '</div>' +
         '<div class="co__lines">' + lines +
         (state.giftBox ? '<div class="co__line co__line--muted"><span>Luxury Presentation Box</span><span>' + money(GIFT_BOX_PRICE) + '</span></div>' : '') +
-        (t.offerActive ? '<div class="co__line co__line--discount" id="coOfferLine"><span>15% off second set</span><span>-' + money(t.offerDiscount) + '</span></div>' : '') +
+        (t.offerActive ? '<div class="co__line co__line--discount" id="coOfferLine"><span>15% off 2nd set' + (t.pairs > 1 ? ' (x' + t.pairs + ')' : '') + ':</span><span>-' + money(t.offerDiscount) + '</span></div>' : '') +
         (t.welcomeDiscount ? '<div class="co__line co__line--discount" id="coWelcomeLine"><span>Welcome offer (-10%)</span><span>-' + money(t.welcomeDiscount) + '</span></div>' : '') +
-        '<div class="co__line co__line--muted"><span>UK Standard Delivery</span><span>' + (ship ? money(ship) : 'Free') + '</span></div>' +
+        '<div class="co__line co__line--muted"><span>UK &amp; Ireland Standard Delivery</span><span>' + (ship ? money(ship) : 'Free') + '</span></div>' +
         '<div class="co__line co__line--total"><span>Total</span><span id="coTotal">' + money(t.subtotal + ship) + '</span></div></div>' +
         offerBox +
         '<button type="button" class="qa__cta" id="coPayBtn" style="margin-top:0.75rem;">Continue to payment</button>' +
-        '<div class="trust-row" id="coTrust"><p>UK Standard £3.00 (3-5 days) · Express £6.00 (order before 1pm) · Free over £50</p><p>28-day returns · Tracked UK dispatch</p>' +
+        (giftNoteText.trim() ? '<p class="co-giftnote" id="coGiftNote"><strong>Gift note:</strong> ' + giftNoteText.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])) + '</p>' : '') +
+        '<div class="trust-row" id="coTrust"><p>UK &amp; Ireland Standard £2.95 (3-5 days) · Express £5.95 (order before 1pm) · Free over £50 · International £6.95</p><p>28-day returns: first return free, second return £2.95 · Tracked dispatch</p><p class="gift-reassure" id="coReassure">Discreet plain packaging · Free first return within 28 days</p>' +
         '<div class="pay-badges" aria-label="Payment methods"><span class="pay-badge">Shop Pay</span><span class="pay-badge">Apple Pay</span><span class="pay-badge">PayPal</span><span class="pay-badge">Klarna</span></div></div>' +
-        '<p class="co__demo">Pitch demo: live Shopify checkout connects here on launch.</p>';
+        '<p class="co__demo">Secure checkout. Your card details are never stored by Shade.</p>';
       const form = $("#coWelcomeForm");
       if (form) form.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -5088,7 +5440,7 @@
         qa.welcome = true;
         renderCheckout();
       });
-      $("#coPayBtn").addEventListener("click", () => showToast("Pitch demo: live Shopify checkout connects here on launch."));
+      $("#coPayBtn").addEventListener("click", () => showToast("Secure payment opens here on the live store."));
     }
     document.addEventListener("click", (e) => {
       const t = e.target.closest && e.target.closest("[data-co-close]");
@@ -5161,9 +5513,9 @@
               '<div>' +
                 '<div class="bag-item__top">' +
                   '<span class="bag-item__title">' + p.title + '</span>' +
-                  '<span class="price-now">' + (isOfferLine(item, totals) ? '<s class="price-was">' + money(p.price * item.qty) + '</s> ' + money(p.price * item.qty - r2(p.price * 0.15)) : fmt(p.price * item.qty)) + '</span>' +
+                  '<span class="price-now">' + (isOfferLine(item, totals) ? '<s class="price-was">' + money(p.price * item.qty) + '</s> ' + money(p.price * item.qty - lineDiscount(item, totals)) : fmt(p.price * item.qty)) + '</span>' +
                 '</div>' +
-                '<p class="bag-item__meta">' + item.size + ' · ' + p.shade + '</p>' + (isOfferLine(item, totals) ? '<span class="bag-item__offer">Second set: 15% off</span>' : '') +
+                '<p class="bag-item__meta">' + item.size + ' · ' + shadeName(p) + '</p>' + (isOfferLine(item, totals) ? '<span class="bag-item__offer">Second set: 15% off</span>' : '') +
                 '<div class="bag-item__controls">' +
                   '<div class="qty-stepper">' +
                     '<button type="button" data-qty-minus="' + item.id + '|' + item.size + '|' + (item.offer ? '1' : '0') + '" aria-label="Decrease quantity">−</button>' +
@@ -5197,13 +5549,20 @@
         });
       });
 
+      const soloGift = state.giftBox && state.bag.length === 0;
       const bagEx = $("#bagExpress");
-      if (bagEx) bagEx.hidden = !(state.bag.length || state.giftBox);
+      if (bagEx) bagEx.hidden = !(state.bag.length || state.giftBox) || soloGift;
+      const coBtn = $("#checkoutDemoBtn");
+      coBtn.disabled = soloGift;
+      coBtn.setAttribute("aria-disabled", String(soloGift));
+      const soloNote = $("#bagSoloNote"); if (soloNote) soloNote.hidden = !soloGift;
+      const gn = $("#giftNote"); if (gn) gn.hidden = !(state.bag.length || state.giftBox);
+      syncGiftNoteUI();
       const giftBtn = $("#giftToggleBtn");
       giftBtn.setAttribute("aria-pressed", String(state.giftBox));
       giftBtn.textContent = state.giftBox ? "Added ✓" : "Add";
 
-      $("#bagShipLine").textContent = "UK Standard " + (subtotal === 0 ? "£3.00" : remaining === 0 ? "Free" : "£3.00");
+      $("#bagShipLine").textContent = "UK & Ireland Standard " + (subtotal > 0 && remaining === 0 ? "Free" : "£2.95");
       $("#bagSubtotal").textContent = fmt(subtotal);
       let disc = $("#bagDiscountRows");
       if (!disc) {
@@ -5212,7 +5571,7 @@
         $("#bagSubtotal").closest(".bag-summary-row").before(disc);
       }
       disc.innerHTML =
-        (totals.offerDiscount ? '<div class="bag-summary-row bag-summary-row--discount" id="bagOfferRow"><span>15% off second set</span><span>-' + money(totals.offerDiscount) + '</span></div>' : '') +
+        (totals.offerDiscount ? '<div class="bag-summary-row bag-summary-row--discount" id="bagOfferRow"><span>15% off 2nd set' + (totals.pairs > 1 ? ' (x' + totals.pairs + ')' : '') + ':</span><span>-' + money(totals.offerDiscount) + '</span></div>' : '') +
         (totals.welcomeDiscount ? '<div class="bag-summary-row bag-summary-row--discount" id="bagWelcomeRow"><span>Welcome offer (-10%)</span><span>-' + money(totals.welcomeDiscount) + '</span></div>' : '');
       updateBagBadge();
     }
@@ -5226,7 +5585,7 @@
       openShopAll();
     });
     $("#closePdpBtn").addEventListener("click", closeAllOverlays);
-    $("#backdrop").addEventListener("click", closeAllOverlays);
+    $("#backdrop").addEventListener("click", () => { closeAllOverlays(); if (window.closeInfo) window.closeInfo(); });
     $("#pdpModalWrap").addEventListener("click", (e) => {
       if (e.target === $("#pdpModalWrap")) closeAllOverlays();
     });
@@ -5238,7 +5597,7 @@
       const p = state.pdpProduct;
       if (!p) return;
       const sel = sp.pdpSel;
-      if (!(sel[0] && sel[1] && comboAvailable(p.id, sel[0], sel[1]))) return;
+      if (!(sel[0] && sel[1] && comboAvailable(p.id, sel[0], sel[1]))) { sp.prompt.pdp = missingPrompt(p.id, sel, sp.pdpStyle); renderPdpPicker(); const pk = $("#pdpPicker"); if (pk && pk.scrollIntoView) pk.scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
       addBagLine(p.id, labelFor(p.id, sel, sp.pdpStyle), false);
       qa.lastAdded = p.id;
       closeAllOverlays();
@@ -5262,6 +5621,7 @@
     });
 
     $("#checkoutDemoBtn").addEventListener("click", () => {
+      if (state.giftBox && state.bag.length === 0) { showToast("Add a lingerie set to include the £2 gift box"); return; }
       if (state.bag.length === 0 && !state.giftBox) {
         showToast("Add a set to your bag first to preview checkout.");
         return;
@@ -5272,7 +5632,7 @@
     $("#newsletterForm").addEventListener("submit", (e) => {
       e.preventDefault();
       $("#newsletterEmail").value = "";
-      showToast("Thanks for joining the Shade list (pitch demo).");
+      showToast("Thanks for joining the Shade list.");
     });
 
     document.querySelectorAll("[data-nav-col]").forEach((link) => {
@@ -5287,6 +5647,98 @@
       });
     });
 
+    document.querySelectorAll("[data-footer-col]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        closeAllOverlays();
+        const name = link.dataset.footerCol;
+        state.activeShade = "All";
+        state.activeCollection = name;
+        const qn = $("#shadeQuoteName"); if (qn) { qn.textContent = ""; qn.hidden = true; }
+        if (location.hash === "#shop-all") { routeFromHash(); renderCollectionIntro(); }
+        else location.hash = "#shop-all";
+        setTimeout(() => { renderCollectionIntro(); }, 0);
+      });
+    });
+    document.querySelectorAll('a[href="#story"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        closeAllOverlays();
+        const go = () => { const st = $("#story"); if (st) scrollToEl(st); };
+        if (location.hash !== "#story" && location.hash !== "" && location.hash !== "#home") { location.hash = "#story"; setTimeout(go, 60); }
+        else go();
+      });
+    });
+    /* A2: info drawers */
+    (function () {
+      const drawer = $("#infoDrawer"), body = $("#infoBody"), title = $("#infoTitle");
+      if (!drawer) return;
+      const mail = '<a href="mailto:customerservice@shadelingerie.com">customerservice@shadelingerie.com</a>';
+      const INFO = {
+        delivery: { title: "UK &amp; Ireland Delivery", html:
+          '<table class="info-drawer__table"><thead><tr><th>Option</th><th>Price</th><th>Delivery time</th></tr></thead><tbody>' +
+          '<tr><td>UK &amp; Ireland Standard</td><td>£2.95</td><td>3-5 working days</td></tr>' +
+          '<tr><td>UK &amp; Ireland Standard, orders over £50</td><td>Free</td><td>3-5 working days</td></tr>' +
+          '<tr><td>Express UK &amp; Ireland</td><td>£5.95</td><td>1-2 working days</td></tr>' +
+          '<tr><td>International</td><td>£6.95</td><td>Tracked</td></tr></tbody></table>' +
+          '<h3>Ireland, Northern Ireland, Highlands &amp; Islands</h3><p>UK &amp; Ireland (UKI) delivery covers England, Scotland, Wales, Northern Ireland and Ireland. Northern Ireland and the Scottish Highlands &amp; Islands are included in UK Royal Mail Tracked delivery at the same UKI prices and times above.</p><h3>International</h3><p>Delivery everywhere else is £6.95, tracked.</p>' +
+          '<h3>Dispatch</h3><p>Orders are packed and dispatched from London with Royal Mail Tracked. Express orders placed before 1pm on a working day are sent the same day. We email your tracking link as soon as your parcel is on its way.</p>' +
+          '<h3>Discreet packaging</h3><p>Every order arrives in discreet plain packaging with no product details on the outside.</p>' +
+          '<p>Questions? Email ' + mail + '.</p>' },
+        returns: { title: "28-Day Returns &amp; Size Exchanges", html:
+          '<h3>28 days from dispatch</h3><p>You have 28 days from the dispatch date to return or exchange your order. Your first return is free; a second return is £2.95 to cover postage.</p>' +
+          '<h3>Condition</h3><p>Items must be unworn, unwashed and in their original condition, with all tags and labels attached and the hygiene seal intact. For hygiene reasons we cannot accept underwear with a broken or missing hygiene seal.</p>' +
+          '<h3>How to start a return or size exchange</h3><ol><li>Email ' + mail + ' with your order number and whether you want a refund or a different size.</li><li>We reply with the return address and simple instructions.</li><li>Send your parcel back with a tracked service and keep your proof of postage. Shade Lingerie is not liable for lost returns.</li></ol>' +
+          '<h3>Size exchanges</h3><p>Size exchanges follow the same returns allowance: your first return or exchange is free, and a second return is £2.95 to cover postage. We confirm your exchange by email and dispatch the new size once your return is on its way back or has arrived, depending on stock.</p>' +
+          '<h3>Return postage</h3><p>Your first return is free. A second return is £2.95 to cover postage. If your item is faulty or we sent the wrong item, contact us and we will cover the return.</p>' +
+          '<h3>Refunds</h3><p>Refunds are processed within 3 days of your parcel arriving back, and can take up to 10 days to show on your payment method. Original delivery charges are non-refundable on change-of-mind returns.</p>' },
+        privacy: { title: "Privacy Policy", html:
+          '<p>Shade Lingerie (Designed in London) is responsible for the personal information you share with us. Questions: ' + mail + '.</p>' +
+          '<h3>What we collect</h3><ul><li>Contact and delivery details you give us when you order, such as your name, email, phone number and address.</li><li>Order details and messages you send to customer service.</li><li>Your email or phone number if you sign up for restock alerts, drop alerts or the Shade list.</li><li>Basic technical data such as device and usage information collected through cookies.</li></ul>' +
+          '<h3>How we use it</h3><ul><li>To process, deliver and support your order, including returns and exchanges.</li><li>To send restock, drop or marketing emails you asked for. You can unsubscribe at any time.</li><li>To keep our site secure and improve it.</li></ul>' +
+          '<h3>Who we share it with</h3><p>We share only what is needed with trusted providers who help us run the shop, such as our payment, checkout and delivery partners. We never sell your personal information.</p>' +
+          '<h3>Your rights</h3><p>Under UK GDPR you can ask to see, correct or delete your personal information, or object to marketing. Email ' + mail + ' and we will respond within one month.</p>' },
+        terms: { title: "Terms &amp; Conditions", html:
+          '<p>These terms apply to orders placed with Shade Lingerie, Designed in London.</p>' +
+          '<h3>Orders</h3><p>Your order is an offer to buy. A contract is formed when we email your dispatch confirmation. We may cancel an order if an item is unavailable or a pricing error occurs, and we will refund you in full.</p>' +
+          '<h3>Prices and payment</h3><p>Prices are shown in pounds sterling and include VAT where applicable. Payment is taken securely at checkout.</p>' +
+          '<h3>Delivery</h3><p>UK &amp; Ireland Standard delivery is £2.95 (3-5 working days), free over £50. Express UK &amp; Ireland delivery is £5.95 (1-2 working days). Northern Ireland and the Highlands &amp; Islands are included in UK &amp; Ireland delivery. International delivery is £6.95.</p>' +
+          '<h3>Returns</h3><p>You can return unworn items with tags and hygiene seal intact within 28 days of dispatch. Your first return is free; a second return is £2.95 to cover postage. See 28-Day Returns for details. This does not affect your statutory rights.</p>' +
+          '<h3>Contact</h3><p>Shade Lingerie · Designed in London · ' + mail + '</p>' }
+      };
+      INFO.express = INFO.delivery; INFO.contact = { title: "Contact &amp; Company Info", html:
+        '<h3>Shade Lingerie</h3><p>Designed in London.</p><p>Customer service: ' + mail + '</p><p>We reply Monday to Friday, and aim to answer within 1-2 working days.</p>' +
+        '<h3>Orders, delivery and returns</h3><p>Track an order from <a href="#account/orders" data-info-account>My Account</a>. Delivery and returns details are in the tabs above.</p>' +
+        '<p>Follow us on Instagram: <a href="https://www.instagram.com/shadelingerie_/" target="_blank" rel="noopener noreferrer">@shadelingerie_</a></p>' };
+      const tabs = [["delivery", "Delivery"], ["returns", "Returns"], ["contact", "Contact"], ["privacy", "Privacy"], ["terms", "Terms"]];
+      let lastFocus = null;
+      window.openInfo = function (key) {
+        const info = INFO[key] || INFO.delivery;
+        lastFocus = document.activeElement;
+        title.innerHTML = info.title;
+        body.innerHTML = '<div class="info-drawer__nav" role="group" aria-label="Information pages">' + tabs.map((t) => '<button type="button" data-info-tab="' + t[0] + '" aria-pressed="' + ((key === "express" ? "delivery" : key) === t[0]) + '">' + t[1] + '</button>').join("") + '</div>' + info.html + (key === "express" ? '' : '');
+        body.querySelectorAll("[data-info-tab]").forEach((b) => b.addEventListener("click", () => window.openInfo(b.dataset.infoTab)));
+        body.querySelectorAll("[data-info-account]").forEach((a) => a.addEventListener("click", () => closeInfo()));
+        drawer.classList.add("is-open");
+        drawer.setAttribute("aria-hidden", "false");
+        $("#backdrop").classList.add("is-open");
+        document.body.classList.add("no-scroll");
+        body.scrollTop = 0;
+        if (key === "express") { const h = body.querySelector("h3"); }
+        $("#closeInfoBtn").focus({ preventScroll: true });
+      };
+      function closeInfo() {
+        if (!drawer.classList.contains("is-open")) return;
+        drawer.classList.remove("is-open");
+        drawer.setAttribute("aria-hidden", "true");
+        if (!$("#bagDrawer").classList.contains("is-open") && !$("#mobileNavDrawer").classList.contains("is-open")) { $("#backdrop").classList.remove("is-open"); document.body.classList.remove("no-scroll"); }
+        if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+      }
+      window.closeInfo = closeInfo;
+      document.querySelectorAll("[data-info]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); window.openInfo(b.dataset.info); }));
+      $("#closeInfoBtn").addEventListener("click", closeInfo);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeInfo(); });
+    })();
     document.querySelectorAll("[data-shop-all]").forEach((link) => {
       link.addEventListener("click", (e) => {
         e.preventDefault();
@@ -5456,33 +5908,84 @@
     }));
     $("#acctTrackForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const no = $("#acctOrderNo").value.trim().toUpperCase().replace(/^#?/, "");
-      const msg = $("#acctTrackMsg"), card = $("#acctOrderActive");
-      if (!no) { msg.textContent = "Enter your order number, for example #SL-4821."; return; }
-      if (no === "SL-4821") { msg.textContent = "Found order #SL-4821: out for delivery today."; card.classList.add("is-highlight"); card.scrollIntoView({ block: "center", behavior: "smooth" }); }
-      else if (no === "SL-4309") { msg.textContent = "Found order #SL-4309: delivered 4 Nov 2026."; }
-      else { msg.textContent = "We couldn't find that order in this preview. Try the sample order #SL-4821."; card.classList.remove("is-highlight"); }
+      const no = $("#acctOrderNo").value.trim().toUpperCase().replace(/^#/, "");
+      const em = $("#acctOrderEmail").value.trim();
+      const msg = $("#acctTrackMsg");
+      if (!no && !em) { msg.textContent = "Enter your order number and the email you ordered with."; return; }
+      if (!no) { msg.textContent = "Enter your order number from your confirmation email."; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg.textContent = "Enter the email address you ordered with."; return; }
+      msg.textContent = "Thanks. We'll email the latest tracking for order #" + no + " to " + em + " as soon as live order tracking is connected. Need help now? Email customerservice@shadelingerie.com.";
     });
-    document.querySelectorAll("[data-acct-action]").forEach((b) => b.addEventListener("click", () => {
-      const card = b.closest(".order");
-      const note = card.querySelector("[data-acct-note]") || (() => { const p = document.createElement("p"); p.className = "acct-note"; card.appendChild(p); return p; })();
-      note.hidden = false;
-      if (b.dataset.acctAction === "return") note.textContent = "In the Shopify build this opens your self-serve return for this order. Returns are free within 28 days of dispatch.";
-      else { note.textContent = "Opening the first set so you can pick your sizes again."; const pid = (b.dataset.pids || "").split(",")[0]; if (pid) setTimeout(() => openPdp(pid), 350); }
-    }));
+    (function () {
+      const btn = $("#acctSignInBtn"), form = $("#acctSignIn");
+      if (!btn || !form) return;
+      btn.addEventListener("click", () => { const open = form.hidden; form.hidden = !open; btn.setAttribute("aria-expanded", String(open)); if (open) $("#acctSignInEmail").focus(); });
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const em = $("#acctSignInEmail").value.trim();
+        const m = $("#acctSignInMsg"); m.hidden = false;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { m.textContent = "Enter a valid email address."; return; }
+        m.textContent = "Sign-in links arrive by email once customer accounts are connected at launch. Your saved size and address already stay on this device.";
+      });
+    })();
+    let savedAddress = null;
+    try { savedAddress = JSON.parse(localStorage.getItem("shade_saved_address") || "null"); } catch (e) {}
+    const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    function renderSavedAddress() {
+      const t = $("#acctAddressText"), btn = $("#acctEditAddress"), f = $("#acctAddressForm");
+      if (savedAddress && (savedAddress.name || savedAddress.line1)) {
+        t.classList.remove("acct-address--empty");
+        t.innerHTML = '<span class="acct-address__tag">Default</span>' + [savedAddress.name, savedAddress.line1, ((savedAddress.city || "") + " " + (savedAddress.postcode || "")).trim(), "United Kingdom"].filter(Boolean).map(escHtml).join("<br />");
+        btn.textContent = "Edit address";
+      } else {
+        t.classList.add("acct-address--empty");
+        t.textContent = "No saved address yet. Add one to check out faster next time.";
+        btn.textContent = "Add address";
+      }
+      ["name", "line1", "city", "postcode"].forEach((k) => { f.elements[k].value = savedAddress ? (savedAddress[k] || "") : ""; });
+    }
     $("#acctEditAddress").addEventListener("click", () => { $("#acctAddressView").hidden = true; $("#acctAddressForm").hidden = false; });
     $("#acctCancelAddress").addEventListener("click", () => { $("#acctAddressView").hidden = false; $("#acctAddressForm").hidden = true; });
     $("#acctAddressForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const f = e.target;
-      const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-      $("#acctAddressText").innerHTML = [f.name.value, f.line1.value, (f.city.value + " " + f.postcode.value).trim(), "United Kingdom"].filter(Boolean).map(esc).join("<br />");
+      savedAddress = { name: f.name.value.trim(), line1: f.line1.value.trim(), city: f.city.value.trim(), postcode: f.postcode.value.trim().toUpperCase() };
+      try { localStorage.setItem("shade_saved_address", JSON.stringify(savedAddress)); } catch (x) {}
+      renderSavedAddress();
       $("#acctAddressView").hidden = false; $("#acctAddressForm").hidden = true;
     });
     [["acctAlertRestock", "restock"], ["acctAlertDrops", "drops"]].forEach(([id, key]) => {
       $("#" + id).addEventListener("change", (e) => { alertPrefs[key] = e.target.checked; try { localStorage.setItem("shade_alert_prefs", JSON.stringify(alertPrefs)); } catch (x) {} });
     });
-    $("#acctSignOut").addEventListener("click", () => { $("#acctSignOut").textContent = "Signed out (preview)"; });
+    renderSavedAddress();
+    /* ===== A10: free gift note, carried from bag into checkout ===== */
+    let giftNoteText = "";
+    try { giftNoteText = sessionStorage.getItem("shade_gift_note") || ""; } catch (e) {}
+    let giftNoteOpen = !!giftNoteText;
+    function syncGiftNoteUI() {
+      const body = $("#giftNoteBody"), tg = $("#giftNoteToggle");
+      if (!body || !tg) return;
+      body.hidden = !giftNoteOpen;
+      tg.setAttribute("aria-expanded", String(giftNoteOpen));
+      tg.querySelector(".gift-note__chev").textContent = giftNoteOpen ? "−" : "+";
+      $("#giftNoteLabel").textContent = giftNoteText.trim() ? "Gift note added" : "Add a free gift note";
+      const ta = $("#giftNoteText");
+      if (ta && ta.value !== giftNoteText && document.activeElement !== ta) ta.value = giftNoteText;
+      $("#giftNoteCount").textContent = String(giftNoteText.length);
+    }
+    (function () {
+      const tg = $("#giftNoteToggle"), ta = $("#giftNoteText");
+      if (!tg || !ta) return;
+      tg.addEventListener("click", () => { giftNoteOpen = !giftNoteOpen; syncGiftNoteUI(); if (giftNoteOpen) { ta.focus({ preventScroll: true }); ta.scrollIntoView({ block: "center", behavior: "smooth" }); } });
+      ta.addEventListener("input", () => { giftNoteText = ta.value.slice(0, 200); try { sessionStorage.setItem("shade_gift_note", giftNoteText); } catch (e) {} $("#giftNoteCount").textContent = String(giftNoteText.length); $("#giftNoteLabel").textContent = giftNoteText.trim() ? "Gift note added" : "Add a free gift note"; });
+    })();
+
+    (function () {
+      const b = $("#pdpReviewBtn");
+      if (!b) return;
+      b.addEventListener("click", () => { const n = $("#pdpReviewNote"); n.hidden = false; n.textContent = "Thanks for wanting to share. Verified buyer reviews open with our Shopify store at launch, and only customers who bought this set will be able to post."; });
+    })();
+
     refreshProfileUI();
 
     renderSwatches();
@@ -5654,7 +6157,7 @@
       if (!b) return;
       const note = b.closest(".express").querySelector("[data-express-note]");
       note.hidden = false;
-      note.textContent = b.dataset.express + " opens here on the live Shopify store. Pitch demo.";
+      note.textContent = b.dataset.express + " opens here on the live Shopify store.";
     });
     /* ===== v25: hide bag checkout tray on scroll down, show on scroll up ===== */
     (function () {
@@ -5728,7 +6231,7 @@
     </div>
   </div>
 
-  <!-- Checkout (pitch demo) -->
+  <!-- Checkout -->
   <div class="qa" id="checkoutView" aria-hidden="true">
     <div class="qa__backdrop" data-co-close></div>
     <div class="qa__panel" role="dialog" aria-modal="true" aria-labelledby="coHeading">

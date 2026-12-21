@@ -3049,6 +3049,120 @@
     ]
   }
   </script>
+
+    <style id="s2-styles">
+      /* S2.2 nav descriptors */
+      .mobile-nav-list a.nav-has-desc { padding-block: 0.55rem; }
+      .nav-txt { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+      .nav-desc { font-family: var(--font-body, inherit); font-size: 0.78rem; line-height: 1.3; letter-spacing: 0.01em; color: var(--ink-muted); font-weight: 400; }
+      .nav-desktop a.nav-has-desc { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.15; padding-block: 0.35rem; }
+      .nav-desktop .nav-desc { font-size: 0.72rem; margin-top: 0.15rem; white-space: nowrap; }
+      .nav-desktop a.nav-has-desc::after { bottom: 0; }
+      .mobile-nav-list a.mobile-nav-track > span:last-child { margin-left: auto; }
+      /* S2.5 search */
+      .menu-search { display: flex; gap: 0.5rem; margin: 0 0 0.9rem; }
+      .shop-search { display: flex; align-items: center; gap: 0.5rem; position: relative; margin: 0 0 0.9rem; max-width: 560px; }
+      .shop-search__field { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; }
+      .shop-search__icon { position: absolute; left: 0.8rem; color: var(--ink-muted); pointer-events: none; }
+      .shop-search input { width: 100%; min-height: 46px; padding: 0 2.8rem 0 2.4rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: 1rem; }
+      .shop-search input::-webkit-search-cancel-button { display: none; }
+      .shop-search input::placeholder { color: var(--ink-muted); opacity: 1; }
+      .shop-search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .shop-search__clear { position: absolute; right: 0.25rem; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--ink); font-size: 1.25rem; line-height: 1; cursor: pointer; }
+      .shop-search__clear[hidden] { display: none; }
+      .shop-search__go { flex: none; min-height: 46px; padding: 0 1rem; border: 0; border-radius: 999px; background: var(--ink); color: var(--bg); font: inherit; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+      .menu-search .shop-search__go { display: none; }
+      .search-status { margin: -0.4rem 0 0.8rem; font-size: 0.8125rem; color: var(--ink-muted); }
+      .search-status[hidden] { display: none; }
+      /* S2.3 swatch labels */
+      .swatch-row--labelled { align-items: flex-start; gap: 0.55rem 0.35rem; }
+      .swatch-row--labelled .swatch-btn { width: 62px; height: auto; min-height: 44px; border-radius: 12px; padding: 4px 2px 2px; flex-direction: column; gap: 0.3rem; }
+      .swatch-row--labelled .swatch-all-btn { align-self: flex-start; margin-top: 4px; margin-right: 0.35rem; }
+      .swatch-name { display: block; max-width: 60px; font-size: 0.72rem; line-height: 1.2; font-weight: 500; color: var(--ink); text-align: center; letter-spacing: 0; }
+      .swatch-row--labelled .swatch-btn[aria-pressed="true"] .swatch-name { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+      /* S2.3 cards */
+      .product-card__sub { margin: 0.1rem 0 0; font-size: 0.78rem; line-height: 1.35; color: var(--ink-muted); }
+      .card-cues { display: flex; flex-wrap: wrap; gap: 0.15rem 0.7rem; margin: 0.25rem 0 0; }
+      .stock-cue, .size-cue { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; line-height: 1.3; font-weight: 500; color: var(--ink-muted); letter-spacing: 0.01em; }
+      .stock-cue__dot { width: 6px; height: 6px; border-radius: 50%; background: #B8741A; flex: none; }
+      :root[data-theme="dark"] .stock-cue__dot, :root:not([data-theme="light"]) .stock-cue__dot { background: #E3A552; }
+      @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .stock-cue__dot { background: #B8741A; } }
+      .size-cue { color: var(--ink); }
+      .size-cue__tick { font-weight: 700; color: #1E7A4D; }
+      :root[data-theme="dark"] .size-cue__tick, :root:not([data-theme="light"]) .size-cue__tick { color: #7FD3A4; }
+      @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .size-cue__tick { color: #1E7A4D; } }
+      /* S2.3 type floor: readable labels at least 0.72rem (11.5px) */
+      .product-card__col { font-size: 0.72rem; }
+      .limited-pill { font-size: 0.72rem; }
+      .pay-badge { font-size: 0.72rem; }
+      .express__label { font-size: 0.72rem; }
+      .tray-peek__cta { font-size: 0.72rem; }
+      .model-badge { font-size: 0.72rem; }
+      .pdp-reviews__badge { font-size: 0.72rem; }
+      .qa__kicker { font-size: 0.72rem; }
+      .size-filter__label { font-size: 0.72rem; }
+      @media (max-width: 899px) { .product-card__actions .card-action-btn--quick { font-size: 0.72rem; } }
+      @media (max-width: 359px) { .product-card__actions .card-action-btn--quick { font-size: 0.72rem; letter-spacing: 0.04em; } }
+      /* S2.1 inline second-set strip */
+      .bag-offer { margin: 0.9rem 0 0.2rem; padding: 0.8rem 0 0.2rem; border-top: 1px solid var(--border); }
+      .bag-offer[hidden] { display: none; }
+      .bag-offer__title { margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--ink); }
+      .bag-offer__title em { font-style: normal; color: var(--accent); }
+      .bag-offer__sub { margin: 0.15rem 0 0.6rem; font-size: 0.78rem; color: var(--ink-muted); }
+      .bag-offer__row { display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.4rem; -webkit-overflow-scrolling: touch; }
+      .bag-offer__card { flex: 0 0 132px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 0.3rem; padding: 0.45rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+      .bag-offer__card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; display: block; }
+      .bag-offer__name { margin: 0; font-size: 0.78rem; line-height: 1.3; font-weight: 600; color: var(--ink); }
+      .bag-offer__price { margin: 0; font-size: 0.78rem; color: var(--ink); }
+      .bag-offer__price s { color: var(--ink-muted); margin-left: 0.25rem; }
+      .bag-offer__size { margin: 0; font-size: 0.72rem; color: var(--ink-muted); }
+      .bag-offer__pick { display: grid; gap: 0.25rem; }
+      .bag-offer__pick label { display: grid; gap: 0.1rem; font-size: 0.72rem; color: var(--ink-muted); }
+      .bag-offer__pick select { width: 100%; min-height: 36px; font-size: 0.8125rem; border: 1px solid var(--border-strong); border-radius: 3px; background: var(--surface); color: var(--ink); }
+      .bag-offer__note { margin: 0; font-size: 0.72rem; line-height: 1.3; color: #9A134A; }
+      :root[data-theme="dark"] .bag-offer__note, :root:not([data-theme="light"]) .bag-offer__note { color: #F2A7C3; }
+      @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .bag-offer__note { color: #9A134A; } }
+      .bag-offer__add { margin-top: auto; min-height: 40px; border: 0; border-radius: 3px; background: var(--ink); color: var(--bg); font: inherit; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+      .bag-offer__add:disabled { opacity: 0.5; cursor: not-allowed; }
+      .bag-added { margin: 0 0 0.6rem; font-size: 0.8125rem; font-weight: 600; color: var(--ink); }
+      .bag-added[hidden] { display: none; }
+      /* S2.4 PDP */
+      .pdp-trust { margin: 0.6rem 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--ink-muted); text-align: center; }
+      .pdp-trust + .pdp-delivery { margin-top: 0.25rem; }
+      .fit-guide { margin: 0 0 0.8rem; padding: 0.7rem 0.8rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-soft, transparent); }
+      .fit-guide p { margin: 0.2rem 0; }
+      .fit-guide__model { font-size: 0.78rem; color: var(--ink-muted); }
+      .recent { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+      .recent[hidden] { display: none; }
+      .recent__title { margin: 0 0 0.6rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+      .recent__row { display: flex; gap: 0.7rem; overflow-x: auto; padding-bottom: 0.3rem; }
+      .recent__card { flex: 0 0 112px; display: flex; flex-direction: column; gap: 0.25rem; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+      .recent__card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; display: block; }
+      .recent__name { font-size: 0.75rem; line-height: 1.3; }
+      .recent__price { font-size: 0.75rem; color: var(--ink-muted); }
+      .pdp-sticky { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.9rem calc(0.6rem + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--border); box-shadow: 0 -8px 24px rgba(20, 12, 17, 0.12); transform: translateY(110%); transition: transform 220ms var(--ease); }
+      .pdp-sticky.is-visible { transform: translateY(0); }
+      .pdp-sticky[hidden] { display: none; }
+      .pdp-sticky__info { flex: 1 1 auto; min-width: 0; }
+      .pdp-sticky__name { margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .pdp-sticky__meta { margin: 0.1rem 0 0; font-size: 0.75rem; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .pdp-sticky__btn { flex: none; min-height: 46px; padding: 0 1.1rem; border: 0; border-radius: 3px; background: #1F131B; color: #FFFFFF; font: inherit; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+      :root[data-theme="dark"] .pdp-sticky__btn, :root:not([data-theme="light"]) .pdp-sticky__btn { background: #F7F2EE; color: #140F12; }
+      @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .pdp-sticky__btn { background: #1F131B; color: #FFFFFF; } }
+      .pdp-sticky__btn[aria-disabled="true"] { opacity: 0.75; }
+      @media (min-width: 768px) { .pdp-sticky { display: none !important; } }
+      @media (prefers-reduced-motion: reduce) { .pdp-sticky { transition: none; } }
+      /* S2.1 compact strip: sits above the bag lines so the 1-tap + Add stays clear of the checkout tray */
+      .bag-offer { margin: 0.75rem 0 0.4rem; padding: 0.65rem 0 0.1rem; }
+      .bag-offer__sub { margin-bottom: 0.5rem; }
+      .bag-offer__card { flex: 0 0 236px; display: grid; grid-template-columns: 62px minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 0.6rem; row-gap: 0.15rem; align-items: start; }
+      .bag-offer__card img { grid-column: 1; grid-row: 1 / span 4; width: 62px; aspect-ratio: 4 / 5; }
+      .bag-offer__name, .bag-offer__price, .bag-offer__size, .bag-offer__pick, .bag-offer__note, .bag-offer__add { grid-column: 2; }
+      .bag-offer__add { width: 100%; min-height: 38px; margin-top: 0.25rem; align-self: end; }
+      .bag-offer__row { gap: 0.5rem; }
+          @media (max-width: 767px) { .pdp-modal { padding-bottom: 84px; } }
+      .pdp-info { padding-bottom: 0.5rem; }
+</style>
 </head>
 <body>
   <!-- Sleek Plum-Ink Announcement Bar -->
@@ -3071,11 +3185,11 @@
 
       <nav class="nav-desktop" aria-label="Primary navigation">
         <a href="#shop-all" data-shop-all>Shop All</a>
-        <a href="#shop" data-nav-col="All Hours">All Hours</a>
-        <a href="#shop" data-nav-col="Cupid's Muse">Cupid's Muse</a>
-        <a href="#shop" data-nav-col="Signature">Signature</a>
-        <a href="#shop" data-nav-col="Forever Summer">Forever Summer</a>
-        <a href="#shop" data-nav-col="Sunday Selection">Sunday Selection</a>
+        <a href="#shop" data-nav-col="All Hours" class="nav-has-desc"><span class="nav-name">All Hours</span><span class="nav-desc">Ribbed Loungewear</span></a>
+        <a href="#shop" data-nav-col="Cupid's Muse" class="nav-has-desc"><span class="nav-name">Cupid's Muse</span><span class="nav-desc">New Drop · Lace Balcony</span></a>
+        <a href="#shop" data-nav-col="Signature" class="nav-has-desc"><span class="nav-name">Signature</span><span class="nav-desc">Classic Lace Balcony Sets</span></a>
+        <a href="#shop" data-nav-col="Forever Summer" class="nav-has-desc"><span class="nav-name">Forever Summer</span><span class="nav-desc">Bright Plunge Sets</span></a>
+        <a href="#shop" data-nav-col="Sunday Selection" class="nav-has-desc"><span class="nav-name">Sunday Selection</span><span class="nav-desc">Soft Sets + Scrunchie</span></a>
         <a href="#collection/most-loved" data-nav-col="Most Loved">Most Loved</a>
       </nav>
 
@@ -3273,6 +3387,8 @@
           <span class="result-count" id="resultCount">Showing 14 sets</span>
         </div>
 
+        <form class="shop-search" id="shopSearchForm" role="search" autocomplete="off"><div class="shop-search__field"><svg class="shop-search__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr-only" for="shopSearchInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Search sets by shade, style or size</label><input type="search" id="shopSearchInput" placeholder="Search shade, style or size (e.g. mint, balcony, 34DD)" enterkeyhint="search" /><button type="button" class="shop-search__clear" id="shopSearchClear" data-search-clear aria-label="Clear search" hidden>&times;</button></div></form>
+        <p class="search-status" id="shopSearchStatus" role="status" hidden></p>
         <div class="filter-bar">
           <div class="filter-pills" id="collectionFilterPills" role="group" aria-label="Filter by collection"></div>
         </div>
@@ -3298,8 +3414,8 @@
     <div id="homeView">
     <section class="hero" aria-label="Introduction">
       <div class="hero__stage">
-        <img class="hero__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="Shade campaign backdrop" aria-hidden="true" />
-        <img class="hero__img" src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="Model wearing the Candy Blue lace balcony bra and thong, full length against a bright white panelled wall" width="3703" height="4800" />
+        <img class="hero__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/IMG_2467.jpg" alt="Shade campaign backdrop" aria-hidden="true" />
+        <img class="hero__img" src="https://www.shadelingerie.com/cdn/shop/files/IMG_2467.jpg" alt="Model wearing a black lace Shade bra and thong, standing in a bright panelled room" width="2000" height="2665" />
         <div class="hero__scrim" aria-hidden="true"></div>
         <div class="hero__content">
           <div class="hero__copy">
@@ -3400,12 +3516,12 @@
           </a>
         </div>
         <div class="ig-strip__grid">
-          <a class="ig-strip__tile" href="https://www.instagram.com/shadelingerie_/" target="_blank" rel="noopener noreferrer"><img src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="Candy Blue Balcony Set" loading="lazy" /></a>
-          <a class="ig-strip__tile" href="https://www.instagram.com/shadelingerie_/" target="_blank" rel="noopener noreferrer"><img src="https://www.shadelingerie.com/cdn/shop/files/339EE8B9-0989-4BB9-84AE-1FA30823A60F.jpg" alt="Sugared Raspberry Balcony Set" loading="lazy" /></a>
-          <a class="ig-strip__tile" href="https://www.instagram.com/shadelingerie_/" target="_blank" rel="noopener noreferrer"><img src="https://www.shadelingerie.com/cdn/shop/files/032DE3F7-CA72-4A64-B052-6B96D0A7EC72.jpg" alt="Morning Mint Bra, Thong and Scrunchie" loading="lazy" /></a>
-          <a class="ig-strip__tile" href="https://www.instagram.com/shadelingerie_/" target="_blank" rel="noopener noreferrer"><img src="https://www.shadelingerie.com/cdn/shop/files/527FE11C-8D29-48A7-8467-BC8C843EF922.jpg" alt="Teddy Brown Bra, Thong and Scrunchie" loading="lazy" /></a>
-          <a class="ig-strip__tile" href="https://www.instagram.com/shadelingerie_/" target="_blank" rel="noopener noreferrer"><img src="https://www.shadelingerie.com/cdn/shop/files/image00019.jpg" alt="Dream Blue Cropped T-shirt, Thong and Scrunchie" loading="lazy" /></a>
-          <a class="ig-strip__tile" href="https://www.instagram.com/shadelingerie_/" target="_blank" rel="noopener noreferrer"><img src="https://www.shadelingerie.com/cdn/shop/files/B79ABE0D-84F9-4FD5-9B93-9FEA7C2F3598.jpg" alt="Morning Mint Bra, Boxer and Scrunchie" loading="lazy" /></a>
+          <a class="ig-strip__tile" href="https://www.instagram.com/p/DTSjLB3CO7w/" target="_blank" rel="noopener noreferrer"><img src="./ig/post_2026-01-09_DTSjLB3CO7w.jpg" alt="Dream Blue mirror selfie from the Shade community on Instagram" loading="lazy" /></a>
+          <a class="ig-strip__tile" href="https://www.instagram.com/p/DTQQ3w0CJUY/" target="_blank" rel="noopener noreferrer"><img src="./ig/post_2026-01-08_DTQQ3w0CJUY.jpg" alt="Mint All Hours mirror selfie from the Shade community on Instagram" loading="lazy" /></a>
+          <a class="ig-strip__tile" href="https://www.instagram.com/p/DV6hZu0CFCg/" target="_blank" rel="noopener noreferrer"><img src="./ig/post_2026-03-15_DV6hZu0CFCg.jpg" alt="Black All Hours set on a sofa, from the Shade community on Instagram" loading="lazy" /></a>
+          <a class="ig-strip__tile" href="https://www.instagram.com/p/DUiNYubjAdd/" target="_blank" rel="noopener noreferrer"><img src="./ig/post_2026-02-09_DUiNYubjAdd.jpg" alt="Teddy Brown set in an apartment, from the Shade community on Instagram" loading="lazy" /></a>
+          <a class="ig-strip__tile" href="https://www.instagram.com/p/DTc3K9JCM8j/" target="_blank" rel="noopener noreferrer"><img src="./ig/post_2026-01-13_DTc3K9JCM8j.jpg" alt="Black All Hours lounge set on a sofa, from the Shade community on Instagram" loading="lazy" /></a>
+          <a class="ig-strip__tile" href="https://www.instagram.com/p/DSH4x6pCP10/" target="_blank" rel="noopener noreferrer"><img src="./ig/post_2025-12-11_DSH4x6pCP10.jpg" alt="Cupid's Muse blue set, creator shot from the Shade community on Instagram" loading="lazy" /></a>
         </div>
       </div>
     </section>
@@ -3530,16 +3646,18 @@
       </button>
     </div>
     <div class="drawer__body">
+      <form class="menu-search shop-search" id="menuSearchForm" role="search" autocomplete="off"><div class="shop-search__field"><svg class="shop-search__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr-only" for="menuSearchInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Search sets</label><input type="search" id="menuSearchInput" placeholder="Search shade, style or size" enterkeyhint="search" /><button type="button" class="shop-search__clear" data-search-clear aria-label="Clear search" hidden>&times;</button></div><button type="submit" class="shop-search__go">Search</button></form>
       <nav class="mobile-nav-list" aria-label="Mobile navigation">
         <a href="#shop-all" data-shop-all>Shop All <span>→</span></a>
-        <a href="#shop" data-mobile-col="All Hours">All Hours <span>→</span></a>
-        <a href="#shop" data-mobile-col="Cupid's Muse">Cupid's Muse <span>→</span></a>
-        <a href="#shop" data-mobile-col="Signature">Signature <span>→</span></a>
-        <a href="#shop" data-mobile-col="Forever Summer">Forever Summer <span>→</span></a>
-        <a href="#shop" data-mobile-col="Sunday Selection">Sunday Selection <span>→</span></a>
+        <a href="#shop" data-mobile-col="All Hours" class="nav-has-desc"><span class="nav-txt"><span class="nav-name">All Hours</span><span class="nav-desc">Ribbed Loungewear</span></span> <span>→</span></a>
+        <a href="#shop" data-mobile-col="Cupid's Muse" class="nav-has-desc"><span class="nav-txt"><span class="nav-name">Cupid's Muse</span><span class="nav-desc">New Drop · Lace Balcony</span></span> <span>→</span></a>
+        <a href="#shop" data-mobile-col="Signature" class="nav-has-desc"><span class="nav-txt"><span class="nav-name">Signature</span><span class="nav-desc">Classic Lace Balcony Sets</span></span> <span>→</span></a>
+        <a href="#shop" data-mobile-col="Forever Summer" class="nav-has-desc"><span class="nav-txt"><span class="nav-name">Forever Summer</span><span class="nav-desc">Bright Plunge Sets</span></span> <span>→</span></a>
+        <a href="#shop" data-mobile-col="Sunday Selection" class="nav-has-desc"><span class="nav-txt"><span class="nav-name">Sunday Selection</span><span class="nav-desc">Soft Sets + Scrunchie</span></span> <span>→</span></a>
         <a href="#collection/most-loved" data-mobile-col="Most Loved">Most Loved <span>→</span></a>
-        <a href="#gifting" data-mobile-anchor="true">Luxury Gift Box <span>→</span></a>
+        <a href="#gifting" data-mobile-anchor="true">Luxury Gift Box (£2) <span>→</span></a>
         <a href="#account" data-account-link class="mobile-nav-account">My Account <span class="acct-pill" data-size-pill hidden></span> <span>→</span></a>
+        <a href="#account/orders" data-account-link data-menu-close class="mobile-nav-track">Track an Order <span>→</span></a>
       </nav>
     </div>
     <div class="drawer__foot" style="font-size:0.8125rem;color:var(--ink-muted);">
@@ -3556,6 +3674,7 @@
       </button>
     </div>
     <div class="drawer__body">
+      <p class="bag-added" id="bagAddedNote" role="status" hidden></p>
       <div class="delivery-meter" aria-live="polite">
         <p class="delivery-meter__text" id="deliveryText">£50.00 away from free UK delivery</p>
         <div class="delivery-meter__track">
@@ -3569,6 +3688,8 @@
         <p style="font-size:0.875rem;margin-bottom:1.25rem;">Find your shade and add a set to unlock free UK delivery over £50.</p>
         <button type="button" class="btn btn--ink" id="bagContinueBtn">Browse sets</button>
       </div>
+
+      <section class="bag-offer" id="bagOfferStrip" aria-labelledby="bagOfferTitle" hidden></section>
 
       <div class="bag-items" id="bagItems"></div>
 
@@ -3638,6 +3759,7 @@
           <div class="pdp-picker" id="pdpPicker"></div>
 
           <button type="button" class="btn btn--primary" id="pdpAddBtn" style="width:100%;">Add to Bag</button>
+          <p class="pdp-trust" id="pdpTrust">Order before 1pm for same-day London dispatch · UK &amp; Ireland £2.95 (free over £50) · First return free</p>
           <p class="pdp-delivery">UK &amp; Ireland Standard £2.95 (3-5 days) · Express £5.95 · Free over £50 · International £6.95</p>
 
           <p id="pdpDesc" style="font-size:0.875rem;color:var(--ink-muted);line-height:1.6;"></p>
@@ -3669,6 +3791,12 @@
               <span class="acc-icon" aria-hidden="true">+</span>
             </button>
             <div class="accordion__panel" id="sizeAccPanel" hidden>
+              <div class="fit-guide" id="pdpFitGuide">
+                <h4>UK Size &amp; Fit Helper</h4>
+                <p><strong>UK bra:</strong> 30B to 36DD. <strong>Bottoms:</strong> XS (UK 6) to XXL (UK 16).</p>
+                <p>Between cup sizes in Balcony? Size up for comfort. Bottoms run true to UK size.</p>
+                <p class="fit-guide__model" id="pdpFitModel">Model size confirmed at launch</p>
+              </div>
               <h4>How to measure your bra size</h4>
               <ul>
                 <li><strong>Band:</strong> measure snugly around your ribcage, just under the bust, and round to the nearest even number (30, 32, 34, 36).</li>
@@ -3684,6 +3812,7 @@
                   <tr><td>M</td><td>10</td><td>38-40</td><td>4-6</td><td>10-12</td></tr>
                   <tr><td>L</td><td>12</td><td>42-44</td><td>6-8</td><td>14-16</td></tr>
                   <tr><td>XL</td><td>14</td><td>46-48</td><td>8-10</td><td>18-20</td></tr>
+                  <tr><td>XXL</td><td>16</td><td>50-52</td><td>12-14</td><td>22-24</td></tr>
                 </tbody>
               </table>
               <h4>Band size</h4>
@@ -3706,8 +3835,19 @@
               <p style="margin-top:0.4rem;">Use a tracked return and keep your proof of postage. Refunds are processed within 3 days of your parcel arriving back, and can take up to 10 days to show on your payment method.</p>
             </div>
           </div>
+          <section class="recent" id="pdpRecent" aria-labelledby="pdpRecentTitle" hidden>
+            <h3 class="recent__title" id="pdpRecentTitle">Recently viewed</h3>
+            <div class="recent__row" id="pdpRecentRow"></div>
+          </section>
         </div>
       </div>
+    </div>
+    <div class="pdp-sticky" id="pdpSticky" hidden aria-hidden="true">
+      <div class="pdp-sticky__info">
+        <p class="pdp-sticky__name" id="pdpStickyName"></p>
+        <p class="pdp-sticky__meta" id="pdpStickyMeta"></p>
+      </div>
+      <button type="button" class="pdp-sticky__btn" id="pdpStickyBtn">Add to Bag</button>
     </div>
   </div>
 
@@ -4057,6 +4197,7 @@
       allBtn.setAttribute("aria-pressed", String(!isHome && state.activeShade === "All"));
       allBtn.addEventListener("click", () => { if (isHome) openShopAll("All"); else selectShade("All"); });
       row.appendChild(allBtn);
+      row.classList.add("swatch-row--labelled");
 
       SHADES.forEach((sh) => {
         const btn = document.createElement("button");
@@ -4065,7 +4206,7 @@
         btn.dataset.shade = sh.id;
         btn.setAttribute("aria-label", sh.id);
         btn.setAttribute("aria-pressed", String(!isHome && state.activeShade === sh.id));
-        btn.innerHTML = '<span class="swatch-dot" style="background:' + sh.hex + ';"></span>';
+        btn.innerHTML = '<span class="swatch-dot" style="background:' + sh.hex + ';"></span><span class="swatch-name" aria-hidden="true">' + (sh.id === "Classic Black" ? "Black" : sh.id) + '</span>';
         btn.addEventListener("click", () => { if (isHome) openShopAll(sh.id); else selectShade(sh.id); });
         row.appendChild(btn);
       });
@@ -4316,6 +4457,7 @@
         if (state.activeCollection !== "All" && p.collection !== state.activeCollection) return false;
         if (!productMatchesSizes(p.id, state.activeBraSize, state.activeBottomSize, state.activeTopSize)) return false;
         if (profileFiltersGrid("shop") && !profileMatches(p.id)) return false;
+        if (typeof searchQuery !== "undefined" && searchActive() && !productMatchesSearch(p, searchQuery)) return false;
         return true;
       });
     }
@@ -4683,7 +4825,6 @@
             '<article class="product-card" data-pid="' + p.id + '">' +
               '<div class="product-card__media" data-open-pdp="' + p.id + '">' +
                 (carousel ? cardCarousel(p) : '<div class="card-carousel card-carousel--single"><div class="card-carousel__slide"><img src="' + p.imgs[0] + '" alt="' + p.title + '" loading="lazy" draggable="false" /></div></div>') +
-                (isSparse(p.id) ? '<span class="limited-pill">Limited sizes</span>' : '') +
                 '<button type="button" class="product-card__quick" data-quick-add="' + p.id + '">+ Quick add</button>' +
               '</div>' +
               '<div class="product-card__meta">' +
@@ -4691,6 +4832,8 @@
                 '<span class="tiny-dot" style="background:' + p.dot + ';" title="' + p.shade + '"></span>' +
               '</div>' +
               '<button type="button" class="product-card__title" data-open-pdp="' + p.id + '">' + p.title + '</button>' +
+              '<p class="product-card__sub">' + styleSubtitle(p) + '</p>' +
+              cardCuesHTML(p, grid) +
               '<div class="price-row">' +
                 '<span class="price-now">' + fmt(p.price) + '</span>' +
                 '<span class="price-was">' + fmt(p.compare) + '</span>' +
@@ -4877,6 +5020,9 @@
 
       renderPdpPicker();
       resetPdpAccordions();
+      rememberView(pid);
+      renderRecent(pid);
+      setTimeout(updateSticky, 60);
 
 
       $("#backdrop").classList.add("is-open");
@@ -5224,7 +5370,8 @@
         if (!(qa.sel[0] && qa.sel[1] && comboAvailable(p.id, qa.sel[0], qa.sel[1]))) { sp.prompt.qa = missingPrompt(p.id, qa.sel, qa.style); renderQuickAddStep1(); return; }
         addBagLine(p.id, labelFor(p.id, qa.sel, qa.style), false);
         qa.lastAdded = p.id;
-        renderQuickAddStep2();
+        closeQuickAdd();
+        showBagAfterAdd(p);
       });
     }
 
@@ -5257,6 +5404,7 @@
       if (!pn) { pn = document.createElement("p"); pn.id = "pdpPrompt"; pn.className = "qa__note is-prompt"; pn.setAttribute("role", "status"); add.insertAdjacentElement("afterend", pn); }
       pn.textContent = (sp.prompt && sp.prompt.pdp) || "";
       pn.hidden = !pn.textContent;
+      updateSticky();
     }
     function updatePdpStyleCopy() {
       const p = state.pdpProduct; if (!p) return;
@@ -5574,6 +5722,9 @@
         (totals.offerDiscount ? '<div class="bag-summary-row bag-summary-row--discount" id="bagOfferRow"><span>15% off 2nd set' + (totals.pairs > 1 ? ' (x' + totals.pairs + ')' : '') + ':</span><span>-' + money(totals.offerDiscount) + '</span></div>' : '') +
         (totals.welcomeDiscount ? '<div class="bag-summary-row bag-summary-row--discount" id="bagWelcomeRow"><span>Welcome offer (-10%)</span><span>-' + money(totals.welcomeDiscount) + '</span></div>' : '');
       updateBagBadge();
+      renderBagOfferStrip();
+      const an = $("#bagAddedNote");
+      if (an) { an.hidden = !bagAddedNote || !state.bag.length; an.textContent = bagAddedNote; }
     }
 
     $("#openMenuBtn").addEventListener("click", openMenu);
@@ -5601,10 +5752,7 @@
       addBagLine(p.id, labelFor(p.id, sel, sp.pdpStyle), false);
       qa.lastAdded = p.id;
       closeAllOverlays();
-      renderQuickAddStep2();
-      $("#quickAddSheet").classList.add("is-open");
-      $("#quickAddSheet").setAttribute("aria-hidden", "false");
-      document.body.classList.add("no-scroll");
+      showBagAfterAdd(p);
     });
 
 
@@ -6219,9 +6367,271 @@
       if (window.ResizeObserver) new ResizeObserver(measure).observe(tray);
       measure();
     })();
+    /* ===================== Sprint 2 ===================== */
+    /* S2.5 Quick Search */
+    var searchQuery = "";
+    const SIZE_WORDS = { xs: "XS", s: "S", small: "S", m: "M", medium: "M", l: "L", large: "L", xl: "XL", xxl: "XXL" };
+    function styleWords(p) {
+      const t = (p.title + " " + p.id).toLowerCase();
+      const w = [];
+      if (t.includes("balcony")) w.push("balcony", "balconette", "lace");
+      if (t.includes("plunge")) w.push("plunge");
+      if (BOTTOM_STYLE[p.id]) w.push("brief", "thong");
+      else if (t.includes("boxer")) w.push("boxer");
+      else w.push("thong");
+      if (t.includes("scrunchie")) w.push("scrunchie");
+      if (/cropped|vest|t-shirt|tee/.test(t)) w.push("lounge", "loungewear", "ribbed", "crop");
+      if (t.includes("vest")) w.push("vest");
+      if (/t-shirt|tee/.test(t)) w.push("tee", "t-shirt", "tshirt");
+      if (p.collection === "Sunday Selection" || p.collection === "All Hours") w.push("soft");
+      return w;
+    }
+    function styleSubtitle(p) {
+      const t = (p.title + " " + p.id).toLowerCase();
+      if (t.includes("balcony")) return BOTTOM_STYLE[p.id] ? "Balcony · Thong or Brief" : "Balcony · Thong";
+      if (t.includes("plunge")) return "Plunge · Thong";
+      if (t.includes("boxer")) return "Boxer Set + Scrunchie";
+      if (/vest/.test(t)) return "Ribbed Vest Set + Scrunchie";
+      if (/t-shirt|tee/.test(t)) return "Ribbed Tee Set + Scrunchie";
+      if (t.includes("scrunchie")) return "Soft Set + Scrunchie";
+      return p.collection;
+    }
+    function sizeTokenMatch(p, tok) {
+      const o = sizeOptions(p.id);
+      const up = tok.toUpperCase();
+      if (/^\d{2}[A-Z]{1,2}$/.test(up)) {
+        if (!hasBraGroup(p.id)) return false;
+        return o[0][1].some((v) => v[0].toUpperCase() === up) && valueAvailable(p.id, 0, o[0][1].find((v) => v[0].toUpperCase() === up)[0], [null, null]);
+      }
+      const bw = SIZE_WORDS[tok.toLowerCase()];
+      if (bw) {
+        const gi = o[1][1].some((v) => v[0] === bw) ? 1 : (o[0][1].some((v) => v[0] === bw) ? 0 : -1);
+        return gi >= 0 && valueAvailable(p.id, gi, bw, [null, null]);
+      }
+      const m = tok.toLowerCase().match(/^uk(\d{1,2})$/);
+      if (m) {
+        const map = { "6": "XS", "8": "S", "10": "M", "12": "L", "14": "XL", "16": "XXL" };
+        const b = map[m[1]];
+        return !!b && o[1][1].some((v) => v[0] === b) && valueAvailable(p.id, 1, b, [null, null]);
+      }
+      return null;
+    }
+    function productMatchesSearch(p, q) {
+      const toks = q.toLowerCase().replace(/[^a-z0-9+\s-]/g, " ").split(/[\s+]+/).filter(Boolean);
+      if (!toks.length) return true;
+      const hay = [p.title, p.id.replace(/-/g, " "), shadeName(p), p.shade, p.collection].join(" ").toLowerCase() + " " + styleWords(p).join(" ");
+      // join shade two-word phrases naturally contained in hay
+      return toks.every((tok) => {
+        const sz = sizeTokenMatch(p, tok);
+        if (sz !== null) return sz;
+        if (tok === "black") return /black/.test(hay);
+        return hay.includes(tok);
+      });
+    }
+    function searchActive() { return searchQuery.trim().length > 0; }
+
+    function syncSearchInputs() {
+      ["#shopSearchInput", "#menuSearchInput"].forEach((sel) => { const el = $(sel); if (el && el.value !== searchQuery) el.value = searchQuery; });
+      document.querySelectorAll("[data-search-clear]").forEach((b) => { b.hidden = !searchActive(); });
+      const st = $("#shopSearchStatus");
+      if (st) {
+        if (searchActive()) {
+          const n = getFilteredProducts().length;
+          st.hidden = false;
+          st.textContent = n + (n === 1 ? " set matches" : " sets match") + ' "' + searchQuery.trim() + '"';
+        } else { st.hidden = true; st.textContent = ""; }
+      }
+    }
+    function setSearch(q, rerender) {
+      searchQuery = q;
+      if (rerender !== false) { renderProducts(); }
+      syncSearchInputs();
+    }
+    function bindSearch() {
+      const shop = $("#shopSearchInput"), menu = $("#menuSearchInput");
+      if (shop) {
+        shop.addEventListener("input", () => setSearch(shop.value));
+        $("#shopSearchForm").addEventListener("submit", (e) => { e.preventDefault(); shop.blur(); });
+      }
+      if (menu) {
+        menu.addEventListener("input", () => { searchQuery = menu.value; document.querySelectorAll("[data-search-clear]").forEach((b) => { b.hidden = !searchActive(); }); });
+        $("#menuSearchForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          searchQuery = menu.value;
+          closeAllOverlays();
+          state.activeShade = "All"; state.activeCollection = "All";
+          openShopAll();
+          setTimeout(() => { setSearch(searchQuery); const g = $("#productGrid"); if (g) scrollToEl(g.closest("section") || g); }, 60);
+        });
+      }
+      document.querySelectorAll("[data-search-clear]").forEach((b) => b.addEventListener("click", () => {
+        setSearch("");
+        const inp = b.closest("form").querySelector("input"); if (inp) inp.focus();
+      }));
+      document.querySelectorAll("[data-menu-close]").forEach((a) => a.addEventListener("click", () => { setTimeout(closeAllOverlays, 0); }));
+    }
+
+    /* S2.3 card helpers */
+    function shopperSizeForCards(grid) {
+      const where = grid && grid.id === "collectionPageGrid" ? "collection" : "shop";
+      if (where === "shop" && (state.activeBraSize !== "All" || state.activeBottomSize !== "All" || (state.activeTopSize && state.activeTopSize !== "All")))
+        return { bra: state.activeBraSize, bottom: state.activeBottomSize, top: state.activeTopSize || "All" };
+      if (profile.bra || profile.bottom) return { bra: profile.bra || "All", bottom: profile.bottom || "All", top: "All" };
+      // explicit search by size
+      return null;
+    }
+
+    function cardCuesHTML(p, grid) {
+      const cues = [];
+      if (isSparse(p.id)) cues.push('<span class="stock-cue"><span class="stock-cue__dot" aria-hidden="true"></span>Limited sizes</span>');
+      const sz = shopperSizeForCards(grid);
+      if (sz && productMatchesSizes(p.id, sz.bra || "All", sz.bottom || "All", sz.top || "All")) cues.push('<span class="size-cue"><span class="size-cue__tick" aria-hidden="true">&#10003;</span>In your size</span>');
+      return cues.length ? '<div class="card-cues">' + cues.join("") + '</div>' : '';
+    }
+
+    /* S2.1 inline second set strip in the bag */
+    var bagAddedNote = "";
+    function bagLineSizes(item) {
+      // label format: "Bra 34C · Thong M"
+      const parts = String(item.size || "").split(" · ");
+      const val = (x) => { const m = String(x || "").trim().split(" "); return m[m.length - 1] || null; };
+      return parts.length >= 2 ? [val(parts[0]), val(parts[1])] : [null, null];
+    }
+    function bagOfferSize() {
+      const pref = preferredSizes();
+      if (pref && (pref.bra || pref.bottom || pref.top)) return { a: pref.bra || pref.top || null, b: pref.bottom || null };
+      if (state.bag.length === 1) { const s = bagLineSizes(state.bag[0]); return { a: s[0], b: s[1] }; }
+      return { a: null, b: null };
+    }
+    function renderBagOfferStrip() {
+      const box = $("#bagOfferStrip");
+      if (!box) return;
+      const totals = bagTotals();
+      const show = totals.sets === 1 && !totals.offerActive;
+      box.hidden = !show;
+      if (!show) { box.innerHTML = ""; return; }
+      const inBag = state.bag[0].id;
+      const want = bagOfferSize();
+      const picks = offerPicks(inBag).filter((p) => {
+        const o = sizeOptions(p.id);
+        const a = want.a && o[0][1].some((v) => v[0] === want.a) ? want.a : null;
+        const b = want.b && o[1][1].some((v) => v[0] === want.b) ? want.b : null;
+        if (want.a && want.b) return !!(a && b && comboAvailable(p.id, a, b));
+        return stockStats(p.id).avail > 0;
+      }).slice(0, 3);
+      if (!picks.length) { box.hidden = true; return; }
+      const sizeLabel = [want.a, want.b].filter(Boolean).join(" + ");
+      box.innerHTML = '<p class="bag-offer__title" id="bagOfferTitle">Add a 2nd set · <em>15% off that set</em></p>' +
+        '<p class="bag-offer__sub">' + (sizeLabel ? "In your size " + sizeLabel + ". " : "") + "Two sets also unlock free UK &amp; Ireland delivery.</p>" +
+        '<div class="bag-offer__row">' + picks.map((p, i) => {
+          const o = sizeOptions(p.id);
+          const a = want.a && o[0][1].some((v) => v[0] === want.a) ? want.a : null;
+          const b = want.b && o[1][1].some((v) => v[0] === want.b) ? want.b : null;
+          const prefilled = !!(a && b && comboAvailable(p.id, a, b));
+          const selHtml = (gi, v) => '<label>' + o[gi][0] + '<select data-bo-sel="' + i + '-' + gi + '"><option value="">Select</option>' +
+            o[gi][1].map((x) => { const ok = valueAvailable(p.id, gi, x[0], [null, null]); return '<option value="' + x[0] + '"' + (ok ? '' : ' disabled') + (ok && v === x[0] ? ' selected' : '') + '>' + x[0] + (ok ? '' : ' (sold out)') + '</option>'; }).join("") + '</select></label>';
+          return '<div class="bag-offer__card" data-bo-card="' + i + '" data-bo-pid="' + p.id + '"><img src="' + p.imgs[0] + '" alt="' + p.title + '" loading="lazy" />' +
+            '<p class="bag-offer__name">' + p.title + '</p>' +
+            '<p class="bag-offer__price"><strong>' + money(r2(p.price * 0.85)) + '</strong><s>' + money(p.price) + '</s></p>' +
+            (prefilled ? '<p class="bag-offer__size">Your size: ' + labelFor(p.id, [a, b], null) + '</p>' : '<div class="bag-offer__pick">' + selHtml(0, a) + selHtml(1, b) + '</div>') +
+            '<button type="button" class="bag-offer__add" data-bo-add="' + i + '"' + (prefilled ? ' data-bo-a="' + a + '" data-bo-b="' + b + '"' : ' disabled') + '>+ Add</button></div>';
+        }).join("") + '</div>';
+      const sync = (i) => {
+        const aEl = box.querySelector('[data-bo-sel="' + i + '-0"]'), bEl = box.querySelector('[data-bo-sel="' + i + '-1"]');
+        if (!aEl) return;
+        box.querySelector('[data-bo-add="' + i + '"]').disabled = !(aEl.value && bEl.value);
+      };
+      picks.forEach((p, i) => sync(i));
+      box.querySelectorAll("[data-bo-sel]").forEach((sEl) => sEl.addEventListener("change", () => sync(sEl.dataset.boSel.split("-")[0])));
+      box.querySelectorAll("[data-bo-add]").forEach((btn) => btn.addEventListener("click", () => {
+        const i = btn.dataset.boAdd;
+        const card = box.querySelector('[data-bo-card="' + i + '"]');
+        const p = PRODUCTS.find((x) => x.id === card.dataset.boPid);
+        const aEl = box.querySelector('[data-bo-sel="' + i + '-0"]');
+        const a = aEl ? aEl.value : btn.dataset.boA;
+        const b = aEl ? box.querySelector('[data-bo-sel="' + i + '-1"]').value : btn.dataset.boB;
+        if (!a || !b) return;
+        if (!comboAvailable(p.id, a, b)) { showToast("That size combination is sold out. Please pick another."); return; }
+        addBagLine(p.id, labelFor(p.id, [a, b], null), true);
+        bagAddedNote = "";
+        renderBag();
+        showToast(p.title + " added · 15% off your 2nd set");
+        const body = $("#bagDrawer .drawer__body"); if (body) body.scrollTop = 0;
+      }));
+    }
+    function showBagAfterAdd(p) {
+      bagAddedNote = p ? "✓ Added to your bag: " + p.title : "";
+      openBag();
+      const body = $("#bagDrawer .drawer__body"); if (body) body.scrollTop = 0;
+    }
+
+    /* S2.4 recently viewed */
+    var recentIds = [];
+    try { const r = JSON.parse(localStorage.getItem("shade_recent_views") || "[]"); if (Array.isArray(r)) recentIds = r.filter((id) => PRODUCTS.some((p) => p.id === id)); } catch (e) {}
+    function rememberView(pid) {
+      recentIds = [pid].concat(recentIds.filter((id) => id !== pid)).slice(0, 8);
+      try { localStorage.setItem("shade_recent_views", JSON.stringify(recentIds)); } catch (e) {}
+    }
+    function renderRecent(pid) {
+      const sec = $("#pdpRecent"), row = $("#pdpRecentRow");
+      if (!sec || !row) return;
+      const others = recentIds.filter((id) => id !== pid).map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
+      const show = recentIds.length >= 2 && others.length >= 1;
+      sec.hidden = !show;
+      if (!show) { row.innerHTML = ""; return; }
+      row.innerHTML = others.map((p) => '<button type="button" class="recent__card" data-recent="' + p.id + '"><img src="' + p.imgs[0] + '" alt="' + p.title + '" loading="lazy" /><span class="recent__name">' + p.title + '</span><span class="recent__price">' + fmt(p.price) + '</span></button>').join("");
+      row.querySelectorAll("[data-recent]").forEach((b) => b.addEventListener("click", () => openPdp(b.dataset.recent)));
+    }
+
+    /* S2.4 sticky mobile Add to Bag bar */
+    function stickySizeText() {
+      const p = state.pdpProduct; if (!p) return "";
+      const sel = sp.pdpSel || [null, null];
+      if (sel[0] && sel[1] && comboAvailable(p.id, sel[0], sel[1])) return labelFor(p.id, sel, sp.pdpStyle);
+      return "Select size";
+    }
+    function updateSticky() {
+      const bar = $("#pdpSticky"), p = state.pdpProduct, add = $("#pdpAddBtn");
+      if (!bar || !p || !add) return;
+      const mobile = window.innerWidth < 768;
+      const open = $("#pdpModalWrap").classList.contains("is-open");
+      if (!mobile || !open) { bar.classList.remove("is-visible"); bar.hidden = true; bar.setAttribute("aria-hidden", "true"); return; }
+      bar.hidden = false;
+      const modal = $("#pdpModal");
+      const past = add.getBoundingClientRect().bottom < modal.getBoundingClientRect().top + 4;
+      bar.classList.toggle("is-visible", past);
+      bar.setAttribute("aria-hidden", String(!past));
+      btn_inert(bar, !past);
+      $("#pdpStickyName").textContent = p.title;
+      $("#pdpStickyMeta").textContent = fmt(p.price) + " · " + stickySizeText();
+      const ready = sp.pdpSel && sp.pdpSel[0] && sp.pdpSel[1] && comboAvailable(p.id, sp.pdpSel[0], sp.pdpSel[1]);
+      $("#pdpStickyBtn").setAttribute("aria-disabled", String(!ready));
+    }
+    function btn_inert(bar, off) { bar.querySelectorAll("button").forEach((b) => { if (off) b.setAttribute("tabindex", "-1"); else b.removeAttribute("tabindex"); }); }
+    (function bindSticky() {
+      const modal = $("#pdpModal");
+      if (modal) modal.addEventListener("scroll", () => updateSticky(), { passive: true });
+      window.addEventListener("resize", updateSticky);
+      const sb = $("#pdpStickyBtn");
+      if (sb) sb.addEventListener("click", () => {
+        const p = state.pdpProduct; if (!p) return;
+        const sel = sp.pdpSel;
+        if (!(sel[0] && sel[1] && comboAvailable(p.id, sel[0], sel[1]))) {
+          const pk = $("#pdpPicker");
+          if (pk) pk.scrollIntoView({ block: "center", behavior: "smooth" });
+          setTimeout(() => { $("#pdpAddBtn").click(); }, 350);
+          return;
+        }
+        $("#pdpAddBtn").click();
+      });
+      const wrap = $("#pdpModalWrap");
+      if (wrap && window.MutationObserver) new MutationObserver(() => setTimeout(updateSticky, 30)).observe(wrap, { attributes: true, attributeFilter: ["class"] });
+    })();
+
+    bindSearch();
 </script>
 
-  <!-- Quick Add sheet (step 1: two sizes, step 2: second set offer) -->
+  <!-- Quick Add sheet -->
   <div class="qa" id="quickAddSheet" aria-hidden="true">
     <div class="qa__backdrop" data-qa-close></div>
     <div class="qa__panel" role="dialog" aria-modal="true" aria-labelledby="qaHeading" id="qaPanel">
@@ -6242,3 +6652,4 @@
   </div>
 </body>
 </html>
+

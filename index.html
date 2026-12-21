@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <script>
     (function () {
@@ -3311,6 +3311,14 @@
       .co-signup--done { border-color: #1E7A4D; }
       .co-done__actions { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem; }
       .co-done__actions .btn { width: 100%; min-height: 46px; }
+
+      /* v41: keep bottom-sheet CTAs clear of the iOS Safari bottom toolbar tap zone */
+      @media (max-width: 767px) {
+        .qa__panel { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); }
+        .size-pop__panel { padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px)); }
+        #bagDrawer .drawer__foot, #bagTray { padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px)); }
+        .pdp-sticky { padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px)); }
+      }
 </style>
 </head>
 <body>

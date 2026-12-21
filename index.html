@@ -1979,6 +1979,13 @@
         font-style: normal;
         font-display: swap;
       }
+      @font-face {
+        font-family: "Taripang";
+        src: url("./fonts/Taripang.otf") format("opentype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
       .hero__title, .section-title, .display-xl {
         font-family: "Brugty", "Bricolage Grotesque", sans-serif;
         font-weight: 400;
@@ -2009,7 +2016,7 @@
       }
       .section-title.script-title { font-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem); padding-block: 0; }
       .shade-quote__name { font-family: "Louis George Cafe", sans-serif; font-weight: 700; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.005em; }
-      .signoff { font-family: "Louis George Cafe", sans-serif; font-weight: 700; font-style: normal; letter-spacing: 0.01em; line-height: 1.1; margin: var(--s-4) 0 0; }
+      .signoff { font-family: "Taripang", cursive; font-weight: 400; font-style: normal; letter-spacing: 0.01em; line-height: 1.1; margin: var(--s-4) 0 0; }
       .story-band__signoff { color: #FFFFFF; font-size: 1.5rem; }
       .footer__signoff { color: #1F131B; font-size: 1.375rem; margin: 0 0 0.2rem; }
       @media (max-width: 767px) {
@@ -2032,7 +2039,7 @@
       .card-carousel__track::-webkit-scrollbar { display: none; }
       .card-carousel__slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; aspect-ratio: 3 / 4; background: var(--surface-soft); }
       .product-card__media .card-carousel__slide img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 20%; display: block; -webkit-user-drag: none; user-select: none; }
-      .card-carousel__dots { position: absolute; left: 50%; top: 6px; bottom: auto; transform: translateX(-50%); display: flex; gap: 2px; z-index: 4; padding: 2px 4px; border-radius: 999px; background: rgba(255,255,255,0.62); }
+      .card-carousel__dots { position: absolute; left: 50%; bottom: 6px; top: auto; transform: translateX(-50%); display: flex; gap: 2px; z-index: 4; padding: 2px 4px; border-radius: 999px; background: rgba(255,255,255,0.62); }
       .card-carousel__dot { width: 22px; height: 22px; border: 0; padding: 0; background: transparent; display: grid; place-items: center; cursor: pointer; }
       .card-carousel__dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: rgba(31,19,27,0.35); transition: background 200ms, transform 200ms; }
       .card-carousel__dot[aria-current="true"]::before { background: #1F131B; transform: scale(1.25); }
@@ -2712,9 +2719,23 @@
       .size-filter__hint { margin: 0.6rem 0 0; font-size: 0.74rem; color: var(--ink-muted); }
 
       /* v27: Most Loved collection page */
-      .most-loved-head { padding: 2.25rem 0 0.5rem; }
+      .most-loved-head { padding-top: 2.25rem; padding-bottom: 0.5rem; }
       .most-loved-head h1 { margin: 0.3rem 0 0.5rem; }
       .most-loved-head__sub { margin: 0; color: var(--ink-muted); max-width: 34rem; }
+
+      /* v28: Brugty accents for Most Loved and Just Landed (overrides Louis George secondary heading rule) */
+      .section-title.script-title.heading-brugty-sm {
+        font-family: "Taripang", cursive;
+        font-weight: 400;
+        font-size: clamp(2.1rem, 1.7rem + 1.8vw, 2.9rem);
+        line-height: 1.15;
+        letter-spacing: 0;
+        font-synthesis: none;
+      }
+      .signoff { font-size: 2.4rem; letter-spacing: 0; }
+      .story-band__signoff { font-size: 2.6rem; }
+      .footer__signoff { font-size: 2.4rem; }
+      @media (max-width: 767px) { .story-band__signoff { font-size: 2.3rem; } .footer__signoff { font-size: 2.2rem; } }
 </style>
   <script type="application/ld+json">
   {

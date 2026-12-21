@@ -991,7 +991,7 @@
         font-weight: 500;
         line-height: 1.25;
         color: var(--ink);
-        text-align: left;
+        text-align: center;
       }
 
       .product-card__title:hover { color: var(--accent); }
@@ -3258,6 +3258,55 @@
       #shopAllPage .size-banner { margin-bottom: 0.75rem; }
       .shop-collections { margin-top: clamp(2rem, 5vw, 3.5rem); padding-top: clamp(1.5rem, 4vw, 2.5rem); border-top: 1px solid var(--border); }
       .shop-collections .filter-bar { margin-bottom: 0; }
+
+      /* v40: centred card content + Filter by my size + order confirmation */
+      .product-card .price-row { justify-content: center; text-align: center; }
+      .product-card .card-cues { justify-content: center; text-align: center; }
+      .product-card .product-card__actions { justify-content: center; }
+      .product-card .product-card__title { width: 100%; }
+      .size-banner.mysize { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 8px; padding: 0; min-height: 0; border: 0; background: none; margin: 0 0 1rem; }
+      .size-banner.mysize .mysize__btn { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0 0.95rem; border: 1px solid var(--border-strong); border-radius: 999px; background: transparent; color: var(--ink); font-family: inherit; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; text-decoration: none; white-space: nowrap; cursor: pointer; }
+      .size-banner.mysize .mysize__btn:hover { border-color: var(--ink); }
+      .size-banner.mysize .mysize__btn.is-active { background: #1F131B; border-color: #1F131B; color: #FFFFFF; }
+      :root[data-theme="dark"] .size-banner.mysize .mysize__btn.is-active, :root:not([data-theme="light"]) .size-banner.mysize .mysize__btn.is-active { background: #F7F2EE; border-color: #F7F2EE; color: #140F12; }
+      @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .size-banner.mysize .mysize__btn.is-active { background: #1F131B; border-color: #1F131B; color: #FFFFFF; } }
+      .size-banner.mysize .mysize__btn:focus-visible, .size-banner.mysize .mysize__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .size-banner.mysize .mysize__link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 0.2rem; border: 0; background: none; color: var(--ink); font-family: inherit; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      .size-banner.mysize .mysize__note { font-size: 0.78rem; color: var(--ink-muted); }
+      .size-pop { position: fixed; inset: 0; z-index: 170; display: flex; align-items: flex-end; justify-content: center; }
+      .size-pop[hidden] { display: none; }
+      .size-pop__backdrop { position: absolute; inset: 0; background: rgba(10, 7, 9, 0.55); }
+      .size-pop__panel { position: relative; width: 100%; max-width: 460px; padding: 1.5rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); border-radius: 14px 14px 0 0; background: var(--bg); color: var(--ink); box-shadow: 0 -12px 40px rgba(0,0,0,0.35); }
+      @media (min-width: 700px) { .size-pop { align-items: center; padding: 1rem; } .size-pop__panel { border-radius: 10px; padding: 1.75rem; } }
+      .size-pop__close { position: absolute; top: 0.6rem; right: 0.6rem; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+      .size-pop__title { margin: 0 0 0.3rem; font-size: 1.25rem; font-weight: 600; }
+      .size-pop__sub { margin: 0 0 1.1rem; font-size: 0.85rem; color: var(--ink-muted); }
+      .size-pop .size-filter__group { margin-bottom: 0.9rem; }
+      .size-pop__apply { width: 100%; min-height: 48px; margin-top: 0.3rem; border: 1px solid #1F131B; border-radius: 3px; background: #1F131B; color: #FFFFFF; font-family: inherit; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+      :root[data-theme="dark"] .size-pop__apply, :root:not([data-theme="light"]) .size-pop__apply { background: #F7F2EE; border-color: #F7F2EE; color: #140F12; }
+      @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .size-pop__apply { background: #1F131B; border-color: #1F131B; color: #FFFFFF; } }
+      .size-pop__err { margin: 0.5rem 0 0; font-size: 0.8rem; color: #B3261E; }
+      :root[data-theme="dark"] .size-pop__err, :root:not([data-theme="light"]) .size-pop__err { color: #FF9A92; }
+      .co-done { text-align: center; padding: 0.5rem 0 0.25rem; }
+      .co-done__tick { display: inline-grid; place-items: center; width: 48px; height: 48px; margin: 0 0 0.6rem; border-radius: 50%; background: #1E7A4D; color: #fff; font-size: 1.4rem; font-weight: 700; }
+      .co-done__title { margin: 0 0 0.3rem; font-size: 1.4rem; font-weight: 600; }
+      .co-done__meta { margin: 0 0 0.2rem; font-size: 0.85rem; color: var(--ink-muted); }
+      .co-done__lines { margin: 0.9rem 0 0; text-align: left; }
+      .co-signup { margin: 1.1rem 0 0; padding: 1rem; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-soft); text-align: left; }
+      .co-signup h3 { margin: 0 0 0.35rem; font-size: 1.02rem; font-weight: 700; }
+      .co-signup p { margin: 0 0 0.8rem; font-size: 0.84rem; line-height: 1.45; color: var(--ink-muted); }
+      .co-signup label { display: block; margin: 0 0 0.6rem; font-size: 0.8rem; font-weight: 600; }
+      .co-signup input[type="email"], .co-signup input[type="password"] { display: block; width: 100%; min-height: 46px; margin-top: 0.25rem; padding: 0 0.7rem; border: 1px solid var(--border-strong); border-radius: 3px; background: var(--surface, #fff); color: var(--ink); font: inherit; font-size: 16px; box-sizing: border-box; }
+      .co-signup__sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.8rem; }
+      .co-signup__sizes label { margin: 0; }
+      .co-signup__btn { width: 100%; min-height: 48px; border: 1px solid #1F131B; border-radius: 3px; background: #1F131B; color: #FFFFFF; font-family: inherit; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+      :root[data-theme="dark"] .co-signup__btn, :root:not([data-theme="light"]) .co-signup__btn { background: #F7F2EE; border-color: #F7F2EE; color: #140F12; }
+      @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .co-signup__btn { background: #1F131B; border-color: #1F131B; color: #FFFFFF; } }
+      .co-signup__skip { display: block; width: 100%; margin-top: 0.5rem; min-height: 40px; border: 0; background: none; color: var(--ink-muted); font: inherit; font-size: 0.8rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      .co-signup__err { margin: 0.4rem 0 0 !important; color: #B3261E !important; }
+      .co-signup--done { border-color: #1E7A4D; }
+      .co-done__actions { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem; }
+      .co-done__actions .btn { width: 100%; min-height: 46px; }
 </style>
 </head>
 <body>
@@ -3960,6 +4009,20 @@
       </div>
     </div>
   </div>
+
+  <div class="size-pop" id="sizePop" hidden>
+    <div class="size-pop__backdrop" data-size-pop-close></div>
+    <div class="size-pop__panel" role="dialog" aria-modal="true" aria-labelledby="sizePopTitle">
+      <button type="button" class="size-pop__close" data-size-pop-close aria-label="Close size filter">&times;</button>
+      <h2 class="size-pop__title" id="sizePopTitle">Filter by my size</h2>
+      <p class="size-pop__sub">Pick your size and we'll only show sets in stock in your size.</p>
+      <div class="size-filter__group"><label class="size-filter__label" id="sizePopBraLabel" for="sizePopBra">Bra size</label><div class="acct-select"><select id="sizePopBra" aria-labelledby="sizePopBraLabel"></select></div></div>
+      <div class="size-filter__group"><label class="size-filter__label" id="sizePopBottomLabel" for="sizePopBottom">Thong / pant size</label><div class="acct-select"><select id="sizePopBottom" aria-labelledby="sizePopBottomLabel"></select></div></div>
+      <button type="button" class="size-pop__apply" id="sizePopApply">Apply</button>
+      <p class="size-pop__err" id="sizePopErr" role="alert" hidden></p>
+    </div>
+  </div>
+
 
 <script>
     const SHADES = [
@@ -4809,7 +4872,7 @@
     }
     function effectiveSize(where) {
       if (where === "shop" && (state.activeBraSize !== "All" || state.activeBottomSize !== "All")) return { bra: state.activeBraSize !== "All" ? state.activeBraSize : "", bottom: state.activeBottomSize !== "All" ? state.activeBottomSize : "" };
-      if (profileFiltersGrid(where)) return { bra: profile.bra || "", bottom: profile.bottom || "" };
+      if (profileFiltersGrid(where)) { const z = mySizeSource() || {}; return { bra: z.bra || "", bottom: z.bottom || "" }; }
       return null;
     }
     function sizeText(sz) { return [sz.bra, sz.bottom].filter(Boolean).join(" + "); }
@@ -5683,7 +5746,7 @@
         qa.welcome = true;
         renderCheckout();
       });
-      $("#coPayBtn").addEventListener("click", () => showToast("Secure payment opens here on the live store."));
+      $("#coPayBtn").addEventListener("click", () => showOrderConfirmation());
     }
     document.addEventListener("click", (e) => {
       const t = e.target.closest && e.target.closest("[data-co-close]");
@@ -6025,8 +6088,22 @@
     const sizeDraft = { bra: "", bottom: "", style: "none", filter: false };
     function saveProfile() { try { localStorage.setItem("shade_size_profile", JSON.stringify(profile)); } catch (e) {} }
     function profileLabel(p) { const parts = []; if (p.bra) parts.push(p.bra); if (p.bottom) parts.push(p.bottom); return parts.join(" + "); }
-    function profileActive() { return !!(profile.filter && (profile.bra || profile.bottom)); }
-    function profileMatches(pid) { return productMatchesSizes(pid, profile.bra || "All", profile.bottom || "All"); }
+    /* v40: Filter by my size. Signed-in shoppers get their saved size applied automatically; guests choose a size for the session. */
+    let account = null;
+    try { account = JSON.parse(localStorage.getItem("shade_account") || "null"); } catch (e) {}
+    function isSignedIn() { return !!(account && account.signedIn); }
+    function saveAccount() { try { if (account) localStorage.setItem("shade_account", JSON.stringify(account)); else localStorage.removeItem("shade_account"); } catch (e) {} }
+    let guestSize = null;
+    try { const g = JSON.parse(sessionStorage.getItem("shade_guest_size") || "null"); if (g && (g.bra || g.bottom)) guestSize = { bra: g.bra || "", bottom: g.bottom || "" }; } catch (e) {}
+    function saveGuestSize() { try { if (guestSize) sessionStorage.setItem("shade_guest_size", JSON.stringify(guestSize)); else sessionStorage.removeItem("shade_guest_size"); } catch (e) {} }
+    function mySizeSource() {
+      if (isSignedIn() && (profile.bra || profile.bottom)) return { bra: profile.bra || "", bottom: profile.bottom || "", signedIn: true };
+      if (!isSignedIn() && guestSize && (guestSize.bra || guestSize.bottom)) return { bra: guestSize.bra || "", bottom: guestSize.bottom || "", signedIn: false };
+      return null;
+    }
+    function mySizeLabel(z) { return [z.bra, z.bottom].filter(Boolean).join(" · "); }
+    function profileActive() { return !!mySizeSource(); }
+    function profileMatches(pid) { const z = mySizeSource() || { bra: "", bottom: "" }; return productMatchesSizes(pid, z.bra || "All", z.bottom || "All"); }
     function profileFiltersGrid(where) {
       if (!profileActive() || profileShowAll) return false;
       if (where === "shop" && profileManualOverride) return false;
@@ -6060,13 +6137,18 @@
     }
     function renderSizeBanners() {
       document.querySelectorAll("[data-size-banner]").forEach((b) => {
-        const where = b.closest("#shopAllPage") ? "shop" : "collection";
-        if (!profileActive() || (where === "shop" && profileManualOverride)) { b.hidden = true; return; }
         b.hidden = false;
-        const lab = profileLabel(profile);
-        b.innerHTML = profileShowAll
-          ? '<span class="size-banner__text">All sets<span class="size-banner__saved"> · your size <strong>' + lab + '</strong></span></span><span class="size-banner__actions"><a href="#account/size">Edit</a><button type="button" data-size-showmine>Show my size</button></span>'
-          : '<span class="size-banner__text">Your size: <strong>' + lab + '</strong></span><span class="size-banner__actions"><a href="#account/size">Edit</a><button type="button" data-size-showall>Show all</button></span>';
+        b.classList.add("mysize");
+        const z = mySizeSource();
+        if (!z) {
+          b.innerHTML = '<button type="button" class="mysize__btn" data-mysize-open>Filter by my size</button>';
+        } else if (profileShowAll) {
+          b.innerHTML = '<button type="button" class="mysize__btn" data-size-showmine>Filter by my size · ' + mySizeLabel(z) + '</button>' +
+            '<span class="mysize__note">Showing all sizes</span><button type="button" class="mysize__link" data-mysize-open>Edit</button>';
+        } else {
+          b.innerHTML = '<button type="button" class="mysize__btn is-active" data-size-showall aria-pressed="true" title="Show all sizes">Filtered: ' + mySizeLabel(z) + '</button>' +
+            '<button type="button" class="mysize__link" data-mysize-open>Edit</button><button type="button" class="mysize__link" data-mysize-clear>Clear</button>';
+        }
       });
     }
     function rerenderAllGrids() {
@@ -6077,6 +6159,14 @@
       renderSizeBanners();
     }
     document.addEventListener("click", (e) => {
+      const open = e.target.closest("[data-mysize-open]");
+      if (open) { openSizePop(); return; }
+      const clr = e.target.closest("[data-mysize-clear]");
+      if (clr) {
+        if (isSignedIn()) profileShowAll = true; else { guestSize = null; saveGuestSize(); profileShowAll = false; }
+        rerenderAllGrids();
+        return;
+      }
       const all = e.target.closest("[data-size-showall]"), mine = e.target.closest("[data-size-showmine]");
       if (!all && !mine) return;
       profileShowAll = !!all;
@@ -6396,6 +6486,7 @@
     document.addEventListener("click", (e) => {
       const b = e.target.closest && e.target.closest("[data-express]");
       if (!b) return;
+      if (state.bag.length) { if (!$("#checkoutView").classList.contains("is-open")) openCheckout(); showOrderConfirmation(); return; }
       const note = b.closest(".express").querySelector("[data-express-note]");
       note.hidden = false;
       note.textContent = b.dataset.express + " opens here on the live Shopify store.";
@@ -6576,8 +6667,6 @@
     function cardCuesHTML(p, grid) {
       const cues = [];
       if (isSparse(p.id)) cues.push('<span class="stock-cue"><span class="stock-cue__dot" aria-hidden="true"></span>Limited sizes</span>');
-      const sz = shopperSizeForCards(grid);
-      if (sz && productMatchesSizes(p.id, sz.bra || "All", sz.bottom || "All", sz.top || "All")) cues.push('<span class="size-cue"><span class="size-cue__tick" aria-hidden="true">&#10003;</span>In your size</span>');
       return cues.length ? '<div class="card-cues">' + cues.join("") + '</div>' : '';
     }
 
@@ -6748,6 +6837,140 @@
 
     bindSearch();
     bindHeaderSearch();
+
+    /* ===== v40: Filter by my size sheet ===== */
+    let sizePopReturn = null;
+    function fillSizePopSelects() {
+      const sizes = allFilterSizes();
+      const uk = { XS: "UK 6", S: "UK 8", M: "UK 10", L: "UK 12", XL: "UK 14", XXL: "UK 16" };
+      const z = mySizeSource() || (profile.bra || profile.bottom ? { bra: profile.bra, bottom: profile.bottom } : { bra: "", bottom: "" });
+      $("#sizePopBra").innerHTML = '<option value="">Any bra size</option>' + sizes.bra.map((v) => '<option value="' + v + '">' + v + '</option>').join("");
+      $("#sizePopBottom").innerHTML = '<option value="">Any thong / pant size</option>' + sizes.clothing.map((v) => '<option value="' + v + '">' + v + (uk[v] ? " (" + uk[v] + ")" : "") + '</option>').join("");
+      $("#sizePopBra").value = z.bra || "";
+      $("#sizePopBottom").value = z.bottom || "";
+    }
+    function openSizePop() {
+      const pop = $("#sizePop");
+      sizePopReturn = document.activeElement;
+      fillSizePopSelects();
+      $("#sizePopErr").hidden = true;
+      pop.hidden = false;
+      document.body.classList.add("no-scroll");
+      $("#sizePopBra").focus({ preventScroll: true });
+    }
+    function closeSizePop() {
+      $("#sizePop").hidden = true;
+      document.body.classList.remove("no-scroll");
+      if (sizePopReturn && sizePopReturn.focus) sizePopReturn.focus({ preventScroll: true });
+    }
+    document.querySelectorAll("[data-size-pop-close]").forEach((b) => b.addEventListener("click", closeSizePop));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#sizePop").hidden) closeSizePop(); });
+    $("#sizePopApply").addEventListener("click", () => {
+      const bra = $("#sizePopBra").value, bottom = $("#sizePopBottom").value;
+      const err = $("#sizePopErr");
+      if (!bra && !bottom) { err.hidden = false; err.textContent = "Pick a bra size, a thong / pant size, or both."; return; }
+      if (isSignedIn()) {
+        profile = { bra, bottom, style: profile.style || "none", filter: true };
+        saveProfile();
+      } else {
+        guestSize = { bra, bottom };
+        saveGuestSize();
+      }
+      profileShowAll = false;
+      { state.activeBraSize = "All"; state.activeBottomSize = "All"; state.activeTopSize = "All"; profileManualOverride = false; if (typeof syncDraftFromActive === "function") syncDraftFromActive(); }
+      closeSizePop();
+      refreshProfileUI();
+      rerenderAllGrids();
+      if (typeof renderSizeFilter === "function") renderSizeFilter();
+    });
+
+    /* ===== v40: order confirmation + guest sign-up ===== */
+    let lastOrder = null;
+    function orderSizesFromBag(items) {
+      const z = mySizeSource();
+      if (z && (z.bra || z.bottom)) return { bra: z.bra, bottom: z.bottom };
+      for (const it of items) {
+        const parts = String(it.size || "").split(" · ");
+        let bra = "", bottom = "";
+        parts.forEach((part) => {
+          const m = part.trim().split(" ");
+          const v = m[m.length - 1];
+          if (/bra/i.test(part) && /^\d/.test(v)) bra = v;
+          else if (/thong|brief|bottom|pant|boxer|short/i.test(part) && !/^\d/.test(v)) bottom = v;
+        });
+        if (bra || bottom) return { bra, bottom };
+      }
+      if (profile.bra || profile.bottom) return { bra: profile.bra, bottom: profile.bottom };
+      return { bra: "", bottom: "" };
+    }
+    function showOrderConfirmation() {
+      if (!state.bag.length) { showToast("Your bag is empty."); return; }
+      const items = state.bag.map((it) => Object.assign({}, it));
+      const t = bagTotals();
+      const ship = t.subtotal >= FREE_SHIP_THRESHOLD ? 0 : 2.95;
+      const no = "SL-" + String(Math.floor(1000 + Math.random() * 9000));
+      lastOrder = { no, items, sizes: orderSizesFromBag(items), signedUp: false };
+      state.bag = [];
+            if (typeof renderBag === "function") renderBag();
+      renderOrderConfirmation(t.subtotal + ship);
+    }
+    function renderOrderConfirmation(total) {
+      const o = lastOrder;
+      const sizes = allFilterSizes();
+      const uk = { XS: "UK 6", S: "UK 8", M: "UK 10", L: "UK 12", XL: "UK 14", XXL: "UK 16" };
+      const lines = o.items.map((it) => { const p = PRODUCTS.find((x) => x.id === it.id); return '<div class="co__line co__line--muted"><span>' + p.title + (it.size ? ' · ' + it.size : '') + ' &times; ' + it.qty + '</span><span>' + money(p.price * it.qty) + '</span></div>'; }).join("");
+      const sizeLab = mySizeLabel(o.sizes);
+      let card = "";
+      if (o.signedUp) {
+        card = '<div class="co-signup co-signup--done" id="coSignupDone"><h3>&#10003; You\'re signed in' + (account && account.email ? ' as ' + escHtml(account.email) : '') + '</h3>' +
+          '<p>' + (sizeLab ? 'Your size ' + sizeLab + ' is saved to My Account, so collections open filtered to your size. ' : '') + 'Track this order any time from My Account.</p>' +
+          '<a class="btn btn--primary co-signup__btn" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;" href="#account/orders" data-co-account>Track my order</a></div>';
+      } else if (!isSignedIn()) {
+        card = '<div class="co-signup" id="coSignup"><h3>Save your size and track your order</h3>' +
+          '<p>Create an account in one step to save your size' + (sizeLab ? ' (' + sizeLab + ')' : '') + ', see only sets in your size next time, and follow this order.</p>' +
+          '<form id="coSignupForm" novalidate>' +
+          '<div class="co-signup__sizes"><label for="coSignupBra">Bra size<div class="acct-select"><select id="coSignupBra"><option value="">Any bra size</option>' + sizes.bra.map((v) => '<option value="' + v + '"' + (v === o.sizes.bra ? ' selected' : '') + '>' + v + '</option>').join("") + '</select></div></label>' +
+          '<label for="coSignupBottom">Thong / pant size<div class="acct-select"><select id="coSignupBottom"><option value="">Any size</option>' + sizes.clothing.map((v) => '<option value="' + v + '"' + (v === o.sizes.bottom ? ' selected' : '') + '>' + v + (uk[v] ? " (" + uk[v] + ")" : "") + '</option>').join("") + '</select></div></label></div>' +
+          '<label for="coSignupEmail">Email address<input type="email" id="coSignupEmail" autocomplete="email" inputmode="email" placeholder="you@example.com" /></label>' +
+          '<label for="coSignupPass">Create a password<input type="password" id="coSignupPass" autocomplete="new-password" placeholder="At least 6 characters" /></label>' +
+          '<button type="submit" class="co-signup__btn">Sign up and save my size</button>' +
+          '<p class="co-signup__err" id="coSignupErr" role="alert" hidden></p>' +
+          '</form><button type="button" class="co-signup__skip" id="coSignupSkip">No thanks</button></div>';
+      } else {
+        card = '<div class="co-signup co-signup--done"><h3>Track your order</h3><p>This order is saved to your account.</p><a class="btn btn--primary" href="#account/orders" data-co-account>Track my order</a></div>';
+      }
+      $("#coContent").innerHTML = '<div class="co-done" id="coDone"><span class="co-done__tick" aria-hidden="true">&#10003;</span>' +
+        '<h2 class="co-done__title" id="coHeading" tabindex="-1">Thank you, your order is confirmed</h2>' +
+        '<p class="co-done__meta">Order <strong>#' + o.no + '</strong>' + (total != null ? ' · ' + money(total) : '') + '</p>' +
+        '<p class="co-done__meta">We\'ll email your confirmation and tracking as soon as it leaves London.</p>' +
+        '<div class="co-done__lines">' + lines + '</div>' + card +
+        '<div class="co-done__actions"><button type="button" class="btn" data-co-close>Continue shopping</button></div>' +
+        '<p class="co__demo">Preview checkout: no payment is taken.</p></div>';
+      const form = $("#coSignupForm");
+      if (form) form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const em = $("#coSignupEmail").value.trim(), pw = $("#coSignupPass").value;
+        const err = $("#coSignupErr");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { err.hidden = false; err.textContent = "Enter a valid email address."; return; }
+        if (pw.length < 6) { err.hidden = false; err.textContent = "Use a password with at least 6 characters."; return; }
+        const bra = $("#coSignupBra").value, bottom = $("#coSignupBottom").value;
+        account = { signedIn: true, email: em };
+        saveAccount();
+        if (bra || bottom) { profile = { bra, bottom, style: profile.style || "none", filter: true }; saveProfile(); o.sizes = { bra, bottom }; }
+        guestSize = null; saveGuestSize();
+        o.signedUp = true;
+        profileShowAll = false;
+        refreshProfileUI();
+        rerenderAllGrids();
+        renderOrderConfirmation(total);
+      });
+      const skip = $("#coSignupSkip");
+      if (skip) skip.addEventListener("click", () => { $("#coSignup").hidden = true; });
+      document.querySelectorAll("[data-co-account]").forEach((a) => a.addEventListener("click", () => closeCheckout()));
+      const h = $("#coHeading"); if (h) h.focus({ preventScroll: true });
+      $("#checkoutView .qa__panel").scrollTop = 0;
+    }
+
 </script>
 
   <!-- Quick Add sheet -->

@@ -2939,22 +2939,27 @@
       @media (max-width: 360px) { .acct-segment__btn { font-size: 0.72rem; } }
 
       /* ===== v34 Sprint 1 ===== */
-      /* A7: colourful hero, CTAs above the fold on mobile */
+      /* Hero restore: pre-Sprint 1 black-lace framing on mobile (bigger, right-shifted model, darker gradient into the H1), stage stays viewport-height so both CTAs stay above the fold */
       @media (max-width: 899px) {
-        .hero__stage { aspect-ratio: auto; height: calc(100svh - 98px); min-height: 520px; max-height: 760px; background: #E9E4DF; }
-        .hero__img { left: 0; right: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 12%; -webkit-mask-image: none; mask-image: none; }
+        .hero__stage { aspect-ratio: auto; height: calc(100svh - 98px); min-height: 520px; max-height: 800px; background: #160d13; }
+        .hero__img {
+          left: 0; right: auto;
+          width: 150%; max-width: none; height: auto;
+          aspect-ratio: 2000 / 2665;
+          object-fit: cover; object-position: 0% 0%;
+          -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 56%, rgba(0,0,0,0) 80%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 56%, rgba(0,0,0,0) 80%);
+        }
         .hero__scrim { background:
-          linear-gradient(to top, rgba(22,13,19,0.92) 0%, rgba(22,13,19,0.84) 26%, rgba(22,13,19,0.55) 42%, rgba(22,13,19,0.12) 58%, rgba(22,13,19,0) 70%); }
-        .hero__copy { padding-bottom: var(--s-5); }
+          linear-gradient(to top, rgba(22,13,19,0.97) 0%, rgba(22,13,19,0.93) 30%, rgba(22,13,19,0.72) 44%, rgba(22,13,19,0.32) 58%, rgba(22,13,19,0) 72%),
+          linear-gradient(to right, rgba(22,13,19,0.55) 0%, rgba(22,13,19,0.28) 45%, rgba(22,13,19,0) 80%); }
+        .hero__copy { padding-bottom: var(--s-4); }
       }
       @media (max-width: 899px) and (max-height: 720px) {
         .hero__title { font-size: 2.25rem; }
         .hero__sub { margin-bottom: var(--s-3); }
       }
       @media (min-width: 900px) {
-        .hero__stage { background: #E6E1DC; }
-        .hero__img { aspect-ratio: 3703 / 4800; }
-        .hero__backdrop { filter: blur(34px) brightness(0.9) saturate(1.05); }
       }
       .pdp-gallery { position: relative; }
       .model-badge { position: absolute; left: 10px; bottom: 10px; z-index: 3; padding: 0.28rem 0.6rem; border-radius: 999px; background: rgba(255,255,255,0.86); color: #1F131B; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1.3; pointer-events: none; backdrop-filter: blur(4px); }
@@ -3218,6 +3223,39 @@
       .bag-offer__row { gap: 0.5rem; }
           @media (max-width: 767px) { .pdp-modal { padding-bottom: 84px; } }
       .pdp-info { padding-bottom: 0.5rem; }
+
+      /* v37: header search icon + drop-down panel */
+      .header__search-dot { position: absolute; top: 9px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+      .header__search-dot[hidden] { display: none; }
+      .header__search[aria-expanded="true"] { background-color: var(--surface-soft); }
+      .header-search { position: sticky; top: 64px; z-index: 39; background: var(--bg); border-bottom: 1px solid var(--border); padding: 0.6rem 0 0.7rem; box-shadow: 0 10px 24px -18px rgba(0,0,0,0.45); }
+      .header-search[hidden] { display: none; }
+      :root[data-theme="dark"] .header-search, :root:not([data-theme="light"]) .header-search { background: #120E11; }
+      .header-search__form { display: flex; align-items: center; gap: 0.5rem; }
+      .header-search .shop-search__field { flex: 1 1 auto; }
+      .header-search__close { flex: none; min-height: 44px; padding: 0 0.25rem 0 0.4rem; border: 0; background: none; color: var(--ink); font: inherit; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; border-bottom: 1px solid transparent; }
+      .header-search__close:hover { border-bottom-color: var(--ink); }
+      .header-search__status { margin: 0.45rem 0 0; }
+      @media (min-width: 960px) { .header-search { top: 74px; } }
+      @media (min-width: 1024px) {
+        .header__inner { position: relative; }
+        .header__search { position: absolute; top: 50%; right: calc(var(--s-5) + 104px); transform: translateY(-50%); }
+      }
+      @media (max-width: 359px) { .header__inner > div:first-child .icon-btn, .header__actions .icon-btn { width: 40px; } }
+
+      /* v37: Shop All — sets straight under What's your shade?; collection heading + tabs below the grid */
+      #shopAllPage .col-page__bar { padding-top: 0.2rem; padding-bottom: 0.2rem; }
+      #shopAllPage .col-page__back { min-height: 36px; }
+      #shopAllPage .shade-strip { padding-top: 0.6rem; padding-bottom: 0.75rem; border-bottom: 0; }
+      #shopAllPage .shade-strip__inner { gap: 0.6rem; }
+      #shopAllPage .shade-quote { min-height: 0; }
+      #shopAllPage #shop.section { padding-top: 0.25rem; }
+      #shopAllPage .size-filter { margin: 0 0 0.75rem; }
+      #shopAllPage .size-filter .size-filter__panel { flex: 1 0 100%; order: 5; }
+      .shop-top-count { margin-left: auto; font-size: 0.78rem; color: var(--ink-muted); white-space: nowrap; }
+      #shopAllPage .size-banner { margin-bottom: 0.75rem; }
+      .shop-collections { margin-top: clamp(2rem, 5vw, 3.5rem); padding-top: clamp(1.5rem, 4vw, 2.5rem); border-top: 1px solid var(--border); }
+      .shop-collections .filter-bar { margin-bottom: 0; }
 </style>
 </head>
 <body>
@@ -3233,6 +3271,10 @@
       <div style="display:flex;align-items:center;gap:0.25rem;">
         <button class="icon-btn mobile-menu-btn" id="openMenuBtn" aria-label="Open menu" aria-controls="mobileNavDrawer" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <button type="button" class="icon-btn header__search" id="headerSearchBtn" aria-label="Search sets" aria-controls="headerSearchPanel" aria-expanded="false">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="header__search-dot" id="headerSearchDot" hidden></span>
         </button>
         <a href="#home" class="brand-logo" aria-label="Shade Lingerie home" id="brandHome">
           <img src="https://www.shadelingerie.com/cdn/shop/files/logo.png" alt="Shade Lingerie" width="110" height="52" />
@@ -3261,6 +3303,21 @@
       </div>
     </div>
   </header>
+
+  <!-- Header search drop-down -->
+  <div class="header-search" id="headerSearchPanel" hidden>
+    <form class="container shop-search header-search__form" id="headerSearchForm" role="search" autocomplete="off">
+      <div class="shop-search__field">
+        <svg class="shop-search__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr-only" for="shopSearchInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Search sets by shade, style, collection or size</label>
+        <input type="search" id="shopSearchInput" placeholder="Search shade, style or size (e.g. mint, balcony, 34DD)" enterkeyhint="search" />
+        <button type="button" class="shop-search__clear" id="shopSearchClear" data-search-clear aria-label="Clear search" hidden>&times;</button>
+      </div>
+      <button type="button" class="header-search__close" id="headerSearchClose" aria-label="Close search">Close</button>
+    </form>
+    <p class="container search-status header-search__status" id="shopSearchStatus" role="status" hidden></p>
+  </div>
+
 
   <main id="top">
     <!-- Hero: Sleek editorial split, Bricolage Grotesque display, zoomed-out full-face campaign art -->
@@ -3432,23 +3489,9 @@
       </div>
     </section>
 
-    <!-- Interactive Shop Grid -->
+    <!-- Interactive Shop Grid: size filter + sets first, collection heading and tabs underneath -->
     <section class="section" id="shop" aria-labelledby="shop-heading">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">The collection</span>
-            <h2 class="section-title script-title" id="shop-heading">Shop every shade</h2>
-          </div>
-          <span class="result-count" id="resultCount">Showing 14 sets</span>
-        </div>
-
-        <form class="shop-search" id="shopSearchForm" role="search" autocomplete="off"><div class="shop-search__field"><svg class="shop-search__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr-only" for="shopSearchInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Search sets by shade, style or size</label><input type="search" id="shopSearchInput" placeholder="Search shade, style or size (e.g. mint, balcony, 34DD)" enterkeyhint="search" /><button type="button" class="shop-search__clear" id="shopSearchClear" data-search-clear aria-label="Clear search" hidden>&times;</button></div></form>
-        <p class="search-status" id="shopSearchStatus" role="status" hidden></p>
-        <div class="filter-bar">
-          <div class="filter-pills" id="collectionFilterPills" role="group" aria-label="Filter by collection"></div>
-        </div>
-
         <div class="size-filter" id="sizeFilter">
           <button type="button" class="size-filter__toggle" id="sizeFilterToggle" aria-expanded="false" aria-controls="sizeFilterPanel">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
@@ -3458,10 +3501,24 @@
           </button>
           <button type="button" class="size-filter__clear" id="sizeFilterClear" hidden>Clear size</button>
           <div class="size-filter__panel" id="sizeFilterPanel" hidden></div>
+          <span class="result-count shop-top-count" id="shopTopCount" aria-live="polite"></span>
         </div>
 
         <div class="size-banner" data-size-banner hidden></div>
         <div class="product-grid" id="productGrid"></div>
+
+        <div class="shop-collections" id="shopCollections">
+        <div class="section-head">
+          <div>
+            <span class="kicker">The collection</span>
+            <h2 class="section-title script-title" id="shop-heading">Shop every shade</h2>
+          </div>
+          <span class="result-count" id="resultCount">Showing 14 sets</span>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-pills" id="collectionFilterPills" role="group" aria-label="Filter by collection"></div>
+        </div>
+        </div>
       </div>
     </section>
 
@@ -4754,6 +4811,8 @@
       const list = getFilteredProducts();
       const parts = sizeFilterParts();
       $("#resultCount").textContent = "Showing " + list.length + " " + (list.length === 1 ? "set" : "sets") + (parts.length ? " in " + parts.join(" + ") : "");
+      const topCount = $("#shopTopCount");
+      if (topCount) topCount.textContent = list.length + " " + (list.length === 1 ? "set" : "sets");
       fillGrid($("#productGrid"), list);
       renderSizeBanners();
     }
@@ -6444,11 +6503,70 @@
       if (rerender !== false) { renderProducts(); }
       syncSearchInputs();
     }
+    /* v37: header search drop-down */
+    function headerSearchOpen() { const p = $("#headerSearchPanel"); return p && !p.hidden; }
+    function openHeaderSearch(focus) {
+      const p = $("#headerSearchPanel"), b = $("#headerSearchBtn");
+      if (!p) return;
+      closeAllOverlays();
+      p.hidden = false;
+      b.setAttribute("aria-expanded", "true");
+      if (focus !== false) setTimeout(() => { const i = $("#shopSearchInput"); if (i) i.focus({ preventScroll: true }); }, 30);
+    }
+    function closeHeaderSearch(clear) {
+      const p = $("#headerSearchPanel"), b = $("#headerSearchBtn");
+      if (!p) return;
+      p.hidden = true;
+      b.setAttribute("aria-expanded", "false");
+      if (clear && searchActive()) setSearch("");
+      syncHeaderSearchDot();
+    }
+    function syncHeaderSearchDot() { const d = $("#headerSearchDot"); if (d) d.hidden = !searchActive(); }
+    function bindHeaderSearch() {
+      const b = $("#headerSearchBtn"), p = $("#headerSearchPanel"), inp = $("#shopSearchInput");
+      if (!b || !p || !inp) return;
+      b.addEventListener("click", () => { if (headerSearchOpen()) closeHeaderSearch(false); else openHeaderSearch(true); });
+      $("#headerSearchClose").addEventListener("click", () => { closeHeaderSearch(true); b.focus({ preventScroll: true }); });
+      inp.addEventListener("input", () => {
+        if (inp.value.trim() && (state.activeShade !== "All" || state.activeCollection !== "All")) {
+          state.activeShade = "All"; state.activeCollection = "All";
+          selectShade("All");
+          setSearch(inp.value);
+        }
+        if ($("#shopAllPage").hidden) {
+          state.activeShade = "All"; state.activeCollection = "All";
+          openShopAll();
+          setTimeout(() => setSearch(inp.value), 40);
+        }
+        syncHeaderSearchDot();
+      });
+      inp.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeHeaderSearch(false); b.focus({ preventScroll: true }); } });
+      $("#headerSearchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        inp.blur();
+        if ($("#shopAllPage").hidden) openShopAll();
+        setTimeout(() => { const g = $("#productGrid"); if (g) scrollToEl(g); }, 80);
+      });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && headerSearchOpen()) closeHeaderSearch(false); });
+      // collection tabs now sit under the grid: scroll back up to the filtered sets
+      const pills = $("#collectionFilterPills");
+      if (pills) pills.addEventListener("click", (e) => {
+        if (!e.target.closest("[data-col-pill]")) return;
+        setTimeout(() => {
+          const intro = $("#collectionIntro");
+          const anchor = (intro && !intro.hidden) ? $("#productGrid") : ($("#shopAllPage .shade-strip") || $("#productGrid"));
+          const y = anchor.getBoundingClientRect().top + window.scrollY - ($(".header").offsetHeight || 64) - (anchor.id === "productGrid" ? 12 : 0);
+          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        }, 40);
+      });
+      syncHeaderSearchDot();
+    }
+
     function bindSearch() {
       const shop = $("#shopSearchInput"), menu = $("#menuSearchInput");
       if (shop) {
         shop.addEventListener("input", () => setSearch(shop.value));
-        $("#shopSearchForm").addEventListener("submit", (e) => { e.preventDefault(); shop.blur(); });
+        $("#headerSearchForm").addEventListener("submit", (e) => { e.preventDefault(); shop.blur(); });
       }
       if (menu) {
         menu.addEventListener("input", () => { searchQuery = menu.value; document.querySelectorAll("[data-search-clear]").forEach((b) => { b.hidden = !searchActive(); }); });
@@ -6652,6 +6770,7 @@
     })();
 
     bindSearch();
+    bindHeaderSearch();
 </script>
 
   <!-- Quick Add sheet -->

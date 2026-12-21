@@ -2888,11 +2888,13 @@
       .acct__signout { margin: 1.5rem 0 0; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; font-size: 0.82rem; color: var(--ink-muted); }
       .acct__signout a { color: var(--ink); }
       /* Site-wide "your size" banner */
-      .size-banner { display: flex; align-items: center; flex-wrap: wrap; gap: 0.1rem 0.9rem; margin: 0 0 1rem; padding: 0.55rem 0.85rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-soft); font-size: 0.82rem; }
+      .size-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 10px; margin: 0 0 1rem; padding: 0.35rem 0.85rem; min-height: 44px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-soft); font-size: 0.82rem; }
       .size-banner[hidden] { display: none; }
+      .size-banner__text { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
       .size-banner__text strong { font-weight: 700; }
-      .size-banner__actions { display: inline-flex; align-items: center; gap: 0.9rem; margin-left: auto; white-space: nowrap; }
-      .size-banner a, .size-banner button { min-height: 32px; padding: 0; border: 0; background: none; font: inherit; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      .size-banner__actions { flex: none; display: inline-flex; align-items: center; gap: 0.9rem; margin-left: auto; white-space: nowrap; }
+      .size-banner a, .size-banner button { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; margin: 0; padding: 0; border: 0; background: none; font-family: inherit; font-size: 0.78rem; font-weight: 700; line-height: 1; letter-spacing: 0.04em; vertical-align: middle; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; -webkit-appearance: none; appearance: none; }
+      @media (max-width: 359px) { .size-banner { padding-inline: 0.7rem; } .size-banner__actions { gap: 0.7rem; } }
 
       /* My Account size dropdowns */
       .acct-select { position: relative; }
@@ -5370,8 +5372,8 @@
         b.hidden = false;
         const lab = profileLabel(profile);
         b.innerHTML = profileShowAll
-          ? '<span class="size-banner__text">Showing all sets. Your saved size is <strong>' + lab + '</strong></span><span class="size-banner__actions"><button type="button" data-size-showmine>Show my size</button><a href="#account/size">Edit size</a></span>'
-          : '<span class="size-banner__text">Showing sets in your size: <strong>' + lab + '</strong></span><span class="size-banner__actions"><a href="#account/size">Edit size</a><button type="button" data-size-showall>Show all</button></span>';
+          ? '<span class="size-banner__text">All sets<span class="size-banner__saved"> · your size <strong>' + lab + '</strong></span></span><span class="size-banner__actions"><a href="#account/size">Edit</a><button type="button" data-size-showmine>Show my size</button></span>'
+          : '<span class="size-banner__text">Your size: <strong>' + lab + '</strong></span><span class="size-banner__actions"><a href="#account/size">Edit</a><button type="button" data-size-showall>Show all</button></span>';
       });
     }
     function rerenderAllGrids() {

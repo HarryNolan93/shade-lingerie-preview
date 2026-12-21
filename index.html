@@ -2791,6 +2791,108 @@
       :root[data-theme="dark"] .size-filter__apply, :root:not([data-theme="light"]) .size-filter__apply { background: #3B5BD0; color: #FFFFFF; }
       :root[data-theme="dark"] .size-filter__apply:hover, :root:not([data-theme="light"]) .size-filter__apply:hover { background: #4A69DC; }
       #sizeFilter { scroll-margin-top: 110px; }
+
+      /* ===== My Account ===== */
+      .header__account { position: relative; }
+      .header__account-dot { position: absolute; top: 8px; right: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); border: 1.5px solid var(--bg); }
+      .header__account-dot[hidden] { display: none; }
+      .acct-pill { display: inline-flex; align-items: center; margin-left: auto; margin-right: 0.6rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: var(--surface-soft); border: 1px solid var(--border-strong); font-family: "Louis George Cafe", sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--ink); }
+      .acct-pill[hidden] { display: none; }
+      .mobile-nav-account { display: flex; align-items: center; }
+      #accountPage .container { padding-inline: 20px; }
+      @media (min-width: 768px) { #accountPage .container { padding-inline: 52px; } }
+      #accountPage [id^="acct"] { scroll-margin-top: 96px; }
+      .acct { padding-bottom: clamp(3rem, 6vw, 5rem); }
+      .acct__head { padding: 0.5rem 0 1.5rem; }
+      .acct__title { margin: 0.3rem 0 0.4rem; font-family: "Brugty", "Bricolage Grotesque", sans-serif; font-weight: 400; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; }
+      .acct__signed { margin: 0; color: var(--ink-muted); font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+      .acct__demo { display: inline-flex; align-items: center; padding: 0.15rem 0.5rem; border-radius: 999px; border: 1px solid var(--border-strong); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); white-space: nowrap; }
+      .acct__tabs { display: flex; gap: 0.4rem; margin-top: 1.1rem; overflow-x: auto; scrollbar-width: none; }
+      .acct__tabs a { flex: none; display: inline-flex; align-items: center; min-height: 38px; padding: 0 0.9rem; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 0.78rem; letter-spacing: 0.04em; color: var(--ink); text-decoration: none; }
+      .acct__tabs a:hover { border-color: var(--ink); }
+      .acct__grid { display: grid; gap: 1rem; }
+      @media (min-width: 1024px) { .acct__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; } }
+      .acct__side { display: grid; gap: 1rem; }
+      @media (min-width: 1024px) { .acct__side { gap: 1.5rem; } }
+      .acct-card { padding: clamp(1rem, 2.5vw, 1.6rem); border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+      .acct-card__head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.9rem; }
+      .acct-card__title { margin: 0; font-family: "Brugty", "Bricolage Grotesque", sans-serif; font-weight: 400; font-size: clamp(1.25rem, 2.4vw, 1.55rem); line-height: 1.15; }
+      .acct-card__sub { margin: -0.3rem 0 1rem; font-size: 0.86rem; color: var(--ink-muted); line-height: 1.5; }
+      .acct-card .size-filter__group + .size-filter__group { margin-top: 0.9rem; }
+      .acct-optional { text-transform: none; letter-spacing: 0; font-weight: 400; }
+      .acct-track { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.6rem; align-items: end; }
+      @media (max-width: 560px) { .acct-track { grid-template-columns: 1fr 1fr; } .acct-track__btn { grid-column: 1 / -1; } }
+      .acct-track__field label { display: block; margin-bottom: 0.3rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+      .acct-track__field input, .acct-form input { width: 100%; min-height: 46px; padding: 0 0.75rem; border: 1px solid var(--border-strong); border-radius: 3px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.92rem; }
+      .acct-track__btn { min-height: 46px; padding-inline: 1.3rem; }
+      .acct-track__msg { margin: 0.5rem 0 1rem; font-size: 0.8rem; color: var(--ink-muted); }
+      .order { padding: 1rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); }
+      .order + .order { margin-top: 0.8rem; }
+      .order.is-highlight { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+      .order__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
+      .order__no { margin: 0; font-weight: 700; font-size: 0.98rem; }
+      .order__date { margin: 0.15rem 0 0; font-size: 0.8rem; color: var(--ink-muted); }
+      .order__status { display: inline-flex; align-items: center; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--surface-soft); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; color: var(--ink-muted); }
+      .order__status--live { background: #E4F3EA; color: #1D6B43; }
+      :root[data-theme="dark"] .order__status--live, :root:not([data-theme="light"]) .order__status--live { background: #173326; color: #8FD3B6; }
+      .track { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 1.1rem 0 1rem; padding: 0; }
+      .track__step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; text-align: center; font-size: 0.7rem; line-height: 1.25; color: var(--ink-subtle); }
+      .track__step::before { content: ""; position: absolute; top: 6px; left: -50%; width: 100%; height: 2px; background: var(--border-strong); }
+      .track__step:first-child::before { display: none; }
+      .track__step.is-done::before, .track__step.is-current::before { background: var(--ink); }
+      .track__dot { position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--border-strong); }
+      .track__step.is-done .track__dot { background: var(--ink); border-color: var(--ink); }
+      .track__step.is-current .track__dot { border-color: var(--ink); box-shadow: 0 0 0 4px var(--accent-soft); background: var(--accent); }
+      .track__step.is-done, .track__step.is-current { color: var(--ink); font-weight: 700; }
+      .order__items { list-style: none; margin: 0; padding: 0.8rem 0 0; border-top: 1px solid var(--border); display: grid; gap: 0.7rem; }
+      .order__items li { display: grid; grid-template-columns: 52px 1fr auto; gap: 0.75rem; align-items: center; }
+      .order__items img { width: 52px; height: 66px; object-fit: cover; object-position: 50% 20%; border-radius: 4px; background: var(--surface-soft); }
+      .order__item-name { margin: 0; font-size: 0.88rem; font-weight: 700; }
+      .order__item-meta { margin: 0.1rem 0 0; font-size: 0.78rem; color: var(--ink-muted); }
+      .order__price { font-size: 0.86rem; }
+      .order__meta { margin: 0.9rem 0 0; padding-top: 0.8rem; border-top: 1px solid var(--border); display: grid; gap: 0.35rem; font-size: 0.82rem; }
+      .order__meta div { display: grid; grid-template-columns: 92px 1fr; gap: 0.5rem; }
+      .order__meta dt { color: var(--ink-muted); }
+      .order__meta dd { margin: 0; }
+      .order__meta a { color: var(--ink); text-underline-offset: 3px; }
+      .order__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+      .acct-btn { min-height: 42px; padding: 0 1rem; font-size: 0.72rem; }
+      .acct-note { margin: 0.6rem 0 0; font-size: 0.82rem; color: var(--ink-muted); }
+      .order__past-row { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; margin-top: 0.8rem; }
+      .order__thumbs { display: flex; }
+      .order__thumbs img { width: 40px; height: 52px; object-fit: cover; object-position: 50% 20%; border-radius: 4px; border: 2px solid var(--bg); background: var(--surface-soft); }
+      .order__thumbs img + img { margin-left: -12px; }
+      .acct-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0; border: 0; background: none; font: inherit; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap; }
+      .switch-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding: 0.8rem 0; border-top: 1px solid var(--border); cursor: pointer; }
+      .switch-row strong { display: block; font-size: 0.9rem; }
+      .switch-row small { display: block; margin-top: 0.15rem; font-size: 0.78rem; color: var(--ink-muted); }
+      .switch-row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+      .switch { flex: none; position: relative; width: 46px; height: 26px; border-radius: 999px; background: var(--border-strong); transition: background-color 180ms ease-out; }
+      .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: transform 180ms ease-out; }
+      .switch-row input:checked + .switch { background: var(--accent); }
+      .switch-row input:checked + .switch::after { transform: translateX(20px); }
+      .switch-row input:focus-visible + .switch { outline: 2px solid var(--ink); outline-offset: 3px; }
+      .acct-size__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.2rem; margin-top: 1rem; }
+      .acct-size__actions .btn { min-height: 46px; }
+      .acct-saved { margin-top: 0.9rem; padding: 0.8rem 0.9rem; border-radius: 6px; background: var(--accent-soft); font-size: 0.86rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1rem; }
+      .acct-saved[hidden] { display: none; }
+      .acct-saved a { display: inline-flex; align-items: center; min-height: 38px; padding: 0 0.9rem; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+      .acct-address { margin: 0 0 0.3rem; display: flex; gap: 0.75rem; align-items: flex-start; font-size: 0.9rem; line-height: 1.55; }
+      .acct-address__tag { flex: none; margin-top: 0.2rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: var(--surface-soft); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+      .acct-form { display: grid; gap: 0.7rem; }
+      .acct-form[hidden] { display: none; }
+      .acct-form label { display: grid; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+      .acct-form__row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.7rem; }
+      .acct-alerts__list { margin-top: 0.4rem; font-size: 0.82rem; color: var(--ink-muted); }
+      .acct-alerts__list ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+      .acct__signout { margin: 1.5rem 0 0; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; font-size: 0.82rem; color: var(--ink-muted); }
+      .acct__signout a { color: var(--ink); }
+      /* Site-wide "your size" banner */
+      .size-banner { display: flex; align-items: center; flex-wrap: wrap; gap: 0.1rem 0.9rem; margin: 0 0 1rem; padding: 0.55rem 0.85rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-soft); font-size: 0.82rem; }
+      .size-banner[hidden] { display: none; }
+      .size-banner__text strong { font-weight: 700; }
+      .size-banner__actions { display: inline-flex; align-items: center; gap: 0.9rem; margin-left: auto; white-space: nowrap; }
+      .size-banner a, .size-banner button { min-height: 32px; padding: 0; border: 0; background: none; font: inherit; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 </style>
   <script type="application/ld+json">
   {
@@ -2851,6 +2953,10 @@
       </nav>
 
       <div class="header__actions"> 
+        <a class="icon-btn header__account" id="headerAccount" href="#account" aria-label="My account">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg>
+          <span class="header__account-dot" id="headerAccountDot" hidden></span>
+        </a>
         <button class="icon-btn" id="openBagBtn" aria-label="Open shopping bag" aria-controls="bagDrawer" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
           <span class="bag-badge" id="bagCountBadge" hidden>0</span>
@@ -2877,9 +2983,153 @@
             </div>
             <span class="result-count" id="colPageCount"></span>
           </div>
-          <div class="product-grid" id="collectionPageGrid"></div>
+          <div class="size-banner" data-size-banner hidden></div>
+        <div class="product-grid" id="collectionPageGrid"></div>
         </div>
       </section>
+    </div>
+
+
+    <!-- My Account page (hash route #account, #account/orders, #account/size) -->
+    <div id="accountPage" hidden>
+      <div class="col-page__bar container">
+        <a href="#home" class="col-page__back" id="accountBack">&larr; Back to Home</a>
+      </div>
+      <div class="container acct">
+        <header class="acct__head">
+          <span class="kicker">Your Shade</span>
+          <h1 class="acct__title" id="accountTitle">My Account</h1>
+          <p class="acct__signed">Signed in as Sarah <span class="acct__demo">Preview mode</span></p>
+          <nav class="acct__tabs" aria-label="Account sections">
+            <a href="#acctOrders" data-acct-jump="acctOrders">Track Orders</a>
+            <a href="#acctSize" data-acct-jump="acctSize">My Size</a>
+            <a href="#acctAddress" data-acct-jump="acctAddress">Address</a>
+            <a href="#acctAlerts" data-acct-jump="acctAlerts">Alerts</a>
+          </nav>
+        </header>
+
+        <div class="acct__grid">
+          <!-- 1. Track orders & returns -->
+          <section class="acct-card acct-card--orders" id="acctOrders" aria-labelledby="acctOrdersTitle">
+            <div class="acct-card__head">
+              <h2 class="acct-card__title" id="acctOrdersTitle">Track Orders &amp; Returns</h2>
+              <span class="acct__demo">Sample orders</span>
+            </div>
+            <form class="acct-track" id="acctTrackForm" novalidate>
+              <div class="acct-track__field"><label for="acctOrderNo">Order number</label><input id="acctOrderNo" name="order" type="text" inputmode="text" autocomplete="off" placeholder="#SL-4821" /></div>
+              <div class="acct-track__field"><label for="acctOrderEmail">Email</label><input id="acctOrderEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
+              <button type="submit" class="btn btn--primary acct-track__btn">Track</button>
+            </form>
+            <p class="acct-track__msg" id="acctTrackMsg" role="status">Try the sample order #SL-4821 with any email.</p>
+
+            <article class="order" id="acctOrderActive">
+              <div class="order__top">
+                <div>
+                  <p class="order__no">Order #SL-4821</p>
+                  <p class="order__date">Placed 18 Dec 2026 · Royal Mail Tracked 48</p>
+                </div>
+                <span class="order__status order__status--live">Out for delivery today</span>
+              </div>
+              <ol class="track" aria-label="Delivery progress">
+                <li class="track__step is-done"><span class="track__dot"></span><span>Order placed</span></li>
+                <li class="track__step is-done"><span class="track__dot"></span><span>Packed in London</span></li>
+                <li class="track__step is-done"><span class="track__dot"></span><span>With Royal Mail</span></li>
+                <li class="track__step is-current" aria-current="step"><span class="track__dot"></span><span>Out for delivery</span></li>
+              </ol>
+              <ul class="order__items">
+                <li><img src="https://www.shadelingerie.com/cdn/shop/files/IMG-0515.jpg" alt="" loading="lazy" /><div><p class="order__item-name">Candy Blue Balcony Set</p><p class="order__item-meta">Bra 32DD · Thong M · Qty 1</p></div><span class="order__price">£40</span></li>
+                <li><img src="https://www.shadelingerie.com/cdn/shop/files/032DE3F7-CA72-4A64-B052-6B96D0A7EC72.jpg" alt="" loading="lazy" /><div><p class="order__item-name">Morning Mint Bra, Thong &amp; Scrunchie</p><p class="order__item-meta">Bra 32DD · Thong M · Qty 1</p></div><span class="order__price">£27.50</span></li>
+              </ul>
+              <dl class="order__meta">
+                <div><dt>Tracking</dt><dd>Royal Mail Tracked 48 · <a href="https://www.royalmail.com/track-your-item" target="_blank" rel="noopener noreferrer">RM4821 7730 6GB</a></dd></div>
+                <div><dt>Delivering to</dt><dd>Sarah N · 14 Example Road, London SW4</dd></div>
+              </dl>
+              <div class="order__actions">
+                <button type="button" class="btn btn--ghost acct-btn" data-acct-action="return">Start a 28-day return</button>
+                <button type="button" class="btn btn--ghost acct-btn" data-acct-action="again" data-pids="candy-blue-balcony,morning-mint-thong-set">Order again</button>
+              </div>
+              <p class="acct-note" data-acct-note hidden role="status"></p>
+            </article>
+
+            <div class="order order--past">
+              <div class="order__top">
+                <div>
+                  <p class="order__no">Order #SL-4309</p>
+                  <p class="order__date">Delivered 4 Nov 2026</p>
+                </div>
+                <span class="order__status">Delivered</span>
+              </div>
+              <div class="order__past-row">
+                <div class="order__thumbs"><img src="https://www.shadelingerie.com/cdn/shop/files/527FE11C-8D29-48A7-8467-BC8C843EF922.jpg" alt="Teddy Brown Bra, Thong &amp; Scrunchie" loading="lazy" /><img src="https://www.shadelingerie.com/cdn/shop/files/blackfront.jpg" alt="Lunar Black Plunge Bra &amp; Thong" loading="lazy" /></div>
+                <p class="order__item-meta">Teddy Brown Bra, Thong &amp; Scrunchie · Lunar Black Plunge Bra &amp; Thong</p>
+                <button type="button" class="acct-link" data-acct-action="again" data-pids="teddy-brown-thong-set,lunar-black-plunge">Buy again</button>
+              </div>
+            </div>
+          </section>
+
+          <div class="acct__side">
+            <!-- 2. My Size Profile -->
+            <section class="acct-card" id="acctSize" aria-labelledby="acctSizeTitle">
+              <div class="acct-card__head">
+                <h2 class="acct-card__title" id="acctSizeTitle">My Size Profile</h2>
+                <span class="acct-pill acct-pill--saved" id="acctSizePill" hidden></span>
+              </div>
+              <p class="acct-card__sub">Save your sizes once and we'll show you what's in stock in your size across the site.</p>
+              <div class="size-filter__group"><span class="size-filter__label" id="acctBraLabel">Bra size</span><div class="size-filter__opts" id="acctBraOpts" role="group" aria-labelledby="acctBraLabel"></div></div>
+              <div class="size-filter__group"><span class="size-filter__label" id="acctBottomLabel">Thong / bottom size</span><div class="size-filter__opts" id="acctBottomOpts" role="group" aria-labelledby="acctBottomLabel"></div></div>
+              <div class="size-filter__group"><span class="size-filter__label" id="acctStyleLabel">Preferred bottom style <span class="acct-optional">(optional)</span></span><div class="size-filter__opts" id="acctStyleOpts" role="group" aria-labelledby="acctStyleLabel"></div></div>
+              <label class="switch-row" for="acctFilterToggle">
+                <span><strong>Only show sets in stock in my size</strong><small>Applies to Shop All, collections and Most Loved.</small></span>
+                <input type="checkbox" id="acctFilterToggle" role="switch" />
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+              <div class="acct-size__actions">
+                <button type="button" class="btn btn--primary" id="acctSaveSize">Save size preferences</button>
+                <button type="button" class="acct-link" id="acctClearSize">Clear saved size</button>
+              </div>
+              <div class="acct-saved" id="acctSavedMsg" role="status" hidden></div>
+            </section>
+
+            <!-- 3. Saved delivery address -->
+            <section class="acct-card" id="acctAddress" aria-labelledby="acctAddressTitle">
+              <div class="acct-card__head">
+                <h2 class="acct-card__title" id="acctAddressTitle">Saved Delivery Address</h2>
+                <span class="acct__demo">Sample data</span>
+              </div>
+              <div id="acctAddressView">
+                <p class="acct-address"><span class="acct-address__tag">Default</span><span id="acctAddressText">Sarah Nolan<br />14 Example Road<br />London SW4 7AA<br />United Kingdom</span></p>
+                <button type="button" class="acct-link" id="acctEditAddress">Edit address</button>
+              </div>
+              <form id="acctAddressForm" class="acct-form" hidden novalidate>
+                <label>Full name<input name="name" type="text" autocomplete="name" value="Sarah Nolan" /></label>
+                <label>Address<input name="line1" type="text" autocomplete="address-line1" value="14 Example Road" /></label>
+                <div class="acct-form__row"><label>Town / city<input name="city" type="text" autocomplete="address-level2" value="London" /></label><label>Postcode<input name="postcode" type="text" autocomplete="postal-code" value="SW4 7AA" /></label></div>
+                <div class="acct-size__actions"><button type="submit" class="btn btn--primary">Save address</button><button type="button" class="acct-link" id="acctCancelAddress">Cancel</button></div>
+              </form>
+            </section>
+
+            <!-- 4. Restock alerts & drop preferences -->
+            <section class="acct-card" id="acctAlerts" aria-labelledby="acctAlertsTitle">
+              <div class="acct-card__head">
+                <h2 class="acct-card__title" id="acctAlertsTitle">Restock Alerts &amp; Drops</h2>
+              </div>
+              <label class="switch-row" for="acctAlertRestock">
+                <span><strong>Restock alerts in my saved size</strong><small>Email or text me when a set comes back in my size.</small></span>
+                <input type="checkbox" id="acctAlertRestock" role="switch" checked />
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+              <label class="switch-row" for="acctAlertDrops">
+                <span><strong>New shade drop early access</strong><small>Be first to know when a new shade launches.</small></span>
+                <input type="checkbox" id="acctAlertDrops" role="switch" />
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+              <div class="acct-alerts__list" id="acctAlertList"></div>
+            </section>
+          </div>
+        </div>
+
+        <p class="acct__signout"><button type="button" class="acct-link" id="acctSignOut">Sign out</button> <span>· Need help? <a href="mailto:customerservice@shadelingerie.com">customerservice@shadelingerie.com</a></span></p>
+      </div>
     </div>
 
     <!-- Dedicated Shop All page -->
@@ -2947,6 +3197,7 @@
           <div class="size-filter__panel" id="sizeFilterPanel" hidden></div>
         </div>
 
+        <div class="size-banner" data-size-banner hidden></div>
         <div class="product-grid" id="productGrid"></div>
       </div>
     </section>
@@ -3117,6 +3368,8 @@
         <div>
           <h3 class="footer__heading">Customer Care</h3>
           <ul class="footer__links">
+            <li><a href="#account" data-account-link>My Account</a></li>
+            <li><a href="#account/orders" data-account-link>Track an Order</a></li>
             <li><a href="#story">About Shade</a></li>
             <li><a href="#gifting">Luxury Gift Box</a></li>
             <li><a href="#shop-all">UK Delivery (3–5 days, free over £50)</a></li>
@@ -3167,6 +3420,7 @@
         <a href="#shop" data-mobile-col="Sunday Selection">Sunday Selection <span>→</span></a>
         <a href="#collection/most-loved" data-mobile-col="Most Loved">Most Loved <span>→</span></a>
         <a href="#gifting" data-mobile-anchor="true">Luxury Gift Box <span>→</span></a>
+        <a href="#account" data-account-link class="mobile-nav-account">My Account <span class="acct-pill" data-size-pill hidden></span> <span>→</span></a>
       </nav>
     </div>
     <div class="drawer__foot" style="font-size:0.8125rem;color:var(--ink-muted);">
@@ -3742,9 +3996,10 @@
           '<h1 class="section-title script-title heading-brugty-sm" id="colPageTitle">Most Loved</h1>' +
           '<p class="most-loved-head__sub">The sets our customers come back for, across every shade.</p>' +
         '</div>';
-      const list = MOST_LOVED.map((pid) => PRODUCTS.find((p) => p.id === pid)).filter(Boolean);
+      const list = MOST_LOVED.map((pid) => PRODUCTS.find((p) => p.id === pid)).filter(Boolean).filter((p) => !profileFiltersGrid("collection") || profileMatches(p.id));
       $("#colPageGridHeading").textContent = "Shop Most Loved";
       $("#colPageCount").textContent = list.length + (list.length === 1 ? " set" : " sets");
+      renderSizeBanners();
       fillGrid($("#collectionPageGrid"), list);
       document.title = "Most Loved | Shade Lingerie";
     }
@@ -3771,9 +4026,10 @@
       if (heroShopBtn) {
         heroShopBtn.addEventListener("click", () => scrollToEl($("#colPageGridHeading")));
       }
-      const list = PRODUCTS.filter((p) => p.collection === name);
+      const list = PRODUCTS.filter((p) => p.collection === name).filter((p) => !profileFiltersGrid("collection") || profileMatches(p.id));
       $("#colPageGridHeading").textContent = "The " + name + " edit";
       $("#colPageCount").textContent = list.length + (list.length === 1 ? " set" : " sets");
+      renderSizeBanners();
       fillGrid($("#collectionPageGrid"), list);
       document.title = name + " | Shade Lingerie";
     }
@@ -3786,6 +4042,25 @@
       else location.hash = "#shop-all";
     }
     function routeFromHash() {
+      const acctPage = $("#accountPage");
+      const isAccount = location.hash.indexOf("#account") === 0;
+      if (acctPage) {
+        if (isAccount) {
+          if (acctPage.hidden && $("#shopAllPage").hidden && $("#collectionPage").hidden) homeScrollY = window.scrollY;
+          $("#shopAllPage").hidden = true;
+          $("#collectionPage").hidden = true;
+          $("#accountPage").hidden = false;
+          document.body.classList.add("is-collection");
+          document.title = "My Account | Shade Lingerie";
+          renderAccountPage();
+          const sub = location.hash.split("/")[1];
+          const target = sub === "orders" ? $("#acctOrders") : sub === "size" ? $("#acctSize") : null;
+          if (target) setTimeout(() => target.scrollIntoView({ block: "start", behavior: "instant" }), 30);
+          else window.scrollTo({ top: 0, behavior: "instant" });
+          return;
+        }
+        if (!acctPage.hidden) acctPage.hidden = true;
+      }
       const shopAll = $("#shopAllPage");
       const isShopAll = location.hash.indexOf("#shop-all") === 0;
       if (isShopAll) {
@@ -3884,6 +4159,7 @@
         if (state.activeShade !== "All" && p.shade !== state.activeShade) return false;
         if (state.activeCollection !== "All" && p.collection !== state.activeCollection) return false;
         if (!productMatchesSizes(p.id, state.activeBraSize, state.activeBottomSize)) return false;
+        if (profileFiltersGrid("shop") && !profileMatches(p.id)) return false;
         return true;
       });
     }
@@ -4079,6 +4355,7 @@
     function applySizeFilters() {
       state.activeBraSize = draftSizes.bra;
       state.activeBottomSize = draftSizes.bottom;
+      profileManualOverride = state.activeBraSize !== "All" || state.activeBottomSize !== "All";
       draftSizes.dirty = false;
       renderSizeFilter();
       renderProducts();
@@ -4090,6 +4367,7 @@
     function clearSizeFilters() {
       state.activeBraSize = "All";
       state.activeBottomSize = "All";
+      profileManualOverride = false;
       syncDraftFromActive();
       renderSizeFilter();
       renderProducts();
@@ -4102,6 +4380,7 @@
       const parts = sizeFilterParts();
       $("#resultCount").textContent = "Showing " + list.length + " " + (list.length === 1 ? "set" : "sets") + (parts.length ? " in " + parts.join(" + ") : "");
       fillGrid($("#productGrid"), list);
+      renderSizeBanners();
     }
 
     function fillGrid(grid, list, opts) {
@@ -4213,6 +4492,8 @@
       sp.pdpStyle = BOTTOM_STYLE[pid] ? "High Leg Thong" : null;
       sp.pdpSel = preset ? preset.slice() : defaultCombo(pid);
       if (!preset && (state.activeBraSize !== "All" || state.activeBottomSize !== "All")) { const pre = preselectFromFilters(pid); if (pre) sp.pdpSel = pre; }
+      else if (!preset) { const pre = preselectFromProfile(pid); if (pre) sp.pdpSel = pre; }
+      if (profile.style && profile.style !== "none" && BOTTOM_STYLE[pid]) sp.pdpStyle = profile.style;
 
       $("#pdpCollection").textContent = p.collection;
       $("#pdpTitle").textContent = p.title;
@@ -4486,7 +4767,9 @@
         const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
         const okPhone = /^\+?[\d\s]{9,15}$/.test(v);
         if (!okEmail && !okPhone) { sp.panel[ctx].err = "Enter an email address or phone number."; rerender(); return; }
-        sp.panel[ctx].done = true; sp.panel[ctx].err = ""; rerender();
+        sp.panel[ctx].done = true; sp.panel[ctx].err = "";
+        try { rememberRestockAlert(ctx); } catch (e) {}
+        rerender();
       });
       root.querySelectorAll('[data-swap-ctx="' + ctx + '"]').forEach((b) => b.addEventListener("click", () => {
         const nid = b.dataset.swap;
@@ -4566,6 +4849,8 @@
       sp.panel.qa = null;
       qa.style = BOTTOM_STYLE[pid] ? "High Leg Thong" : null;
       if (state.activeBraSize !== "All" || state.activeBottomSize !== "All") { const pre = preselectFromFilters(pid); if (pre) qa.sel = pre; }
+      else { const pre = preselectFromProfile(pid); if (pre) qa.sel = pre; }
+      if (profile.style && profile.style !== "none" && BOTTOM_STYLE[pid]) qa.style = profile.style;
       renderQuickAddStep1();
       $("#quickAddSheet").classList.add("is-open");
       $("#quickAddSheet").setAttribute("aria-hidden", "false");
@@ -5016,6 +5301,167 @@
     });
     $("#sizeFilterClear").addEventListener("click", clearSizeFilters);
     renderSizeFilter();
+
+
+    /* ===== My Account: size profile, order tracking preview ===== */
+    let profile = { bra: "", bottom: "", style: "none", filter: false };
+    let profileShowAll = false;
+    let profileManualOverride = false;
+    let restockAlerts = [];
+    let alertPrefs = { restock: true, drops: false };
+    try { const s = JSON.parse(localStorage.getItem("shade_size_profile") || "null"); if (s && typeof s === "object") profile = Object.assign(profile, s); } catch (e) {}
+    try { restockAlerts = JSON.parse(sessionStorage.getItem("shade_restock_alerts") || "[]") || []; } catch (e) {}
+    try { const a = JSON.parse(localStorage.getItem("shade_alert_prefs") || "null"); if (a) alertPrefs = Object.assign(alertPrefs, a); } catch (e) {}
+    const sizeDraft = { bra: "", bottom: "", style: "none", filter: false };
+    function saveProfile() { try { localStorage.setItem("shade_size_profile", JSON.stringify(profile)); } catch (e) {} }
+    function profileLabel(p) { const parts = []; if (p.bra) parts.push(p.bra); if (p.bottom) parts.push(p.bottom); return parts.join(" + "); }
+    function profileActive() { return !!(profile.filter && (profile.bra || profile.bottom)); }
+    function profileMatches(pid) { return productMatchesSizes(pid, profile.bra || "All", profile.bottom || "All"); }
+    function profileFiltersGrid(where) {
+      if (!profileActive() || profileShowAll) return false;
+      if (where === "shop" && profileManualOverride) return false;
+      return true;
+    }
+    function profileCount() { return PRODUCTS.filter((p) => profileMatches(p.id)).length; }
+    function preselectFromProfile(pid) {
+      if (!profile.bra && !profile.bottom) return null;
+      const o = sizeOptions(pid);
+      const bra = profile.bra && hasBraGroup(pid) && o[0][1].some((v) => v[0] === profile.bra) ? profile.bra : null;
+      const bot = profile.bottom && o[1][1].some((v) => v[0] === profile.bottom) ? profile.bottom : null;
+      if (bra && bot) return comboAvailable(pid, bra, bot) ? [bra, bot] : null;
+      if (bra) { const c = o[1][1].map((v) => v[0]).find((x) => comboAvailable(pid, bra, x)); return c ? [bra, c] : null; }
+      if (bot) { const c = o[0][1].map((v) => v[0]).find((x) => comboAvailable(pid, x, bot)); return c ? [c, bot] : null; }
+      return null;
+    }
+    function rememberRestockAlert(ctx) {
+      const pan = sp.panel[ctx]; if (!pan || pan.val == null) return;
+      const pid = ctx === "qa" ? qa.pid : sp.pdpPid;
+      const p = PRODUCTS.find((x) => x.id === pid); if (!p) return;
+      const g = sizeOptions(pid)[pan.gi];
+      const entry = { pid, title: p.title, group: g ? g[0].replace(" size", "") : "Size", size: pan.val };
+      if (!restockAlerts.some((a) => a.pid === pid && a.size === pan.val)) restockAlerts.push(entry);
+      try { sessionStorage.setItem("shade_restock_alerts", JSON.stringify(restockAlerts)); } catch (e) {}
+    }
+    function refreshProfileUI() {
+      const label = profileLabel(profile);
+      document.querySelectorAll("[data-size-pill]").forEach((el) => { el.textContent = [profile.bra, profile.bottom].filter(Boolean).join(" · "); el.hidden = !label; });
+      const dot = $("#headerAccountDot"); if (dot) dot.hidden = !profileActive();
+      renderSizeBanners();
+    }
+    function renderSizeBanners() {
+      document.querySelectorAll("[data-size-banner]").forEach((b) => {
+        const where = b.closest("#shopAllPage") ? "shop" : "collection";
+        if (!profileActive() || (where === "shop" && profileManualOverride)) { b.hidden = true; return; }
+        b.hidden = false;
+        const lab = profileLabel(profile);
+        b.innerHTML = profileShowAll
+          ? '<span class="size-banner__text">Showing all sets. Your saved size is <strong>' + lab + '</strong></span><span class="size-banner__actions"><button type="button" data-size-showmine>Show my size</button><a href="#account/size">Edit size</a></span>'
+          : '<span class="size-banner__text">Showing sets in your size: <strong>' + lab + '</strong></span><span class="size-banner__actions"><a href="#account/size">Edit size</a><button type="button" data-size-showall>Show all</button></span>';
+      });
+    }
+    function rerenderAllGrids() {
+      renderProducts();
+      renderEditRows();
+      const m = location.hash.match(/^#collection\/([a-z-]+)/);
+      if (m && !$("#collectionPage").hidden) { const n = slugToCollection(m[1]); if (n) renderCollectionPage(n); }
+      renderSizeBanners();
+    }
+    document.addEventListener("click", (e) => {
+      const all = e.target.closest("[data-size-showall]"), mine = e.target.closest("[data-size-showmine]");
+      if (!all && !mine) return;
+      profileShowAll = !!all;
+      rerenderAllGrids();
+    });
+
+    function renderAccountChips() {
+      const sizes = allFilterSizes();
+      const chip = (kind, v, label) => '<button type="button" class="size-chip" data-acct-kind="' + kind + '" data-acct-val="' + v + '" aria-pressed="' + (sizeDraft[kind] === v) + '">' + label + '</button>';
+      $("#acctBraOpts").innerHTML = sizes.bra.map((v) => chip("bra", v, v)).join("");
+      $("#acctBottomOpts").innerHTML = sizes.clothing.map((v) => chip("bottom", v, v)).join("");
+      $("#acctStyleOpts").innerHTML = [["none", "No preference"], ["High Leg Thong", "High Leg Thong"], ["Brief", "Brief"]].map((v) => chip("style", v[0], v[1])).join("");
+      document.querySelectorAll("[data-acct-kind]").forEach((btn) => btn.addEventListener("click", () => {
+        const k = btn.dataset.acctKind, v = btn.dataset.acctVal;
+        if (k === "style") sizeDraft.style = v; else sizeDraft[k] = sizeDraft[k] === v ? "" : v;
+        renderAccountChips();
+        const again = document.querySelector('[data-acct-kind="' + k + '"][data-acct-val="' + v + '"]'); if (again) again.focus({ preventScroll: true });
+      }));
+      $("#acctFilterToggle").checked = !!sizeDraft.filter;
+    }
+    function renderAccountPage() {
+      Object.assign(sizeDraft, { bra: profile.bra, bottom: profile.bottom, style: profile.style || "none", filter: !!profile.filter });
+      renderAccountChips();
+      const pill = $("#acctSizePill");
+      pill.hidden = !(profile.bra || profile.bottom);
+      pill.textContent = [profile.bra, profile.bottom].filter(Boolean).join(" · ");
+      $("#acctAlertRestock").checked = !!alertPrefs.restock;
+      $("#acctAlertDrops").checked = !!alertPrefs.drops;
+      const list = $("#acctAlertList");
+      list.innerHTML = restockAlerts.length
+        ? '<p style="margin:0.4rem 0 0;font-weight:700;color:var(--ink);">Restock alerts you asked for</p><ul>' + restockAlerts.map((a) => '<li>' + a.title + ' · ' + a.group + ' ' + a.size + '</li>').join("") + '</ul>'
+        : '<p style="margin:0.4rem 0 0;">No restock alerts yet. Use "Get restock alerts" on any set that is sold out in your size.</p>';
+    }
+    function showSavedMsg(text, withShop) {
+      const m = $("#acctSavedMsg");
+      m.hidden = false;
+      m.innerHTML = '<span>' + text + '</span>' + (withShop ? '<a href="#shop-all">Shop my size →</a>' : '');
+    }
+    $("#acctFilterToggle").addEventListener("change", (e) => { sizeDraft.filter = e.target.checked; });
+    $("#acctSaveSize").addEventListener("click", () => {
+      if (!sizeDraft.bra && !sizeDraft.bottom) { showSavedMsg("Pick a bra size, a bottom size, or both first.", false); return; }
+      profile = { bra: sizeDraft.bra, bottom: sizeDraft.bottom, style: sizeDraft.style, filter: !!sizeDraft.filter };
+      profileShowAll = false; profileManualOverride = false;
+      saveProfile();
+      const n = profileCount();
+      const lab = profileLabel(profile);
+      showSavedMsg("Saved: " + n + (n === 1 ? " set" : " sets") + " currently in stock in " + lab + (profile.filter ? ". We'll only show these across the site." : "."), true);
+      const pill = $("#acctSizePill"); pill.hidden = false; pill.textContent = [profile.bra, profile.bottom].filter(Boolean).join(" · ");
+      refreshProfileUI();
+      rerenderAllGrids();
+    });
+    $("#acctClearSize").addEventListener("click", () => {
+      profile = { bra: "", bottom: "", style: "none", filter: false };
+      profileShowAll = false;
+      saveProfile();
+      renderAccountPage();
+      showSavedMsg("Saved size cleared. The site shows every set again.", false);
+      refreshProfileUI();
+      rerenderAllGrids();
+    });
+    document.querySelectorAll("[data-acct-jump]").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const t = document.getElementById(a.dataset.acctJump);
+      if (t) t.scrollIntoView({ block: "start", behavior: "smooth" });
+    }));
+    $("#acctTrackForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const no = $("#acctOrderNo").value.trim().toUpperCase().replace(/^#?/, "");
+      const msg = $("#acctTrackMsg"), card = $("#acctOrderActive");
+      if (!no) { msg.textContent = "Enter your order number, for example #SL-4821."; return; }
+      if (no === "SL-4821") { msg.textContent = "Found order #SL-4821: out for delivery today."; card.classList.add("is-highlight"); card.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      else if (no === "SL-4309") { msg.textContent = "Found order #SL-4309: delivered 4 Nov 2026."; }
+      else { msg.textContent = "We couldn't find that order in this preview. Try the sample order #SL-4821."; card.classList.remove("is-highlight"); }
+    });
+    document.querySelectorAll("[data-acct-action]").forEach((b) => b.addEventListener("click", () => {
+      const card = b.closest(".order");
+      const note = card.querySelector("[data-acct-note]") || (() => { const p = document.createElement("p"); p.className = "acct-note"; card.appendChild(p); return p; })();
+      note.hidden = false;
+      if (b.dataset.acctAction === "return") note.textContent = "In the Shopify build this opens your self-serve return for this order. Returns are free within 28 days of dispatch.";
+      else { note.textContent = "Opening the first set so you can pick your sizes again."; const pid = (b.dataset.pids || "").split(",")[0]; if (pid) setTimeout(() => openPdp(pid), 350); }
+    }));
+    $("#acctEditAddress").addEventListener("click", () => { $("#acctAddressView").hidden = true; $("#acctAddressForm").hidden = false; });
+    $("#acctCancelAddress").addEventListener("click", () => { $("#acctAddressView").hidden = false; $("#acctAddressForm").hidden = true; });
+    $("#acctAddressForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const f = e.target;
+      const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      $("#acctAddressText").innerHTML = [f.name.value, f.line1.value, (f.city.value + " " + f.postcode.value).trim(), "United Kingdom"].filter(Boolean).map(esc).join("<br />");
+      $("#acctAddressView").hidden = false; $("#acctAddressForm").hidden = true;
+    });
+    [["acctAlertRestock", "restock"], ["acctAlertDrops", "drops"]].forEach(([id, key]) => {
+      $("#" + id).addEventListener("change", (e) => { alertPrefs[key] = e.target.checked; try { localStorage.setItem("shade_alert_prefs", JSON.stringify(alertPrefs)); } catch (x) {} });
+    });
+    $("#acctSignOut").addEventListener("click", () => { $("#acctSignOut").textContent = "Signed out (preview)"; });
+    refreshProfileUI();
 
     renderSwatches();
     renderCollections();

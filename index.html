@@ -2708,6 +2708,9 @@
       :root[data-theme="dark"] #pdpAddBtn.btn--primary:hover, :root:not([data-theme="light"]) #pdpAddBtn.btn--primary:hover { background: #FFFFFF; }
       @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) #pdpAddBtn.btn--primary { background: #1F131B; color: #FFFFFF; } }
       #pdpAddBtn:disabled { opacity: 0.6; }
+
+      /* v26: combined bra + bottom size filter */
+      .size-filter__hint { margin: 0.6rem 0 0; font-size: 0.74rem; color: var(--ink-muted); }
 </style>
   <script type="application/ld+json">
   {
@@ -3523,7 +3526,8 @@
     const state = {
       activeShade: "All",
       activeCollection: "All",
-      activeSize: "All",
+      activeBraSize: "All",
+      activeBottomSize: "All",
       bag: [],
       giftBox: false,
       pdpProduct: null,
@@ -3751,7 +3755,7 @@
       return PRODUCTS.filter((p) => {
         if (state.activeShade !== "All" && p.shade !== state.activeShade) return false;
         if (state.activeCollection !== "All" && p.collection !== state.activeCollection) return false;
-        if (state.activeSize !== "All" && !productHasSize(p.id, state.activeSize)) return false;
+        if (!productMatchesSizes(p.id, state.activeBraSize, state.activeBottomSize)) return false;
         return true;
       });
     }
@@ -3865,37 +3869,70 @@
         bra: [...bra].sort(braSort)
       };
     }
+    function hasBraGroup(pid) { return /bra size/i.test(sizeOptions(pid)[0][0]); }
+    function productMatchesSizes(pid, bra, bottom) {
+      const b = bra && bra !== "All", t = bottom && bottom !== "All";
+      const o = sizeOptions(pid);
+      if (b) {
+        if (!hasBraGroup(pid)) return false;
+        if (!o[0][1].some((v) => v[0] === bra)) return false;
+        if (t) return o[1][1].some((v) => v[0] === bottom) && comboAvailable(pid, bra, bottom);
+        return valueAvailable(pid, 0, bra, [null, null]);
+      }
+      if (t) return o[1][1].some((v) => v[0] === bottom) && valueAvailable(pid, 1, bottom, [null, null]);
+      return true;
+    }
+    function sizeFilterParts() {
+      const parts = [];
+      if (state.activeBraSize !== "All") parts.push(state.activeBraSize);
+      if (state.activeBottomSize !== "All") parts.push(state.activeBottomSize);
+      return parts;
+    }
     function renderSizeFilter() {
       const panel = $("#sizeFilterPanel");
       if (!panel) return;
       const sizes = allFilterSizes();
-      const chip = (v, label, cls) => '<button type="button" class="size-chip' + (cls || "") + '" data-size-filter="' + v + '" aria-pressed="' + (state.activeSize === v) + '">' + label + '</button>';
+      const chip = (kind, v, label) => {
+        const on = (kind === "bra" ? state.activeBraSize : state.activeBottomSize) === v;
+        return '<button type="button" class="size-chip" data-size-kind="' + kind + '" data-size-filter="' + v + '" aria-pressed="' + on + '">' + label + '</button>';
+      };
       panel.innerHTML =
-        '<div class="size-filter__group"><span class="size-filter__label">Clothing sizes: thong, boxer, top and vest</span><div class="size-filter__opts">' +
-          chip("All", "All sizes", " size-chip--all") + sizes.clothing.map((v) => chip(v, v)).join("") +
+        '<div class="size-filter__group"><span class="size-filter__label">Bra size</span><div class="size-filter__opts">' +
+          sizes.bra.map((v) => chip("bra", v, v)).join("") +
         '</div></div>' +
-        '<div class="size-filter__group"><span class="size-filter__label">Bra sizes</span><div class="size-filter__opts">' +
-          sizes.bra.map((v) => chip(v, v)).join("") +
-        '</div></div>';
-      panel.querySelectorAll("[data-size-filter]").forEach((b) => {
-        b.addEventListener("click", () => selectSize(b.dataset.sizeFilter));
+        '<div class="size-filter__group"><span class="size-filter__label">Thong / bottom size</span><div class="size-filter__opts">' +
+          sizes.clothing.map((v) => chip("bottom", v, v)).join("") +
+        '</div></div>' +
+        '<p class="size-filter__hint">Pick a bra size, a thong size, or both.</p>';
+      panel.querySelectorAll("[data-size-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.sizeKind === "bra" ? "activeBraSize" : "activeBottomSize";
+          state[key] = state[key] === btn.dataset.sizeFilter ? "All" : btn.dataset.sizeFilter;
+          renderSizeFilter();
+          renderProducts();
+          const again = panel.querySelector('[data-size-kind="' + btn.dataset.sizeKind + '"][data-size-filter="' + btn.dataset.sizeFilter + '"]');
+          if (again) again.focus({ preventScroll: true });
+        });
       });
-      const on = state.activeSize !== "All";
-      const toggle = $("#sizeFilterToggle");
-      toggle.classList.toggle("has-size", on);
-      $("#sizeFilterValue").textContent = on ? state.activeSize : "";
-      $("#sizeFilterValue").hidden = !on;
+      const parts = sizeFilterParts();
+      const on = parts.length > 0;
+      $("#sizeFilterToggle").classList.toggle("has-size", on);
+      $("#sizeFilterToggle").querySelector("span").textContent = on ? "Size: " + parts.join(" + ") : "Filter by size";
+      $("#sizeFilterValue").hidden = true;
+      $("#sizeFilterClear").textContent = "Clear sizes";
       $("#sizeFilterClear").hidden = !on;
     }
-    function selectSize(size) {
-      state.activeSize = size;
+    function clearSizeFilters() {
+      state.activeBraSize = "All";
+      state.activeBottomSize = "All";
       renderSizeFilter();
       renderProducts();
     }
 
     function renderProducts() {
       const list = getFilteredProducts();
-      $("#resultCount").textContent = "Showing " + list.length + " " + (list.length === 1 ? "set" : "sets");
+      const parts = sizeFilterParts();
+      $("#resultCount").textContent = "Showing " + list.length + " " + (list.length === 1 ? "set" : "sets") + (parts.length ? " in " + parts.join(" + ") : "");
       fillGrid($("#productGrid"), list);
     }
 
@@ -3903,7 +3940,7 @@
       const carousel = !(opts && opts.carousel === false);
       if (!list.length) {
         grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--ink-muted);"><div class="shop-empty"><p>No sets match these filters yet.</p><button type="button" class="shop-empty__btn" id="resetFiltersBtn">Reset filters</button></div>';
-        $("#resetFiltersBtn").addEventListener("click", () => { state.activeSize = "All"; selectShade("All"); renderSizeFilter(); });
+        $("#resetFiltersBtn").addEventListener("click", () => { state.activeBraSize = "All"; state.activeBottomSize = "All"; selectShade("All"); renderSizeFilter(); });
         return;
       }
 
@@ -3981,6 +4018,23 @@
       document.body.classList.add("no-scroll");
     }
 
+    function preselectFromFilters(pid) {
+      const o = sizeOptions(pid);
+      const braOn = state.activeBraSize !== "All", botOn = state.activeBottomSize !== "All";
+      const bra = braOn && hasBraGroup(pid) && o[0][1].some((v) => v[0] === state.activeBraSize) ? state.activeBraSize : null;
+      const bot = botOn && o[1][1].some((v) => v[0] === state.activeBottomSize) ? state.activeBottomSize : null;
+      if (bra && bot && comboAvailable(pid, bra, bot)) return [bra, bot];
+      if (bra) {
+        if (bot) { const c = o[1][1].map((v) => v[0]).find((x) => comboAvailable(pid, bra, x)); if (c) return [bra, c]; }
+        const c = o[1][1].map((v) => v[0]).find((x) => comboAvailable(pid, bra, x));
+        if (c) return [bra, c];
+      }
+      if (bot) {
+        const c = o[0][1].map((v) => v[0]).find((x) => comboAvailable(pid, x, bot));
+        if (c) return [c, bot];
+      }
+      return null;
+    }
     function openPdp(pid, preset) {
       const p = PRODUCTS.find((x) => x.id === pid);
       if (!p) return;
@@ -3990,12 +4044,7 @@
       sp.panel.pdp = null;
       sp.pdpStyle = BOTTOM_STYLE[pid] ? "High Leg Thong" : null;
       sp.pdpSel = preset ? preset.slice() : defaultCombo(pid);
-      if (!preset && state.activeSize && state.activeSize !== "All") {
-        const f = state.activeSize;
-        const o = sizeOptions(pid);
-        if (o[1][1].some((v) => v[0] === f) && valueAvailable(pid, 1, f, [null, null])) { const c = o[0][1].map((v) => v[0]).find((a) => comboAvailable(pid, a, f)); if (c) sp.pdpSel = [c, f]; }
-        else if (o[0][1].some((v) => v[0] === f) && valueAvailable(pid, 0, f, [null, null])) { const c = o[1][1].map((v) => v[0]).find((b) => comboAvailable(pid, f, b)); if (c) sp.pdpSel = [f, c]; }
-      }
+      if (!preset && (state.activeBraSize !== "All" || state.activeBottomSize !== "All")) { const pre = preselectFromFilters(pid); if (pre) sp.pdpSel = pre; }
 
       $("#pdpCollection").textContent = p.collection;
       $("#pdpTitle").textContent = p.title;
@@ -4122,11 +4171,15 @@
     }
     function scarcityHTML(pid, sel) {
       const opts = sizeOptions(pid);
-      const bottomName = opts[1][0].replace(" size", "");
+      const bottomName = opts[1][0].replace(" size", "").toLowerCase();
+      const topName = opts[0][0].replace(" size", "").toLowerCase();
       let text;
       if (sel[1]) {
         const n = opts[0][1].map((v) => v[0]).filter((x) => comboAvailable(pid, x, sel[1])).length;
-        text = "Selling fast · " + n + " bra size" + (n === 1 ? "" : "s") + " left in " + bottomName + " " + sel[1];
+        text = "Selling fast · " + n + " " + topName + " size" + (n === 1 ? "" : "s") + " left in " + bottomName + " " + sel[1];
+      } else if (sel[0]) {
+        const n = opts[1][1].map((v) => v[0]).filter((x) => comboAvailable(pid, sel[0], x)).length;
+        text = "Selling fast · " + n + " " + bottomName + " size" + (n === 1 ? "" : "s") + " left in " + topName + " " + sel[0];
       } else {
         text = "High demand · only a few sizes left";
       }
@@ -4173,7 +4226,7 @@
     function soldOutChoices(pid, sel) {
       const opts = sizeOptions(pid);
       const out = [];
-      [1, 0].forEach((gi) => {
+      [0, 1].forEach((gi) => {
         opts[gi][1].forEach((v) => {
           const withOther = valueAvailable(pid, gi, v[0], sel);
           if (!withOther) out.push({ gi, val: v[0], label: opts[gi][0].replace(" size", "") + " " + v[0] });
@@ -4202,7 +4255,7 @@
       const sizeName = picked ? (LONG_SIZE[pan.val] || pan.val) : "";
       const groupName = picked ? opts[pan.gi][0].replace(" size", "").toLowerCase() : "";
       const swaps = picked ? findSwaps(pid, pan.gi, pan.val, [null, null]) : [];
-      const groups = [1, 0].map((gi) => {
+      const groups = [0, 1].map((gi) => {
         const cs = choices.filter((c) => c.gi === gi);
         if (!cs.length) return "";
         return '<p class="restock__group-label">Sold out ' + opts[gi][0].toLowerCase() + 's</p><div class="restock__sizes">' +
@@ -4225,22 +4278,24 @@
           '</div></div>' : (picked ? '<p class="restock__sub" style="margin-top:0.7rem;">No other shades have this size right now.</p>' : '')) +
         '</div>';
     }
-    function pickerGroupsHTML(ctx, pid, sel) {
+    function pickerGroupsHTML(ctx, pid, sel, style) {
       const opts = sizeOptions(pid);
       const attr = ctx === "qa" ? "data-qa-group" : "data-pdp-group";
       const vattr = ctx === "qa" ? "data-qa-val" : "data-pdp-val";
       const cls = ctx === "qa" ? "qa__size" : "qa__size pdp-size";
-      return [1, 0].map((gi) => {
-        const o = opts[gi];
+      const groups = [0, 1].map((gi) => {
+        const o = (gi === 1 && BOTTOM_STYLE[pid] && style === "Brief") ? ["Brief size", opts[1][1]] : opts[gi];
         const other = sel[1 - gi];
         const otherName = opts[1 - gi][0].replace(" size", "").toLowerCase();
         const vals = o[1].filter((v) => valueAvailable(pid, gi, v[0], sel));
         return '<fieldset class="qa__group"><legend class="qa__legend">' + o[0] + (sel[gi] ? '' : ' <span>Choose one</span>') +
-          (other && gi === 0 ? ' <span class="sp-legend-note">with ' + otherName + ' ' + other + '</span>' : '') + '</legend>' +
+          (other && gi === 1 ? ' <span class="sp-legend-note">with ' + otherName + ' ' + other + '</span>' : '') + '</legend>' +
           '<div class="qa__sizes" ' + attr + '="' + gi + '">' +
           vals.map((v) => '<button type="button" class="' + cls + ' sp-pill" ' + vattr + '="' + v[0] + '" aria-pressed="' + (sel[gi] === v[0]) + '" aria-label="' + v[1] + '">' + v[0] + '</button>').join("") +
           '</div></fieldset>';
-      }).join("");
+      });
+      if (style !== undefined && BOTTOM_STYLE[pid]) return groups[0] + styleHTML(ctx, pid, style) + groups[1];
+      return groups.join("");
     }
     function bindRestock(root, ctx, pid, rerender) {
       root.querySelectorAll('[data-restock-close="' + ctx + '"]').forEach((b) => b.addEventListener("click", () => { sp.panel[ctx] = null; rerender(); }));
@@ -4299,7 +4354,8 @@
     }
     function labelFor(pid, sel, style) {
       const o = sizeOptions(pid);
-      return (BOTTOM_STYLE[pid] && style ? style + ' · ' : '') + o[0][0].replace(" size", "") + " " + sel[0] + " · " + o[1][0].replace(" size", "") + " " + sel[1];
+      const bottomName = BOTTOM_STYLE[pid] && style === "Brief" ? "Brief" : o[1][0].replace(" size", "");
+      return o[0][0].replace(" size", "") + " " + sel[0] + " · " + bottomName + " " + sel[1];
     }
 
     /* ===== Quick Add: two size pickers, then second set 15% off offer ===== */
@@ -4341,12 +4397,7 @@
       qa.pid = pid; qa.sel = defaultCombo(pid);
       sp.panel.qa = null;
       qa.style = BOTTOM_STYLE[pid] ? "High Leg Thong" : null;
-      if (state.activeSize && state.activeSize !== "All") {
-        const f = state.activeSize;
-        const o = sizeOptions(pid);
-        if (o[1][1].some((v) => v[0] === f) && valueAvailable(pid, 1, f, [null, null])) { const c = o[0][1].map((v) => v[0]).find((a) => comboAvailable(pid, a, f)); if (c) qa.sel = [c, f]; }
-        else if (o[0][1].some((v) => v[0] === f) && valueAvailable(pid, 0, f, [null, null])) { const c = o[1][1].map((v) => v[0]).find((b) => comboAvailable(pid, f, b)); if (c) qa.sel = [f, c]; }
-      }
+      if (state.activeBraSize !== "All" || state.activeBottomSize !== "All") { const pre = preselectFromFilters(pid); if (pre) qa.sel = pre; }
       renderQuickAddStep1();
       $("#quickAddSheet").classList.add("is-open");
       $("#quickAddSheet").setAttribute("aria-hidden", "false");
@@ -4371,8 +4422,7 @@
       const ready = qa.sel[0] && qa.sel[1] && comboAvailable(p.id, qa.sel[0], qa.sel[1]);
       root.innerHTML = productHead(p, "Quick add") +
         (isSparse(p.id) ? scarcityHTML(p.id, qa.sel) : '') +
-        styleHTML("qa", p.id, qa.style) +
-        pickerGroupsHTML("qa", p.id, qa.sel) +
+        pickerGroupsHTML("qa", p.id, qa.sel, qa.style) +
         restockToggleHTML("qa", p.id, qa.sel) +
         restockHTML("qa", p.id, qa.sel) +
         '<button type="button" class="qa__cta" id="qaAddBtn"' + (ready ? '' : ' disabled') + '>Add to bag · ' + money(p.price) + '</button>' +
@@ -4401,8 +4451,7 @@
       const sel = sp.pdpSel;
       const ready = sel[0] && sel[1] && comboAvailable(p.id, sel[0], sel[1]);
       root.innerHTML = (isSparse(p.id) ? scarcityHTML(p.id, sel) : '') +
-        styleHTML("pdp", p.id, sp.pdpStyle) +
-        pickerGroupsHTML("pdp", p.id, sel) +
+        pickerGroupsHTML("pdp", p.id, sel, sp.pdpStyle) +
         restockToggleHTML("pdp", p.id, sel) +
         restockHTML("pdp", p.id, sel);
       root.querySelectorAll("[data-pdp-group]").forEach((g) => {
@@ -4479,7 +4528,7 @@
         const opts = sizeOptions(p.id);
         const a = $("#qaContent").querySelector('[data-offer-sel="' + i + '-0"]').value;
         const c = $("#qaContent").querySelector('[data-offer-sel="' + i + '-1"]').value;
-        addBagLine(p.id, opts[0][0].replace(" size", "") + " " + a + " · " + opts[1][0].replace(" size", "") + " " + c, true);
+        addBagLine(p.id, labelFor(p.id, [a, c], null), true);
         closeQuickAdd();
         openBag();
       }));
@@ -4779,7 +4828,7 @@
       panel.hidden = !open;
       $("#sizeFilterToggle").setAttribute("aria-expanded", String(open));
     });
-    $("#sizeFilterClear").addEventListener("click", () => selectSize("All"));
+    $("#sizeFilterClear").addEventListener("click", clearSizeFilters);
     renderSizeFilter();
 
     renderSwatches();

@@ -2736,6 +2736,49 @@
       .story-band__signoff { font-size: 2.6rem; }
       .footer__signoff { font-size: 2.4rem; }
       @media (max-width: 767px) { .story-band__signoff { font-size: 2.3rem; } .footer__signoff { font-size: 2.2rem; } }
+
+      /* v29: footer Instagram gradient button, Shade x signature, lower contact email */
+      .footer__insta,
+      :root[data-theme="dark"] .footer__insta,
+      :root:not([data-theme="light"]) .footer__insta {
+        margin-top: 0.35rem;
+        border: 0;
+        border-radius: 6px;
+        padding: 0 1.15rem;
+        background: linear-gradient(45deg, #F09433 0%, #E6683C 25%, #DC2743 50%, #CC2366 75%, #BC1888 100%);
+        color: #FFFFFF;
+        box-shadow: 0 6px 18px -8px rgba(204, 35, 102, 0.65);
+        transition: transform 180ms ease-out, filter 180ms ease-out, box-shadow 180ms ease-out;
+      }
+      .footer__insta:hover,
+      :root[data-theme="dark"] .footer__insta:hover,
+      :root:not([data-theme="light"]) .footer__insta:hover { background: linear-gradient(45deg, #F09433 0%, #E6683C 25%, #DC2743 50%, #CC2366 75%, #BC1888 100%); color: #FFFFFF; filter: brightness(1.08); transform: translateY(-1px); }
+      .footer__insta:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+      .footer__insta svg { color: #FFFFFF; }
+      .footer .footer__signoff { margin: 1.1rem 0 0; }
+      .footer__contact { margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--border); }
+      .footer__contact-label { display: block; margin-bottom: 0.25rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+      .footer__email { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; color: var(--ink); font-weight: 700; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+      .footer__email:hover { text-decoration-thickness: 2px; }
+      .footer__email svg { flex: none; }
+
+      /* v30: dedicated Shop All page, Brugty shade heading */
+      body.is-collection #homeView { display: none; }
+      .shade-heading {
+        font-family: "Brugty", "Bricolage Grotesque", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-synthesis: none;
+        font-size: clamp(1.4rem, 4vw, 2rem);
+        line-height: 1.1;
+        letter-spacing: 0.005em;
+        margin: 0;
+      }
+      #shopAllPage .shade-strip { padding-top: 1.5rem; }
+
+      /* v30: swatch rings so pale and black swatches never blend into the background */
+      .swatch-dot { border-color: rgba(29, 21, 27, 0.28); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25); }
+      :root[data-theme="dark"] .swatch-dot, :root:not([data-theme="light"]) .swatch-dot { border-color: rgba(255, 245, 240, 0.55); }
 </style>
   <script type="application/ld+json">
   {
@@ -2786,7 +2829,7 @@
       </div>
 
       <nav class="nav-desktop" aria-label="Primary navigation">
-        <a href="#shop" data-nav-col="All">Shop All</a>
+        <a href="#shop-all" data-shop-all>Shop All</a>
         <a href="#shop" data-nav-col="All Hours">All Hours</a>
         <a href="#shop" data-nav-col="Cupid's Muse">Cupid's Muse</a>
         <a href="#shop" data-nav-col="Signature">Signature</a>
@@ -2827,37 +2870,16 @@
       </section>
     </div>
 
-    <div id="homeView">
-    <section class="hero" aria-label="Introduction">
-      <div class="hero__stage">
-        <img class="hero__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/IMG_2467.jpg" alt="Shade campaign backdrop" aria-hidden="true" />
-        <img class="hero__img" src="https://www.shadelingerie.com/cdn/shop/files/IMG_2467.jpg" alt="Model wearing a black lace Shade bra and thong, standing in a bright panelled room" width="2000" height="2665" />
-        <div class="hero__scrim" aria-hidden="true"></div>
-        <div class="hero__content">
-          <div class="hero__copy">
-            <p class="hero__eyebrow"><span class="hero__eyebrow-dot" aria-hidden="true"></span>Designed in London</p>
-            <h1 class="hero__title">Lingerie in <span class="shade-accent-hero">full colour.</span></h1>
-            <p class="hero__sub">Colourful lingerie sets designed in London. Bold, soft, and made for every mood. What's your shade?</p>
-            <div class="hero__ctas">
-              <a href="#shop" class="btn btn--light">Shop all shades</a>
-              <a href="#shades" class="btn btn--ghost btn--ghost-light">Explore by shade</a>
-            </div>
-            <div class="hero__meta">
-              <div><strong>Free UK delivery</strong>Over £50 standard shipping</div>
-              <div><strong>28-day returns</strong>Easy returns from dispatch</div>
-              <div><strong>Luxury gifting</strong>Signature presentation box</div>
-            </div>
-          </div>
-        </div>
+    <!-- Dedicated Shop All page -->
+    <div id="shopAllPage" hidden>
+      <div class="col-page__bar container">
+        <a href="#home" class="col-page__back" id="shopAllBack">&larr; Back to Home</a>
       </div>
-    </section>
-
     <!-- What's Your Shade? Swatch Strip -->
     <section class="shade-strip" id="shades" aria-labelledby="shades-heading">
       <div class="container shade-strip__inner">
         <div>
-          <span class="kicker">Shop by mood</span>
-          <h2 class="section-title script-title" id="shades-heading">What's your <span class="shade-accent-word" id="shadeAccentWord">shade?</span></h2>
+          <h2 class="shade-heading" id="shades-heading">What's your <span class="shade-accent-word" id="shadeAccentWord">shade?</span></h2>
         </div>
 
         <div class="swatch-row" id="swatchRow" role="group" aria-label="Filter lingerie by shade"></div>
@@ -2917,6 +2939,46 @@
       </div>
     </section>
 
+    </div>
+
+    <div id="homeView">
+    <section class="hero" aria-label="Introduction">
+      <div class="hero__stage">
+        <img class="hero__backdrop" src="https://www.shadelingerie.com/cdn/shop/files/IMG_2467.jpg" alt="Shade campaign backdrop" aria-hidden="true" />
+        <img class="hero__img" src="https://www.shadelingerie.com/cdn/shop/files/IMG_2467.jpg" alt="Model wearing a black lace Shade bra and thong, standing in a bright panelled room" width="2000" height="2665" />
+        <div class="hero__scrim" aria-hidden="true"></div>
+        <div class="hero__content">
+          <div class="hero__copy">
+            <p class="hero__eyebrow"><span class="hero__eyebrow-dot" aria-hidden="true"></span>Designed in London</p>
+            <h1 class="hero__title">Lingerie in <span class="shade-accent-hero">full colour.</span></h1>
+            <p class="hero__sub">Colourful lingerie sets designed in London. Bold, soft, and made for every mood. What's your shade?</p>
+            <div class="hero__ctas">
+              <a href="#shop-all" class="btn btn--light">Shop all shades</a>
+              <a href="#shop-all" class="btn btn--ghost btn--ghost-light">Explore by shade</a>
+            </div>
+            <div class="hero__meta">
+              <div><strong>Free UK delivery</strong>Over £50 standard shipping</div>
+              <div><strong>28-day returns</strong>Easy returns from dispatch</div>
+              <div><strong>Luxury gifting</strong>Signature presentation box</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's Your Shade? compact swatch strip (opens Shop All) -->
+    <section class="shade-strip shade-strip--home" id="homeShades" aria-labelledby="homeShadesHeading">
+      <div class="container shade-strip__inner">
+        <div>
+          <h2 class="shade-heading" id="homeShadesHeading">What's your <span class="shade-accent-word">shade?</span></h2>
+        </div>
+        <div class="swatch-row" id="homeSwatchRow" role="group" aria-label="Shop by shade"></div>
+        <div class="shade-quote">
+          <p class="shade-quote__line">From bold brights to dreamy pastels. Tap a shade to shop it.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Full-body editorial feature: real Candy Blue HQ shot -->
     <section class="blue-band candy-band panel-light" id="candy-blue" aria-labelledby="blue-heading">
       <div class="blue-band__stage">
@@ -2963,7 +3025,7 @@
           <div>
             <h2 class="section-title script-title heading-brugty-sm" id="new-in-heading">Just Landed</h2>
           </div>
-          <a href="#shop" class="text-link edit-row__link">Shop all sets</a>
+          <a href="#shop-all" class="text-link edit-row__link">Shop all sets</a>
         </div>
         <div class="product-grid edit-row__grid" id="newInGrid"></div>
       </div>
@@ -3004,7 +3066,7 @@
             <p class="gift-band__body">Add our signature white SHADE Presentation Box to your order and make every unboxing feel like a celebration, finished with ribbon and ready for gifting to someone special, or yourself.</p>
             <div class="hero__ctas">
               <button type="button" class="btn btn--ink" id="addGiftBoxDirectBtn">Add Luxury Gift Box, £2</button>
-              <a href="#shop" class="btn btn--ghost">Browse pastel sets</a>
+              <a href="#shop-all" class="btn btn--ghost">Browse pastel sets</a>
             </div>
           </div>
         </div>
@@ -3019,19 +3081,18 @@
     <div class="container">
       <div class="footer__grid">
         <div>
-          <p class="signoff footer__signoff">Shade x</p>
           <p class="footer__desc">Colourful lingerie sets designed in London. Free standard UK delivery on orders over £50, with 28-day returns from dispatch.</p>
-          <p style="font-size:0.8125rem;color:var(--ink-subtle);">customerservice@shadelingerie.com</p>
           <a class="footer__insta" href="https://www.instagram.com/shadelingerie_/" target="_blank" rel="noopener noreferrer">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none"/></svg>
             <span>Follow @shadelingerie_</span>
           </a>
+          <p class="signoff footer__signoff">Shade x</p>
         </div>
 
         <div>
           <h3 class="footer__heading">Shop</h3>
           <ul class="footer__links">
-            <li><a href="#shop" data-nav-col="All">Shop All</a></li>
+            <li><a href="#shop-all" data-shop-all>Shop All</a></li>
             <li><a href="#shop" data-nav-col="Cupid's Muse">Cupid's Muse</a></li>
             <li><a href="#shop" data-nav-col="Signature">Signature</a></li>
             <li><a href="#shop" data-nav-col="Forever Summer">Forever Summer</a></li>
@@ -3046,9 +3107,10 @@
           <ul class="footer__links">
             <li><a href="#story">About Shade</a></li>
             <li><a href="#gifting">Luxury Gift Box</a></li>
-            <li><a href="#shop">UK Delivery (3–5 days, free over £50)</a></li>
-            <li><a href="#shop">Express UK Delivery (1–2 days, £6)</a></li>
-            <li><a href="#shop">28-Day Returns from Dispatch</a></li>
+            <li><a href="#shop-all">UK Delivery (3–5 days, free over £50)</a></li>
+            <li><a href="#shop-all">Express UK Delivery (1–2 days, £6)</a></li>
+            <li><a href="#shop-all">28-Day Returns from Dispatch</a></li>
+            <li class="footer__contact"><span class="footer__contact-label">Email us</span><a class="footer__email" href="mailto:customerservice@shadelingerie.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>customerservice@shadelingerie.com</span></a></li>
           </ul>
         </div>
 
@@ -3085,7 +3147,7 @@
     </div>
     <div class="drawer__body">
       <nav class="mobile-nav-list" aria-label="Mobile navigation">
-        <a href="#shop" data-mobile-col="All">Shop All <span>→</span></a>
+        <a href="#shop-all" data-shop-all>Shop All <span>→</span></a>
         <a href="#shop" data-mobile-col="All Hours">All Hours <span>→</span></a>
         <a href="#shop" data-mobile-col="Cupid's Muse">Cupid's Muse <span>→</span></a>
         <a href="#shop" data-mobile-col="Signature">Signature <span>→</span></a>
@@ -3245,15 +3307,16 @@
 
   <script>
     const SHADES = [
-      { id: "Dream Blue", hex: "#9EACC3", line: "Dreamy, ethereal and euphoric." },
-      { id: "Electric Lime", hex: "#889F86", line: "Vibrant, fierce and electric." },
-      { id: "Candy Pink", hex: "#9A134A", line: "Pretty, soft, delicate and unapologetically playful." },
-      { id: "Lilac", hex: "#958AAC", line: "Passionate, youthful and effortlessly romantic." },
-      { id: "Sorbet Yellow", hex: "#DBCCA8", line: "Fresh, clean and sweet." },
-      { id: "Crushed Coral", hex: "#B66359", line: "Playful, vibrant and exotic." },
-      { id: "Morning Mint", hex: "#A8B6B6", line: "Fresh, clean and bright." },
+      { id: "Candy Blue", hex: "#2146A8", line: "Deep, confident and a little bit daring." },
+      { id: "Dream Blue", hex: "#8FB4E3", line: "Dreamy, ethereal and euphoric." },
+      { id: "Electric Lime", hex: "#A9DC8C", line: "Vibrant, fierce and electric." },
+      { id: "Candy Pink", hex: "#E0218A", line: "Pretty, soft, delicate and unapologetically playful." },
+      { id: "Lilac", hex: "#B39DDB", line: "Passionate, youthful and effortlessly romantic." },
+      { id: "Sorbet Yellow", hex: "#F4E3A1", line: "Fresh, clean and sweet." },
+      { id: "Crushed Coral", hex: "#F08A78", line: "Playful, vibrant and exotic." },
+      { id: "Morning Mint", hex: "#9FDBC8", line: "Fresh, clean and bright." },
       { id: "Teddy Brown", hex: "#4F301E", line: "Warm, cosy and gentle." },
-      { id: "Classic Black", hex: "#0B0709", line: "Elegant, timeless and classic." }
+      { id: "Classic Black", hex: "#141414", line: "Elegant, timeless and classic." }
     ];
 
     const COLLECTIONS = [
@@ -3300,7 +3363,7 @@
         title: "Candy Blue Balcony Set",
         collection: "Cupid's Muse",
         shade: "Candy Blue",
-        dot: "#162F6A",
+        dot: "#2146A8",
         price: 30,
         compare: 45,
         imgs: [
@@ -3315,7 +3378,7 @@
         title: "Sugared Raspberry Balcony Set",
         collection: "Cupid's Muse",
         shade: "Candy Pink",
-        dot: "#9A134A",
+        dot: "#E0218A",
         price: 30,
         compare: 45,
         imgs: [
@@ -3330,7 +3393,7 @@
         title: "Dream Blue Balcony Bra & Thong",
         collection: "Signature",
         shade: "Dream Blue",
-        dot: "#9EACC3",
+        dot: "#8FB4E3",
         price: 25,
         compare: 40,
         imgs: [
@@ -3344,7 +3407,7 @@
         title: "Petal Pink Balcony Bra & Thong",
         collection: "Signature",
         shade: "Candy Pink",
-        dot: "#9A134A",
+        dot: "#E0218A",
         price: 25,
         compare: 40,
         imgs: [
@@ -3358,7 +3421,7 @@
         title: "Sorbet Yellow Balcony Bra & Thong",
         collection: "Signature",
         shade: "Sorbet Yellow",
-        dot: "#DBCCA8",
+        dot: "#F4E3A1",
         price: 25,
         compare: 40,
         imgs: [
@@ -3372,7 +3435,7 @@
         title: "Electric Lime Plunge Bra & Thong",
         collection: "Forever Summer",
         shade: "Electric Lime",
-        dot: "#889F86",
+        dot: "#A9DC8C",
         price: 25,
         compare: 40,
         imgs: [
@@ -3386,7 +3449,7 @@
         title: "Crushed Coral Plunge Bra & Thong",
         collection: "Forever Summer",
         shade: "Crushed Coral",
-        dot: "#B66359",
+        dot: "#F08A78",
         price: 25,
         compare: 40,
         imgs: [
@@ -3400,7 +3463,7 @@
         title: "Paradise Purple Plunge Bra & Thong",
         collection: "Forever Summer",
         shade: "Lilac",
-        dot: "#958AAC",
+        dot: "#B39DDB",
         price: 27.5,
         compare: 40,
         imgs: [
@@ -3414,7 +3477,7 @@
         title: "Morning Mint Bra, Thong & Scrunchie",
         collection: "Sunday Selection",
         shade: "Morning Mint",
-        dot: "#A8B6B6",
+        dot: "#9FDBC8",
         price: 27.5,
         compare: 40,
         imgs: [
@@ -3442,7 +3505,7 @@
         title: "Morning Mint Bra, Boxer & Scrunchie",
         collection: "Sunday Selection",
         shade: "Morning Mint",
-        dot: "#A8B6B6",
+        dot: "#9FDBC8",
         price: 30,
         compare: 40,
         imgs: [
@@ -3456,7 +3519,7 @@
         title: "Dream Blue Cropped T-shirt, Thong & Scrunchie",
         collection: "All Hours",
         shade: "Dream Blue",
-        dot: "#9EACC3",
+        dot: "#8FB4E3",
         price: 35,
         compare: 50,
         imgs: [
@@ -3472,7 +3535,7 @@
         title: "Lunar Black Cropped T-shirt, Thong & Scrunchie",
         collection: "All Hours",
         shade: "Classic Black",
-        dot: "#0B0709",
+        dot: "#141414",
         price: 35,
         compare: 50,
         imgs: [
@@ -3488,7 +3551,7 @@
         title: "Dream Blue Cropped Vest, Thong & Scrunchie",
         collection: "All Hours",
         shade: "Dream Blue",
-        dot: "#9EACC3",
+        dot: "#8FB4E3",
         price: 35,
         compare: 50,
         imgs: [
@@ -3504,7 +3567,7 @@
         title: "Lunar Black Cropped Vest, Thong & Scrunchie",
         collection: "All Hours",
         shade: "Classic Black",
-        dot: "#0B0709",
+        dot: "#141414",
         price: 35,
         compare: 50,
         imgs: [
@@ -3520,7 +3583,7 @@
         title: "Lunar Black Plunge Bra & Thong",
         collection: "Forever Summer",
         shade: "Classic Black",
-        dot: "#0B0709",
+        dot: "#141414",
         price: 25,
         compare: 40,
         imgs: [
@@ -3559,7 +3622,9 @@
     }
 
     function renderSwatches() {
-      const row = $("#swatchRow");
+      ["#swatchRow", "#homeSwatchRow"].forEach((sel) => { const row = $(sel); if (row) renderSwatchRow(row, sel === "#homeSwatchRow"); });
+    }
+    function renderSwatchRow(row, isHome) {
       row.innerHTML = "";
 
       const allBtn = document.createElement("button");
@@ -3567,8 +3632,8 @@
       allBtn.className = "swatch-all-btn";
       allBtn.textContent = "All Shades";
       allBtn.dataset.shade = "All";
-      allBtn.setAttribute("aria-pressed", String(state.activeShade === "All"));
-      allBtn.addEventListener("click", () => selectShade("All"));
+      allBtn.setAttribute("aria-pressed", String(!isHome && state.activeShade === "All"));
+      allBtn.addEventListener("click", () => { if (isHome) openShopAll("All"); else selectShade("All"); });
       row.appendChild(allBtn);
 
       SHADES.forEach((sh) => {
@@ -3577,9 +3642,9 @@
         btn.className = "swatch-btn";
         btn.dataset.shade = sh.id;
         btn.setAttribute("aria-label", sh.id);
-        btn.setAttribute("aria-pressed", String(state.activeShade === sh.id));
+        btn.setAttribute("aria-pressed", String(!isHome && state.activeShade === sh.id));
         btn.innerHTML = '<span class="swatch-dot" style="background:' + sh.hex + ';"></span>';
-        btn.addEventListener("click", () => selectShade(sh.id));
+        btn.addEventListener("click", () => { if (isHome) openShopAll(sh.id); else selectShade(sh.id); });
         row.appendChild(btn);
       });
     }
@@ -3603,27 +3668,29 @@
 
     // Sampled garment hues; light shades darkened in lightness only so they read >= 4.5:1 on cream
     const SHADE_INK = {
-      "Dream Blue": "#5C7194",
-      "Electric Lime": "#5F765D",
-      "Candy Pink": "#9A134A",
-      "Lilac": "#776995",
-      "Sorbet Yellow": "#836D36",
-      "Crushed Coral": "#AD574C",
-      "Morning Mint": "#617474",
+      "Candy Blue": "#2146A8",
+      "Dream Blue": "#3F6FB0",
+      "Electric Lime": "#3F7F3A",
+      "Candy Pink": "#C2185B",
+      "Lilac": "#7A57B8",
+      "Sorbet Yellow": "#8A7320",
+      "Crushed Coral": "#C9553F",
+      "Morning Mint": "#2F8270",
       "Teddy Brown": "#4F301E",
-      "Classic Black": "#0B0709"
+      "Classic Black": "#141414",
     };
 
     const SHADE_INK_DARK = {
-      "Dream Blue": "#7E91AF",
-      "Electric Lime": "#7C967A",
-      "Candy Pink": "#EB5B96",
-      "Lilac": "#958AAC",
-      "Sorbet Yellow": "#A78B45",
-      "Crushed Coral": "#C27D74",
-      "Morning Mint": "#7C9191",
-      "Teddy Brown": "#C0805A",
-      "Classic Black": "#B8A8B0"
+      "Candy Blue": "#8FB2FF",
+      "Dream Blue": "#A9C6EE",
+      "Electric Lime": "#BDE8A4",
+      "Candy Pink": "#F58BC0",
+      "Lilac": "#CDB8F0",
+      "Sorbet Yellow": "#F4E3A1",
+      "Crushed Coral": "#F5A392",
+      "Morning Mint": "#A9E3D2",
+      "Teddy Brown": "#D9A782",
+      "Classic Black": "#E6E1DE",
     };
     function shadeIsDark() {
       const t = document.documentElement.getAttribute("data-theme");
@@ -3698,11 +3765,33 @@
       fillGrid($("#collectionPageGrid"), list);
       document.title = name + " | Shade Lingerie";
     }
+    function openShopAll(shade) {
+      if (shade !== undefined) {
+        state.activeShade = "All";
+        selectShade(shade || "All");
+      }
+      if (location.hash === "#shop-all") { routeFromHash(); window.scrollTo({ top: 0, behavior: "instant" }); }
+      else location.hash = "#shop-all";
+    }
     function routeFromHash() {
+      const shopAll = $("#shopAllPage");
+      const isShopAll = location.hash.indexOf("#shop-all") === 0;
+      if (isShopAll) {
+        if (shopAll.hidden && $("#collectionPage").hidden) homeScrollY = window.scrollY;
+        $("#collectionPage").hidden = true;
+        shopAll.hidden = false;
+        document.body.classList.add("is-collection");
+        document.title = "Shop All | Shade Lingerie";
+        renderSwatches(); renderCollectionPills(); renderProducts();
+        window.scrollTo({ top: 0, behavior: "instant" });
+        return;
+      }
+      const wasShopAll = !shopAll.hidden;
+      shopAll.hidden = true;
       const m = location.hash.match(/^#collection\/([a-z-]+)/);
       const name = m ? slugToCollection(m[1]) : null;
       const page = $("#collectionPage");
-      const wasCollection = !page.hidden;
+      const wasCollection = !page.hidden || wasShopAll;
       if (name) {
         if (!wasCollection) homeScrollY = window.scrollY;
         renderCollectionPage(name);
@@ -3717,11 +3806,8 @@
       }
     }
     function openCollection(name) {
-      if (!COL_SLUGS[name]) {
-        state.activeCollection = "All";
-        renderCollectionPills(); renderProducts();
-        if (location.hash.indexOf("#collection/") === 0) location.hash = "#home";
-        else scrollToEl($("#shop"));
+        if (!COL_SLUGS[name]) {
+        openShopAll("All");
         return;
       }
       location.hash = "#collection/" + COL_SLUGS[name];
@@ -3760,7 +3846,7 @@
         .join("");
 
       wrap.querySelectorAll("[data-col-pill]").forEach((btn) => {
-        btn.addEventListener("click", () => { selectCollection(btn.dataset.colPill); scrollToEl($("#shop")); });
+        btn.addEventListener("click", () => { selectCollection(btn.dataset.colPill); });
       });
     }
 
@@ -4781,7 +4867,7 @@
     $("#closeBagBtn").addEventListener("click", closeAllOverlays);
     $("#bagContinueBtn").addEventListener("click", () => {
       closeAllOverlays();
-      $("#shop").scrollIntoView({ behavior: "smooth" });
+      openShopAll();
     });
     $("#closePdpBtn").addEventListener("click", closeAllOverlays);
     $("#backdrop").addEventListener("click", closeAllOverlays);
@@ -4845,6 +4931,13 @@
       });
     });
 
+    document.querySelectorAll("[data-shop-all]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        closeAllOverlays();
+        openShopAll("All");
+      });
+    });
     document.querySelectorAll("[data-mobile-anchor]").forEach((link) => {
       link.addEventListener("click", () => closeAllOverlays());
     });

@@ -3332,7 +3332,6 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <span class="kicker">Shop the collection</span>
               <h2 class="section-title script-title" id="colPageGridHeading"></h2>
             </div>
             <span class="result-count" id="colPageCount"></span>
@@ -4390,7 +4389,7 @@
           '<p class="most-loved-head__sub">The sets our customers come back for, across every shade.</p>' +
         '</div>';
       const list = MOST_LOVED.map((pid) => PRODUCTS.find((p) => p.id === pid)).filter(Boolean).filter((p) => !profileFiltersGrid("collection") || profileMatches(p.id));
-      $("#colPageGridHeading").textContent = "Shop Most Loved";
+      $("#colPageGridHeading").textContent = "Most Loved";
       $("#colPageCount").textContent = list.length + (list.length === 1 ? " set" : " sets");
       renderSizeBanners();
       fillGrid($("#collectionPageGrid"), list);
@@ -4420,7 +4419,7 @@
         heroShopBtn.addEventListener("click", () => scrollToEl($("#colPageGridHeading")));
       }
       const list = PRODUCTS.filter((p) => p.collection === name).filter((p) => !profileFiltersGrid("collection") || profileMatches(p.id));
-      $("#colPageGridHeading").textContent = "The " + name + " edit";
+      $("#colPageGridHeading").textContent = name;
       $("#colPageCount").textContent = list.length + (list.length === 1 ? " set" : " sets");
       renderSizeBanners();
       fillGrid($("#collectionPageGrid"), list);
@@ -4925,12 +4924,7 @@
                 (carousel ? cardCarousel(p) : '<div class="card-carousel card-carousel--single"><div class="card-carousel__slide"><img src="' + p.imgs[0] + '" alt="' + p.title + '" loading="lazy" draggable="false" /></div></div>') +
                 '<button type="button" class="product-card__quick" data-quick-add="' + p.id + '">+ Quick add</button>' +
               '</div>' +
-              '<div class="product-card__meta">' +
-                '<span class="product-card__col">' + p.collection + '</span>' +
-                '<span class="tiny-dot" style="background:' + p.dot + ';" title="' + p.shade + '"></span>' +
-              '</div>' +
               '<button type="button" class="product-card__title" data-open-pdp="' + p.id + '">' + p.title + '</button>' +
-              '<p class="product-card__sub">' + styleSubtitle(p) + '</p>' +
               cardCuesHTML(p, grid) +
               '<div class="price-row">' +
                 '<span class="price-now">' + fmt(p.price) + '</span>' +

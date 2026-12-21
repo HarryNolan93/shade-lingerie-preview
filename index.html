@@ -3243,7 +3243,7 @@
       }
       @media (max-width: 359px) { .header__inner > div:first-child .icon-btn, .header__actions .icon-btn { width: 40px; } }
 
-      /* v37: Shop All — sets straight under What's your shade?; collection heading + tabs below the grid */
+      /* v37: Shop All: sets straight under What's your shade?; collection heading + tabs below the grid */
       #shopAllPage .col-page__bar { padding-top: 0.2rem; padding-bottom: 0.2rem; }
       #shopAllPage .col-page__back { min-height: 36px; }
       #shopAllPage .shade-strip { padding-top: 0.6rem; padding-bottom: 0.75rem; border-bottom: 0; }
@@ -3545,19 +3545,6 @@
               <div><strong>Luxury gifting</strong>Signature presentation box</div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- What's Your Shade? compact swatch strip (opens Shop All) -->
-    <section class="shade-strip shade-strip--home" id="homeShades" aria-labelledby="homeShadesHeading">
-      <div class="container shade-strip__inner">
-        <div>
-          <h2 class="shade-heading" id="homeShadesHeading">What's your <span class="shade-accent-word">shade?</span></h2>
-        </div>
-        <div class="swatch-row" id="homeSwatchRow" role="group" aria-label="Shop by shade"></div>
-        <div class="shade-quote">
-          <p class="shade-quote__line">From bold brights to dreamy pastels. Tap a shade to shop it.</p>
         </div>
       </div>
     </section>
@@ -4298,7 +4285,7 @@
     }
 
     function renderSwatches() {
-      ["#swatchRow", "#homeSwatchRow"].forEach((sel) => { const row = $(sel); if (row) renderSwatchRow(row, sel === "#homeSwatchRow"); });
+      ["#swatchRow"].forEach((sel) => { const row = $(sel); if (row) renderSwatchRow(row, false); });
     }
     function renderSwatchRow(row, isHome) {
       row.innerHTML = "";

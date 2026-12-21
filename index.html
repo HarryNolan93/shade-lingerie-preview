@@ -2893,6 +2893,21 @@
       .size-banner__text strong { font-weight: 700; }
       .size-banner__actions { display: inline-flex; align-items: center; gap: 0.9rem; margin-left: auto; white-space: nowrap; }
       .size-banner a, .size-banner button { min-height: 32px; padding: 0; border: 0; background: none; font: inherit; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+      /* My Account size dropdowns */
+      .acct-select { position: relative; }
+      .acct-select select { appearance: none; -webkit-appearance: none; display: block; width: 100%; min-height: 48px; padding: 0 2.6rem 0 0.9rem; border: 1px solid var(--border-strong); border-radius: 4px; background-color: var(--surface); color: var(--ink); font-family: inherit; font-size: 16px; line-height: 1.2; cursor: pointer; }
+      .acct-select::after { content: ""; position: absolute; right: 1rem; top: 50%; width: 9px; height: 9px; border-right: 1.6px solid var(--ink); border-bottom: 1.6px solid var(--ink); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+      .acct-select select:hover { border-color: var(--ink); }
+      .acct-select select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      :root[data-theme="dark"] .acct-select select, :root:not([data-theme="light"]) .acct-select select { background-color: var(--surface-soft); color: var(--ink); border-color: var(--border-strong); }
+      :root[data-theme="dark"] .acct-select select option, :root:not([data-theme="light"]) .acct-select select option { background-color: #1B1519; color: #F7F2EE; }
+      .acct-segment { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 3px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface-soft); }
+      .acct-segment__btn { min-height: 40px; padding: 0 0.4rem; border: 0; border-radius: 999px; background: transparent; color: var(--ink-muted); font-family: inherit; font-size: 0.8rem; font-weight: 500; cursor: pointer; white-space: nowrap; transition: background-color 160ms ease-out, color 160ms ease-out; }
+      .acct-segment__btn[aria-pressed="true"] { background: #1F131B; color: #FFFFFF; font-weight: 700; }
+      :root[data-theme="dark"] .acct-segment__btn[aria-pressed="true"], :root:not([data-theme="light"]) .acct-segment__btn[aria-pressed="true"] { background: #F7F2EE; color: #140F12; }
+      .acct-segment__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      @media (max-width: 360px) { .acct-segment__btn { font-size: 0.72rem; } }
 </style>
   <script type="application/ld+json">
   {
@@ -3075,9 +3090,9 @@
                 <span class="acct-pill acct-pill--saved" id="acctSizePill" hidden></span>
               </div>
               <p class="acct-card__sub">Save your sizes once and we'll show you what's in stock in your size across the site.</p>
-              <div class="size-filter__group"><span class="size-filter__label" id="acctBraLabel">Bra size</span><div class="size-filter__opts" id="acctBraOpts" role="group" aria-labelledby="acctBraLabel"></div></div>
-              <div class="size-filter__group"><span class="size-filter__label" id="acctBottomLabel">Thong / bottom size</span><div class="size-filter__opts" id="acctBottomOpts" role="group" aria-labelledby="acctBottomLabel"></div></div>
-              <div class="size-filter__group"><span class="size-filter__label" id="acctStyleLabel">Preferred bottom style <span class="acct-optional">(optional)</span></span><div class="size-filter__opts" id="acctStyleOpts" role="group" aria-labelledby="acctStyleLabel"></div></div>
+              <div class="size-filter__group"><label class="size-filter__label" id="acctBraLabel" for="acctBraSelect">Bra size</label><div class="acct-select"><select id="acctBraSelect" aria-labelledby="acctBraLabel"></select></div></div>
+              <div class="size-filter__group"><label class="size-filter__label" id="acctBottomLabel" for="acctBottomSelect">Thong / bottom size</label><div class="acct-select"><select id="acctBottomSelect" aria-labelledby="acctBottomLabel"></select></div></div>
+              <div class="size-filter__group"><span class="size-filter__label" id="acctStyleLabel">Preferred bottom style <span class="acct-optional">(optional)</span></span><div class="acct-segment" id="acctStyleOpts" role="group" aria-labelledby="acctStyleLabel"></div></div>
               <label class="switch-row" for="acctFilterToggle">
                 <span><strong>Only show sets in stock in my size</strong><small>Applies to Shop All, collections and Most Loved.</small></span>
                 <input type="checkbox" id="acctFilterToggle" role="switch" />
@@ -5375,18 +5390,23 @@
 
     function renderAccountChips() {
       const sizes = allFilterSizes();
-      const chip = (kind, v, label) => '<button type="button" class="size-chip" data-acct-kind="' + kind + '" data-acct-val="' + v + '" aria-pressed="' + (sizeDraft[kind] === v) + '">' + label + '</button>';
-      $("#acctBraOpts").innerHTML = sizes.bra.map((v) => chip("bra", v, v)).join("");
-      $("#acctBottomOpts").innerHTML = sizes.clothing.map((v) => chip("bottom", v, v)).join("");
-      $("#acctStyleOpts").innerHTML = [["none", "No preference"], ["High Leg Thong", "High Leg Thong"], ["Brief", "Brief"]].map((v) => chip("style", v[0], v[1])).join("");
-      document.querySelectorAll("[data-acct-kind]").forEach((btn) => btn.addEventListener("click", () => {
-        const k = btn.dataset.acctKind, v = btn.dataset.acctVal;
-        if (k === "style") sizeDraft.style = v; else sizeDraft[k] = sizeDraft[k] === v ? "" : v;
+      const uk = { XS: "UK 6", S: "UK 8", M: "UK 10", L: "UK 12", XL: "UK 14", XXL: "UK 16" };
+      const bra = $("#acctBraSelect"), bot = $("#acctBottomSelect");
+      bra.innerHTML = '<option value="">Any bra size</option>' + sizes.bra.map((v) => '<option value="' + v + '">' + v + '</option>').join("");
+      bot.innerHTML = '<option value="">Any bottom size</option>' + sizes.clothing.map((v) => '<option value="' + v + '">' + v + (uk[v] ? " (" + uk[v] + ")" : "") + '</option>').join("");
+      bra.value = sizeDraft.bra || "";
+      bot.value = sizeDraft.bottom || "";
+      const chip = (v, label) => '<button type="button" class="acct-segment__btn" data-acct-kind="style" data-acct-val="' + v + '" aria-pressed="' + (sizeDraft.style === v) + '">' + label + '</button>';
+      $("#acctStyleOpts").innerHTML = [["none", "No preference"], ["High Leg Thong", "High Leg Thong"], ["Brief", "Brief"]].map((v) => chip(v[0], v[1])).join("");
+      document.querySelectorAll("#acctStyleOpts [data-acct-kind]").forEach((btn) => btn.addEventListener("click", () => {
+        sizeDraft.style = btn.dataset.acctVal;
         renderAccountChips();
-        const again = document.querySelector('[data-acct-kind="' + k + '"][data-acct-val="' + v + '"]'); if (again) again.focus({ preventScroll: true });
+        const again = document.querySelector('#acctStyleOpts [data-acct-val="' + btn.dataset.acctVal + '"]'); if (again) again.focus({ preventScroll: true });
       }));
       $("#acctFilterToggle").checked = !!sizeDraft.filter;
     }
+    $("#acctBraSelect").addEventListener("change", (e) => { sizeDraft.bra = e.target.value; });
+    $("#acctBottomSelect").addEventListener("change", (e) => { sizeDraft.bottom = e.target.value; });
     function renderAccountPage() {
       Object.assign(sizeDraft, { bra: profile.bra, bottom: profile.bottom, style: profile.style || "none", filter: !!profile.filter });
       renderAccountChips();

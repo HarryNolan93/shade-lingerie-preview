@@ -3006,14 +3006,33 @@
       .ig-strip__tile:hover img { transform: scale(1.03); }
       .ig-strip__tile:focus-visible, .ig-strip__follow:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
       @media (min-width: 900px) { .ig-strip__grid { grid-template-columns: repeat(6, 1fr); gap: 10px; } }
-      /* A1 reviews */
-      .pdp-reviews { margin-top: 1.25rem; padding: 1rem; border: 1px solid var(--border); border-radius: 4px; }
-      .pdp-reviews__head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-      .pdp-reviews__title { margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--ink); }
-      .pdp-reviews__badge { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.15rem 0.5rem; white-space: nowrap; }
-      .pdp-reviews__empty { margin: 0.5rem 0 0.75rem; font-size: 0.85rem; line-height: 1.5; color: var(--ink-muted); }
-      .pdp-reviews__btn { min-height: 40px; padding: 0 0.9rem; border: 1px solid var(--ink); border-radius: 3px; background: transparent; color: var(--ink); font: inherit; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
-      .pdp-reviews__note { margin: 0.6rem 0 0; font-size: 0.78rem; color: var(--ink-muted); }
+      /* Pictures from the community: real @shadelingerie_ Instagram photos per set */
+      .pdp-community { margin-top: 0.25rem; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+      .pdp-community[hidden] { display: none; }
+      .pdp-community__head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.7rem; }
+      .pdp-community__title { margin: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+      .pdp-community__ig { display: inline-flex; align-items: center; min-height: 32px; font-size: 0.78rem; color: var(--ink-muted); text-decoration: none; border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
+      .pdp-community__ig:hover { color: var(--ink); }
+      .pdp-community__row { display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 calc(-1 * var(--s-5)); padding: 0 var(--s-5) 2px; scroll-padding-inline: var(--s-5); }
+      .pdp-community__row::-webkit-scrollbar { display: none; }
+      .pdp-community__tile { position: relative; flex: 0 0 44%; scroll-snap-align: start; display: block; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; background: var(--surface-soft); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+      .pdp-community__row[data-count="1"] .pdp-community__tile { flex-basis: 58%; }
+      .pdp-community__tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+      .pdp-community__tile::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(18, 12, 16, 0.07); }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .pdp-community__tile::after { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10); }
+      }
+      :root[data-theme="dark"] .pdp-community__tile::after { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10); }
+      .pdp-community__tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+      @media (min-width: 768px) {
+        .pdp-community__row { margin: 0; padding: 0 0 2px; scroll-padding-inline: 0; }
+        .pdp-community__tile { flex-basis: 40%; }
+        .pdp-community__row[data-count="1"] .pdp-community__tile { flex-basis: 52%; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .pdp-community__tile { transition: transform 140ms var(--ease, ease); }
+        .pdp-community__tile:active { transform: scale(0.97); }
+      }
       /* A2 info drawer */
       .info-drawer .drawer__body { padding: 1.25rem; }
       .info-drawer h2 { margin: 0; }
@@ -3224,7 +3243,6 @@
       .express__label { font-size: 0.72rem; }
       .tray-peek__cta { font-size: 0.72rem; }
       .model-badge { font-size: 0.72rem; }
-      .pdp-reviews__badge { font-size: 0.72rem; }
       .qa__kicker { font-size: 0.72rem; }
       .size-filter__label { font-size: 0.72rem; }
       @media (max-width: 899px) { .product-card__actions .card-action-btn--quick { font-size: 0.72rem; } }
@@ -3958,16 +3976,12 @@
 
           <p id="pdpDesc" style="font-size:0.875rem;color:var(--ink-muted);line-height:1.6;"></p>
 
-          <section class="pdp-reviews" id="pdpReviews" aria-labelledby="pdpReviewsTitle" data-reviews-app="shopify">
-            <div class="pdp-reviews__head">
-              <h3 class="pdp-reviews__title" id="pdpReviewsTitle">Verified customer reviews</h3>
-              <span class="pdp-reviews__badge">Verified buyers only</span>
+          <section class="pdp-community" id="pdpCommunity" aria-labelledby="pdpCommunityTitle" hidden>
+            <div class="pdp-community__head">
+              <h3 class="pdp-community__title" id="pdpCommunityTitle">Pictures from the community</h3>
+              <a class="pdp-community__ig" href="https://www.instagram.com/shadelingerie_/" target="_blank" rel="noopener noreferrer">@shadelingerie_</a>
             </div>
-            <div class="pdp-reviews__widget" id="pdpReviewsWidget">
-              <p class="pdp-reviews__empty">No reviews yet. Be the first to review this set. Only customers who bought it can leave a verified review.</p>
-              <button type="button" class="pdp-reviews__btn" id="pdpReviewBtn">Be the first to review</button>
-              <p class="pdp-reviews__note" id="pdpReviewNote" role="status" hidden></p>
-            </div>
+            <div class="pdp-community__row" id="pdpCommunityRow" role="list"></div>
           </section>
 
           <div class="accordion pdp-acc">
@@ -5171,6 +5185,39 @@
       if (!n) return "";
       return '<p class="size-note" id="' + ctx + 'SizeNote" role="status">' + n + '</p>';
     }
+    /* Pictures from the community: real @shadelingerie_ Instagram posts matched to each set */
+    const COMMUNITY_PICS = {
+      "candy-blue-balcony": [
+        { src: "./ig/post_2025-12-11_DSH4x6pCP10.jpg", post: "DSH4x6pCP10", alt: "Model wearing the Candy Blue lace balcony set against a white panelled wall" },
+        { src: "./ig/post_2025-12-11_DSH4xwsiL7E.jpg", post: "DSH4x6pCP10", alt: "Candy Blue lace balcony set laid in its Shade Lingerie gift box" }
+      ],
+      "dream-blue-balcony": [
+        { src: "./ig/post_2026-01-09_DTSjLB3CO7w.jpg", post: "DTSjLB3CO7w", alt: "Mirror selfie in the Dream Blue lace balcony set by sheer curtains" },
+        { src: "./ig/post_2026-01-09_DTSjK1viOYP.jpg", post: "DTSjLB3CO7w", alt: "Model in the Dream Blue lace balcony set leaning on a cream armchair" }
+      ],
+      "morning-mint-boxer-set": [
+        { src: "./ig/post_2026-01-08_DTQQ3w0CJUY.jpg", post: "DTQQ3w0CJUY", alt: "Mirror selfie in the Morning Mint ribbed bra and boxer set" }
+      ],
+      "teddy-brown-thong-set": [
+        { src: "./ig/post_2026-02-09_DUiNYubjAdd.jpg", post: "DUiNYubjAdd", alt: "Model wearing the Teddy Brown bra and thong set on a white sofa" }
+      ],
+      "lunar-black-cropped-tee": [
+        { src: "./ig/post_2026-01-13_DTc3K9JCM8j.jpg", post: "DTc3K9JCM8j", alt: "Model in the Lunar Black cropped T-shirt and lace thong on a white sofa" }
+      ],
+      "lunar-black-cropped-vest": [
+        { src: "./ig/post_2026-03-15_DV6hZu0CFCg.jpg", post: "DV6hZu0CFCg", alt: "Close crop of the Lunar Black cropped vest and lace thong in sunlight" }
+      ]
+    };
+    function renderCommunity(pid) {
+      const sec = $("#pdpCommunity"), row = $("#pdpCommunityRow");
+      if (!sec || !row) return;
+      const pics = COMMUNITY_PICS[pid] || [];
+      sec.hidden = pics.length === 0;
+      row.dataset.count = String(pics.length);
+      row.scrollLeft = 0;
+      row.innerHTML = pics.map((pic) => '<a class="pdp-community__tile" role="listitem" href="https://www.instagram.com/p/' + pic.post + '/" target="_blank" rel="noopener noreferrer" aria-label="' + pic.alt + '. View on Instagram"><img src="' + pic.src + '" alt="' + pic.alt + '" loading="lazy" decoding="async" draggable="false" /></a>').join("");
+    }
+
     function openPdp(pid, preset) {
       const p = PRODUCTS.find((x) => x.id === pid);
       if (!p) return;
@@ -5251,6 +5298,7 @@
       resetPdpAccordions();
       rememberView(pid);
       renderRecent(pid);
+      renderCommunity(pid);
       setTimeout(updateSticky, 60);
 
 
@@ -6383,11 +6431,6 @@
       ta.addEventListener("input", () => { giftNoteText = ta.value.slice(0, 200); try { sessionStorage.setItem("shade_gift_note", giftNoteText); } catch (e) {} $("#giftNoteCount").textContent = String(giftNoteText.length); $("#giftNoteLabel").textContent = giftNoteText.trim() ? "Gift note added" : "Add a free gift note"; });
     })();
 
-    (function () {
-      const b = $("#pdpReviewBtn");
-      if (!b) return;
-      b.addEventListener("click", () => { const n = $("#pdpReviewNote"); n.hidden = false; n.textContent = "Thanks for wanting to share. Verified buyer reviews open with our Shopify store at launch, and only customers who bought this set will be able to post."; });
-    })();
 
     refreshProfileUI();
 

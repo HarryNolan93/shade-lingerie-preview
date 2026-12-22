@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF8F6" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#120E11" />
   <script>
     (function () {
       var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -647,7 +649,7 @@
         text-transform: uppercase;
         color: var(--ink-muted);
         background: transparent;
-        transition: all var(--dur) var(--ease);
+        transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform 140ms var(--ease);
       }
 
       .swatch-all-btn[aria-pressed="true"] {
@@ -828,7 +830,7 @@
         letter-spacing: 0.1em;
         text-transform: uppercase;
         color: var(--ink-muted);
-        transition: all var(--dur) var(--ease);
+        transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform 140ms var(--ease);
       }
 
       .filter-pill:hover { color: var(--ink); }
@@ -851,7 +853,7 @@
       .size-filter__panel[hidden] { display: none; }
       .size-filter__label { display: block; margin-bottom: 0.5rem; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); }
       .size-filter__opts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-      .size-chip { min-width: 44px; min-height: 40px; padding: 0 0.7rem; border: 1px solid rgba(31,19,27,0.2); border-radius: 3px; background: #fff; color: var(--ink); font-family: inherit; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; cursor: pointer; transition: all var(--dur) var(--ease); }
+      .size-chip { min-width: 44px; min-height: 40px; padding: 0 0.7rem; border: 1px solid rgba(31,19,27,0.2); border-radius: 3px; background: #fff; color: var(--ink); font-family: inherit; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; cursor: pointer; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), transform 140ms var(--ease); }
       .size-chip:hover { border-color: var(--ink); }
       .size-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
       .size-chip--all { padding: 0 0.9rem; }
@@ -1036,7 +1038,7 @@
         color: var(--ink);
         background: transparent;
         padding: 0 0.1rem;
-        transition: all var(--dur) var(--ease);
+        transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background-color var(--dur) var(--ease), transform 140ms var(--ease);
       }
 
       .card-action-btn:hover {
@@ -1723,7 +1725,7 @@
         font-size: 0.875rem;
         font-weight: 500;
         background: var(--surface);
-        transition: all var(--dur) var(--ease);
+        transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), transform 140ms var(--ease);
       }
 
       .size-btn[aria-pressed="true"] {
@@ -3055,6 +3057,67 @@
       /* A12 top size filter */
       .size-filter__sub { font-weight: 500; opacity: 0.75; }
     </style>
+
+    <style id="craft-iphone">
+      /* ===== v42: Craft and iPhone feel ===== */
+      /* Tap response: no 300ms delay or double-tap zoom on interactive controls */
+      button, a, [role="button"], summary, label, select,
+      .swatch-btn, .swatch-all-btn, .size-chip, .size-btn, .qa__size, .filter-pill, .mysize__btn, .mysize__link, .card-action-btn {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* Press feedback on CTAs, quick add, swatches, size chips and pills */
+      .btn, .card-action-btn--quick, .product-card__quick, .qa__cta, .qa__size, .qa-offer__add,
+      .swatch-btn, .swatch-all-btn, .size-chip, .size-btn, .filter-pill,
+      .mysize__btn, .size-filter__toggle, .shop-empty__btn, .size-pop__apply, #checkoutDemoBtn {
+        transition-property: transform, opacity, background-color, border-color, color, box-shadow;
+      }
+      .btn, .qa__cta, .qa__size, .qa-offer__add, .swatch-btn, .size-btn, .mysize__btn,
+      .size-filter__toggle, .shop-empty__btn, .size-pop__apply, #checkoutDemoBtn {
+        transition-duration: 140ms;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .btn:active:not(:disabled), .card-action-btn--quick:active, .product-card__quick:active,
+        .qa__cta:active:not(:disabled), .qa__size:active, .qa-offer__add:active:not(:disabled),
+        .swatch-btn:active, .swatch-all-btn:active, .size-chip:active, .size-btn:active, .filter-pill:active,
+        .mysize__btn:active, .size-filter__toggle:active, .shop-empty__btn:active, .size-pop__apply:active, #checkoutDemoBtn:active {
+          transform: scale(0.97);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .btn:active, .card-action-btn--quick:active, .product-card__quick:active, .qa__cta:active, .qa__size:active,
+        .swatch-btn:active, .swatch-all-btn:active, .size-chip:active, .size-btn:active, .filter-pill:active, .mysize__btn:active { transform: none; }
+      }
+
+      /* Photo hairline: crisp 1px inner edge on product card frames */
+      .product-card__media::after {
+        content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+        border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(18, 12, 16, 0.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .product-card__media::after { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); }
+      }
+      :root[data-theme="dark"] .product-card__media::after { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); }
+
+      /* Concentric radii: outer radius = inner radius + padding (Quick Add offer cards 6px = 3px + ~3px visual inset) */
+      .qa__product img { border-radius: 6px; }
+      .bag-item__img { position: relative; }
+
+      /* Grabbers for the Filter by my size sheet and the mobile product sheet */
+      .sheet-grip { display: none; }
+      @media (max-width: 767px) {
+        .sheet-grip {
+          display: block; position: relative; width: 40px; height: 4px; border-radius: 2px;
+          background: #D9D1CB; margin: -0.75rem auto 0.9rem; touch-action: none; cursor: grab;
+        }
+        .sheet-grip::before { content: ""; position: absolute; left: 50%; top: -14px; transform: translateX(-50%); width: 140px; height: 40px; }
+        .pdp-modal > .sheet-grip { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); margin: 0; z-index: 7; }
+        .pdp-modal > .sheet-grip::before { top: -8px; height: 32px; }
+      }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sheet-grip { background: #5A4C54; } }
+      :root[data-theme="dark"] .sheet-grip { background: #5A4C54; }
+      .size-pop__panel.is-dragging, .pdp-modal.is-dragging { transition: none !important; }
+    </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -3862,6 +3925,7 @@
   <!-- Product Detail Modal (PDP) -->
   <div class="modal-wrap" id="pdpModalWrap" role="dialog" aria-modal="true" aria-labelledby="pdpTitle" aria-hidden="true">
     <div class="pdp-modal" id="pdpModal">
+      <div class="sheet-grip" aria-hidden="true"></div>
       <button class="pdp-close" id="closePdpBtn" aria-label="Close product details">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
@@ -4017,6 +4081,7 @@
   <div class="size-pop" id="sizePop" hidden>
     <div class="size-pop__backdrop" data-size-pop-close></div>
     <div class="size-pop__panel" role="dialog" aria-modal="true" aria-labelledby="sizePopTitle">
+      <div class="sheet-grip" aria-hidden="true"></div>
       <button type="button" class="size-pop__close" data-size-pop-close aria-label="Close size filter">&times;</button>
       <h2 class="size-pop__title" id="sizePopTitle">Filter by my size</h2>
       <p class="size-pop__sub">Pick your size and we'll only show sets in stock in your size.</p>
@@ -5004,7 +5069,6 @@
                 '<span class="price-was">' + fmt(p.compare) + '</span>' +
               '</div>' +
               '<div class="product-card__actions">' +
-                '<button type="button" class="card-action-btn card-action-btn--view" data-open-pdp="' + p.id + '">View set</button>' +
                 '<button type="button" class="card-action-btn card-action-btn--quick" data-quick-add="' + p.id + '">+ Quick add</button>' +
               '</div>' +
             '</article>'
@@ -6354,13 +6418,17 @@
     (function () {
       const sheets = [
         { root: "#quickAddSheet", close: () => closeQuickAdd() },
-        { root: "#checkoutView", close: () => closeCheckout() }
+        { root: "#checkoutView", close: () => closeCheckout() },
+        { root: "#sizePop", panel: ".size-pop__panel", backdrop: ".size-pop__backdrop", handle: ".sheet-grip", isOpen: (w) => !w.hidden, close: () => closeSizePop() },
+        { root: "#pdpModalWrap", panel: ".pdp-modal", backdrop: null, handle: ".sheet-grip", isOpen: (w) => w.classList.contains("is-open"), close: () => closeAllOverlays() }
       ];
-      const init = () => sheets.forEach(({ root, close }) => {
+      const init = () => sheets.forEach(({ root, close, panel: panelSel, backdrop: bdSel, handle, isOpen }) => {
         const wrap = document.querySelector(root);
         if (!wrap) return;
-        const panel = wrap.querySelector(".qa__panel");
-        const bd = wrap.querySelector(".qa__backdrop");
+        const panel = wrap.querySelector(panelSel || ".qa__panel");
+        const bd = bdSel === null ? null : wrap.querySelector(bdSel || ".qa__backdrop");
+        if (!panel) return;
+        wrap.setAttribute("data-swipe-dismiss", "bound");
         let active = false, decided = false, dragging = false;
         let sx = 0, sy = 0, dy = 0, startT = 0, lastY = 0, lastT = 0, vy = 0, fromHandle = false, scrollTop0 = 0;
         const mobile = () => window.matchMedia("(max-width: 767px)").matches;
@@ -6379,7 +6447,8 @@
           sx = t.clientX; sy = t.clientY; dy = 0; lastY = sy;
           startT = lastT = performance.now(); vy = 0;
           scrollTop0 = panel.scrollTop;
-          fromHandle = !!e.target.closest(".qa__grip, .qa__product") || t.clientY - panel.getBoundingClientRect().top < 28;
+          fromHandle = !!e.target.closest(handle ? ".qa__grip, .qa__product, " + handle : ".qa__grip, .qa__product") || t.clientY - panel.getBoundingClientRect().top < 28;
+          if (isOpen && !isOpen(wrap)) active = false;
         }, { passive: true });
         panel.addEventListener("touchmove", (e) => {
           if (!active || e.touches.length !== 1) return;
@@ -6979,6 +7048,69 @@
       $("#checkoutView .qa__panel").scrollTop = 0;
     }
 
+
+    /* ===== v42: URL-synced shade and Filter by my size (keeps hash navigation intact) ===== */
+    (function () {
+      const shadeSlug = (id) => id.toLowerCase().replace(/\s+/g, "-");
+      function readParams() { return new URLSearchParams(location.search); }
+      function shadeFromParam(v) {
+        if (!v) return "All";
+        const f = SHADES.find((s) => shadeSlug(s.id) === v.toLowerCase() || s.id.toLowerCase() === v.toLowerCase());
+        return f ? f.id : "All";
+      }
+      function validSize(v, kind) {
+        if (!v) return "";
+        const sizes = allFilterSizes();
+        const list = kind === "bra" ? sizes.bra : sizes.clothing;
+        return list.includes(v) ? v : "";
+      }
+      let syncing = false;
+      function syncUrl() {
+        if (syncing) return;
+        const u = new URL(location.href);
+        const q = u.searchParams;
+        if (state.activeShade && state.activeShade !== "All") q.set("shade", shadeSlug(state.activeShade)); else q.delete("shade");
+        const z = mySizeSource();
+        const on = z && !profileShowAll && !(profileManualOverride && location.hash.indexOf("#shop-all") === 0);
+        if (on && z.bra) q.set("bra", z.bra); else q.delete("bra");
+        if (on && z.bottom) q.set("bottom", z.bottom); else q.delete("bottom");
+        const next = u.pathname + (q.toString() ? "?" + q.toString() : "") + u.hash;
+        const cur = location.pathname + location.search + location.hash;
+        if (next !== cur) history.replaceState(history.state, "", next);
+      }
+      function applyFromUrl(initial) {
+        const q = readParams();
+        const hasShade = q.has("shade");
+        const shade = shadeFromParam(q.get("shade"));
+        if ((hasShade || !initial) && shade !== state.activeShade) selectShade(shade);
+        const bra = validSize(q.get("bra"), "bra"), bottom = validSize(q.get("bottom"), "bottom");
+        if (bra || bottom) {
+          const cur = mySizeSource();
+          if (!cur || cur.bra !== bra || cur.bottom !== bottom) {
+            if (isSignedIn()) { profile = { bra, bottom, style: profile.style || "none", filter: true }; }
+            else { guestSize = { bra, bottom }; saveGuestSize(); }
+          }
+          profileShowAll = false;
+        } else if (!initial) {
+          if (mySizeSource()) profileShowAll = true;
+        } else if (mySizeSource() && location.search && !bra && !bottom && hasShade) {
+          /* shared link with only a shade: leave saved size behaviour as is */
+        }
+        refreshProfileUI();
+        rerenderAllGrids();
+        if (location.hash.indexOf("#shop-all") === 0) { renderSwatches(); renderProducts(); }
+      }
+      const _selectShade = selectShade;
+      selectShade = function (id) { const r = _selectShade.apply(this, arguments); syncUrl(); return r; };
+      const _rerender = rerenderAllGrids;
+      rerenderAllGrids = function () { const r = _rerender.apply(this, arguments); syncUrl(); return r; };
+      const _refresh = refreshProfileUI;
+      refreshProfileUI = function () { const r = _refresh.apply(this, arguments); syncUrl(); return r; };
+      window.addEventListener("hashchange", () => setTimeout(syncUrl, 0));
+      window.addEventListener("popstate", () => { syncing = true; try { applyFromUrl(false); } finally { syncing = false; } syncUrl(); });
+      applyFromUrl(true);
+      syncUrl();
+    })();
 </script>
 
   <!-- Quick Add sheet -->

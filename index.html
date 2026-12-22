@@ -3006,6 +3006,55 @@
       .ig-strip__tile:hover img { transform: scale(1.03); }
       .ig-strip__tile:focus-visible, .ig-strip__follow:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
       @media (min-width: 900px) { .ig-strip__grid { grid-template-columns: repeat(6, 1fr); gap: 10px; } }
+      /* ===== v44: size scroll strips, greyed-out sold-out sizes, no portrait overflow ===== */
+      /* Sheets can never grow wider than the phone: clip sideways overflow and let grid/flex children shrink */
+      .pdp-modal, .qa__panel { overflow-x: hidden; max-width: 100%; min-width: 0; box-sizing: border-box; }
+      .modal-wrap { max-width: 100%; }
+      .pdp-modal { width: 100%; }
+      .pdp-grid { grid-template-columns: minmax(0, 1fr); }
+      .pdp-grid > *, .pdp-info, .pdp-info > *, .pdp-picker, .pdp-gallery, .pdp-community, .recent, .accordion,
+      .qa__panel > *, #qaContent, #qaContent > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
+      .qa__group { min-width: 0; min-inline-size: 0; max-width: 100%; }
+      .recent__row, .pdp-thumbs, .pdp-track { min-width: 0; max-width: 100%; }
+      .pdp-community__row { min-width: 0; max-width: calc(100% + 2 * var(--s-5)); }
+      @media (min-width: 768px) {
+        .pdp-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+        .pdp-community__row { max-width: 100%; }
+      }
+      /* Size pickers: one horizontal scroll strip per group (Bra size above bottom size) */
+      .qa__sizes.size-strip {
+        display: flex; flex-wrap: nowrap; align-items: stretch; gap: 8px;
+        overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: 2px;
+        max-width: 100%; min-width: 0; width: 100%;
+        padding: 2px 2px 4px; margin: -2px -2px 0;
+        touch-action: pan-x pan-y; overscroll-behavior-x: contain;
+      }
+      .qa__sizes.size-strip::-webkit-scrollbar { display: none; }
+      .qa__sizes.size-strip > .qa__size { flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap; touch-action: pan-x pan-y; }
+      .qa__sizes.size-strip.can-right { -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 36px), rgba(0,0,0,0) 100%); mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 36px), rgba(0,0,0,0) 100%); }
+      .qa__sizes.size-strip.can-left { -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, #000 36px, #000 100%); mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, #000 36px, #000 100%); }
+      .qa__sizes.size-strip.can-left.can-right { -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, #000 28px, #000 calc(100% - 36px), rgba(0,0,0,0) 100%); mask-image: linear-gradient(to right, rgba(0,0,0,0) 0, #000 28px, #000 calc(100% - 36px), rgba(0,0,0,0) 100%); }
+      .size-strip .qa__size.sp-pill { min-width: 54px; min-height: 44px; padding: 0 0.75rem; border-radius: 6px; font-variant-numeric: tabular-nums; }
+      /* In stock: crisp */
+      .size-strip .qa__size.sp-pill:not(.is-soldout) { border-style: solid; }
+      /* Sold out: cleanly greyed out, light strikethrough, same compact width, still tappable for a restock alert */
+      .size-strip .qa__size.sp-pill.is-soldout, .size-strip .qa__size.sp-pill.is-soldout[aria-pressed="true"] {
+        color: #8C8087; background: #F1ECE8; border: 1px solid #E3DAD4; border-style: solid;
+        text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: rgba(140,128,135,0.8);
+        opacity: 0.62; cursor: pointer;
+      }
+      .size-strip .qa__size.sp-pill.is-soldout:active { transform: none; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .size-strip .qa__size.sp-pill.is-soldout, :root:not([data-theme="light"]) .size-strip .qa__size.sp-pill.is-soldout[aria-pressed="true"] {
+          color: #9C8F96; background: #221B20; border-color: rgba(255,245,240,0.12);
+        }
+      }
+      :root[data-theme="dark"] .size-strip .qa__size.sp-pill.is-soldout, :root[data-theme="dark"] .size-strip .qa__size.sp-pill.is-soldout[aria-pressed="true"] {
+        color: #9C8F96; background: #221B20; border-color: rgba(255,245,240,0.12);
+      }
+      .qa__panel { touch-action: pan-x pan-y; }
+
       /* Pictures from the community: real @shadelingerie_ Instagram photos per set */
       .pdp-community { margin-top: 0.25rem; padding-top: 1.1rem; border-top: 1px solid var(--border); }
       .pdp-community[hidden] { display: none; }
@@ -5305,6 +5354,7 @@
       state.pdpProduct = p;
       sp.pdpPid = pid;
       sp.panel.pdp = null;
+      sp.stripScroll = {};
       sp.pdpStyle = BOTTOM_STYLE[pid] ? "High Leg Thong" : null;
       sp.prompt = { pdp: "" };
       if (preset) { sp.pdpSel = preset.slice(); sp.note.pdp = ""; }
@@ -5548,6 +5598,27 @@
           '</div></div>' : (picked ? '<p class="restock__sub" style="margin-top:0.7rem;">No other shades have this size right now.</p>' : '')) +
         '</div>';
     }
+    function sizeStripFade(row) {
+      const max = row.scrollWidth - row.clientWidth;
+      row.classList.toggle("can-left", row.scrollLeft > 2);
+      row.classList.toggle("can-right", max > 2 && row.scrollLeft < max - 2);
+    }
+    function setupSizeStrips(root, ctx) {
+      root.querySelectorAll(".qa__sizes.size-strip").forEach((row) => {
+        const gi = row.dataset.qaGroup !== undefined ? row.dataset.qaGroup : row.dataset.pdpGroup;
+        const key = ctx + ":" + (gi !== undefined ? gi : "style");
+        const saved = sp.stripScroll && sp.stripScroll[key];
+        if (typeof saved === "number") row.scrollLeft = saved;
+        else {
+          const on = row.querySelector('[aria-pressed="true"]');
+          if (on && on.offsetLeft + on.offsetWidth > row.clientWidth) row.scrollLeft = Math.max(0, on.offsetLeft - 12);
+        }
+        sizeStripFade(row);
+        requestAnimationFrame(() => sizeStripFade(row));
+        setTimeout(() => sizeStripFade(row), 320);
+        row.addEventListener("scroll", () => { sp.stripScroll = sp.stripScroll || {}; sp.stripScroll[key] = row.scrollLeft; sizeStripFade(row); }, { passive: true });
+      });
+    }
     function pickerGroupsHTML(ctx, pid, sel, style) {
       const opts = sizeOptions(pid);
       const attr = ctx === "qa" ? "data-qa-group" : "data-pdp-group";
@@ -5560,8 +5631,8 @@
         const vals = o[1];
         return '<fieldset class="qa__group"><legend class="qa__legend">' + o[0] + (sel[gi] ? '' : ' <span>Choose one</span>') +
           (other && gi === 1 ? ' <span class="sp-legend-note">with ' + otherName + ' ' + other + '</span>' : '') + '</legend>' +
-          '<div class="qa__sizes" ' + attr + '="' + gi + '">' +
-          vals.map((v) => { const out = !valueAvailable(pid, gi, v[0], sel); return '<button type="button" class="' + cls + ' sp-pill' + (out ? ' is-soldout' : '') + '" ' + vattr + '="' + v[0] + '" aria-pressed="' + (sel[gi] === v[0]) + '" aria-label="' + v[1] + (out ? ', sold out, tap for a restock alert' : '') + '"' + (out ? ' data-soldout="1"' : '') + '>' + v[0] + '</button>'; }).join("") +
+          '<div class="qa__sizes size-strip" role="group" ' + attr + '="' + gi + '">' +
+          vals.map((v) => { const out = !valueAvailable(pid, gi, v[0], sel); return '<button type="button" class="' + cls + ' sp-pill' + (out ? ' is-soldout' : '') + '" ' + vattr + '="' + v[0] + '" aria-pressed="' + (sel[gi] === v[0]) + '" aria-label="' + v[1] + (out ? ', sold out, tap for a restock alert' : '') + '"' + (out ? ' data-soldout="1" aria-disabled="true"' : '') + '>' + v[0] + '</button>'; }).join("") +
           '</div></fieldset>';
       });
       if (style !== undefined && BOTTOM_STYLE[pid]) return groups[0] + styleHTML(ctx, pid, style) + groups[1];
@@ -5681,6 +5752,7 @@
       { const pf = preferredFor(pid); qa.sel = pf.sel; sp.note.qa = pf.note; }
       sp.prompt = sp.prompt || { qa: "", pdp: "" }; sp.prompt.qa = "";
       sp.panel.qa = null;
+      sp.stripScroll = {};
       qa.style = BOTTOM_STYLE[pid] ? "High Leg Thong" : null;
 
       if (profile.style && profile.style !== "none" && BOTTOM_STYLE[pid]) qa.style = profile.style;
@@ -5723,6 +5795,7 @@
       });
       root.querySelectorAll('[data-style-ctx="qa"] [data-style-val]').forEach((b) => b.addEventListener("click", () => { qa.style = b.dataset.styleVal; renderQuickAddStep1(); }));
       bindRestock(root, "qa", p.id, renderQuickAddStep1);
+      setupSizeStrips(root, "qa");
       $("#qaAddBtn").addEventListener("click", () => {
         if (!(qa.sel[0] && qa.sel[1] && comboAvailable(p.id, qa.sel[0], qa.sel[1]))) { sp.prompt.qa = missingPrompt(p.id, qa.sel, qa.style); renderQuickAddStep1(); return; }
         addBagLine(p.id, labelFor(p.id, qa.sel, qa.style), false);
@@ -5752,6 +5825,7 @@
       });
       root.querySelectorAll('[data-style-ctx="pdp"] [data-style-val]').forEach((b) => b.addEventListener("click", () => { sp.pdpStyle = b.dataset.styleVal; renderPdpPicker(); updatePdpStyleCopy(); }));
       bindRestock(root, "pdp", p.id, renderPdpPicker);
+      setupSizeStrips(root, "pdp");
       const add = $("#pdpAddBtn");
       add.disabled = false;
       add.setAttribute("aria-disabled", String(!ready));
